@@ -49,7 +49,7 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#035B7B]/85 via-[#035B7B]/45 to-[#F3F9FB]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-14 sm:px-6 sm:pt-12 sm:pb-20">
+      <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16">
         {/* Top Eyebrow Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#62EAF9]">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#041B26]/70 px-3.5 py-1.5 backdrop-blur-xs">

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Instagram, Maximize2, X } from "lucide-react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS, GalleryCategory } from "@/data/gallery";
 import { SCHOOL_INFO } from "@/data/school";
 
@@ -74,7 +75,7 @@ export function GalleryGrid() {
             className="group overflow-hidden rounded-xl border border-border bg-white text-left shadow-xs transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-              <Image
+              <SmoothImage
                 src={photo.src}
                 alt={photo.alt}
                 fill

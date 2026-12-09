@@ -19,6 +19,9 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
+  const isHome = pathname === "/";
+  const transparentMode = isHome && !scrolled && !mobileOpen;
+
   useEffect(() => {
     setMobileOpen(false);
     setOpenDropdown(null);
@@ -26,7 +29,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 16);
+      setScrolled(window.scrollY > 28);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -68,37 +71,52 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-all duration-500 ${
-        scrolled
-          ? "border-[#D7E6EC] bg-white/95 shadow-sm backdrop-blur"
-          : "border-[#D7E6EC]/70 bg-white/95 backdrop-blur"
+      data-transparent={transparentMode ? "true" : "false"}
+      className={`${
+        isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
+      } z-40 transition-all duration-500 ${
+        transparentMode
+          ? "border-b border-transparent bg-transparent text-white"
+          : "border-b border-[#D7E6EC] bg-white/95 text-[#0C2330] shadow-sm backdrop-blur"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <Link
           href="/"
           aria-label="Hira Public School home"
-          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#035B7B]"
+          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFAA00]"
         >
           <Image
             src="/images/logo-crest.png"
             alt="Hira Public School Crest"
             width={44}
             height={44}
-            className="h-11 w-11 rounded-full border border-[#D7E6EC] bg-white object-contain p-0.5"
+            className={`h-10 w-10 rounded-full object-contain p-0.5 transition-all sm:h-11 sm:w-11 ${
+              transparentMode
+                ? "border border-white/40 bg-white/95 shadow-sm"
+                : "border border-[#D7E6EC] bg-white"
+            }`}
             priority
           />
           <div>
-            <p className="font-display text-base font-bold leading-tight text-[#035B7B] sm:text-lg">
+            <p
+              className={`font-display text-base font-bold leading-tight transition-colors sm:text-lg ${
+                transparentMode ? "text-white" : "text-[#035B7B]"
+              }`}
+            >
               Hira Public School
             </p>
-            <p className="text-[11px] font-semibold tracking-wide text-[#167B7B] uppercase">
+            <p
+              className={`text-[11px] font-semibold tracking-wide uppercase transition-colors ${
+                transparentMode ? "text-[#62EAF9]" : "text-[#167B7B]"
+              }`}
+            >
               Islampur · West Bengal
             </p>
           </div>
         </Link>
 
-        {/* Desktop Nav modeled on Premier Global School */}
+        {/* Desktop Nav */}
         <nav ref={navRef} aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => {
             if (item.children) {
@@ -117,7 +135,13 @@ export function SiteHeader() {
                     aria-haspopup="true"
                     onClick={() => setOpenDropdown((prev) => (prev === item.label ? null : item.label))}
                     className={`nav-link inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold ${
-                      active ? "is-active text-[#035B7B]" : "text-[#0C2330] hover:text-[#035B7B]"
+                      transparentMode
+                        ? active
+                          ? "is-active text-[#FFDD15]"
+                          : "text-white/95 hover:text-[#FFDD15]"
+                        : active
+                          ? "is-active text-[#035B7B]"
+                          : "text-[#0C2330] hover:text-[#035B7B]"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -134,7 +158,7 @@ export function SiteHeader() {
                       <div
                         role="menu"
                         style={{ boxShadow: "var(--shadow-raised)" }}
-                        className={`dropdown-animate rounded-xl border border-[#D7E6EC] border-t-2 border-t-[#FFAA00] bg-white p-2.5 ${
+                        className={`dropdown-animate rounded-xl border border-[#D7E6EC] border-t-2 border-t-[#FFAA00] bg-white p-2.5 text-[#0C2330] ${
                           item.columns === 2 ? "grid w-[26rem] grid-cols-2 gap-1" : "w-72 space-y-0.5"
                         }`}
                       >
@@ -171,7 +195,13 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={`nav-link whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold ${
-                  active ? "is-active text-[#035B7B]" : "text-[#0C2330] hover:text-[#035B7B]"
+                  transparentMode
+                    ? active
+                      ? "is-active text-[#FFDD15]"
+                      : "text-white/95 hover:text-[#FFDD15]"
+                    : active
+                      ? "is-active text-[#035B7B]"
+                      : "text-[#0C2330] hover:text-[#035B7B]"
                 }`}
               >
                 {item.label}
@@ -192,7 +222,11 @@ export function SiteHeader() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D7E6EC] bg-[#F3F9FB] text-[#035B7B] hover:bg-[#FFDD15] hover:text-[#041B26] xl:hidden"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors xl:hidden ${
+              transparentMode
+                ? "border-white/30 bg-white/15 text-white hover:bg-[#FFAA00] hover:text-[#041B26]"
+                : "border-[#D7E6EC] bg-[#F3F9FB] text-[#035B7B] hover:bg-[#FFDD15] hover:text-[#041B26]"
+            }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -203,7 +237,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="dropdown-animate max-h-[80vh] overflow-y-auto border-t border-[#D7E6EC] bg-white px-4 py-4 xl:hidden"
+          className="dropdown-animate max-h-[80vh] overflow-y-auto border-t border-[#D7E6EC] bg-white px-4 py-4 text-[#0C2330] xl:hidden"
         >
           <nav aria-label="Mobile" className="space-y-1.5">
             {NAV_ITEMS.map((item) => {

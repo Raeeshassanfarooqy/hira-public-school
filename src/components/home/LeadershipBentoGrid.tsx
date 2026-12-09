@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Instagram, Quote } from "lucide-react";
 import { AnimatedText } from "@/components/ui/AnimatedText";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { LEADERSHIP_PROFILES, SCHOOL_INFO } from "@/data/school";
 
 export function LeadershipBentoGrid() {
@@ -32,12 +32,13 @@ export function LeadershipBentoGrid() {
           <div className="flex flex-col justify-between rounded-2xl bg-[#041B26] p-6 text-white shadow-md">
             <div>
               <div className="flex items-center justify-between">
-                <Image
+                <SmoothImage
                   src="/images/logo-crest.png"
                   alt="Hira Public School Crest"
                   width={44}
                   height={44}
-                  className="h-11 w-11 rounded-full bg-white p-0.5 object-contain"
+                  wrapperClassName="h-11 w-11 rounded-full bg-white p-0.5"
+                  className="h-full w-full object-contain"
                 />
                 <span className="rounded-full bg-[#B0D80B] px-2.5 py-0.5 text-[11px] font-bold text-[#041B26]">
                   Since 2019
@@ -83,7 +84,7 @@ export function LeadershipBentoGrid() {
             href="/leadership"
             className="group relative min-h-[290px] overflow-hidden rounded-2xl bg-[#041B26] shadow-md"
           >
-            <Image
+            <SmoothImage
               src={founder.image}
               alt={founder.imageAlt}
               fill

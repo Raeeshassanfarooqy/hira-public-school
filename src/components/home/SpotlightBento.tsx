@@ -3,29 +3,51 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CLASS_PAGES, ONE_TIME_ADMISSION_FEE } from "@/data/admissions";
 import { KEY_COUNTERS } from "@/data/school";
 
-const ADMISSION_SPECS = [
-  { label: "Grades Offered", value: "Pre-KG / Pre-Nursery – Class 4", accent: false },
-  { label: "Curriculum", value: "CBSE, ICSE & WBBSE + Islamic Smart", accent: false },
-  { label: "Admission Fee", value: "₹7,000 (One-Time)", accent: true },
-  { label: "Monthly Tuition", value: "Starting ₹600 (+ Optional Vehicle)", accent: false },
-  { label: "Campus Location", value: "Haji Nagar, Dhantola, Islampur", accent: false },
-];
-
 const READINESS_METRICS = [
-  { label: "Islamic Smart Classes", tag: "Active", pct: "100%", color: "bg-[#B0D80B]" },
-  { label: "Hira Olympics & Athletics", tag: "Annual Meet", pct: "92%", color: "bg-[#62EAF9]" },
-  { label: "Martial Arts & Morning Assembly", tag: "Weekly", pct: "90%", color: "bg-[#FFDD15]" },
-  { label: "Seasonal Fruits & Healthy Snacks", tag: "On Campus", pct: "95%", color: "bg-[#167B7B]" },
+  {
+    label: "Islamic Smart Classes",
+    tag: "Active",
+    pct: "100%",
+    color: "bg-[#B0D80B]",
+    detail: "Interactive digital smart-board phonics, numeracy & daily Sunnah manners.",
+  },
+  {
+    label: "Hira Olympics & Athletics",
+    tag: "Annual Meet",
+    pct: "92%",
+    color: "bg-[#62EAF9]",
+    detail: "Cricket, sprints, and Little Olympians pre-school races every November.",
+  },
+  {
+    label: "Martial Arts & Assembly",
+    tag: "Weekly",
+    pct: "90%",
+    color: "bg-[#FFDD15]",
+    detail: "Morning courtyard assembly paired with disciplined beginner karate training.",
+  },
+  {
+    label: "Fruits & Healthy Snacks",
+    tag: "On Campus",
+    pct: "95%",
+    color: "bg-[#167B7B]",
+    detail: "Seasonal fruits and nutritious snacks provided for growing primary learners.",
+  },
 ];
 
 export function SpotlightBento() {
   const sectionRef = useRef<HTMLElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState<string>("nursery");
+  const [selectedPillar, setSelectedPillar] = useState<number>(0);
   const [counts, setCounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(KEY_COUNTERS.map((s) => [s.id, s.value]))
   );
+
+  const selectedClass =
+    CLASS_PAGES.find((c) => c.slug === selectedSlug) ?? CLASS_PAGES[0];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -35,7 +57,7 @@ export function SpotlightBento() {
       (entries) => {
         if (!entries[0]?.isIntersecting) return;
         setHasAnimated(true);
-        const duration = 850;
+        const duration = 800;
         const start = performance.now();
 
         function tick(now: number) {
@@ -52,115 +74,193 @@ export function SpotlightBento() {
         requestAnimationFrame(tick);
         observer.disconnect();
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [hasAnimated]);
 
+  const feeSummary = selectedClass.monthlyFee
+    ? `₹${selectedClass.monthlyFee.tuition}/mo tuition · ₹${selectedClass.monthlyFee.totalMonthly}/mo w/ vehicle`
+    : selectedClass.sessionCharge
+      ? `Session & Kit Subtotal ₹${selectedClass.sessionCharge.subtotal.toLocaleString("en-IN")}`
+      : "Confirm with office";
+
   return (
-    <section ref={sectionRef} aria-label="Admissions Spotlight & Key Metrics" className="bg-[#F3F9FB] pb-16 sm:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-[#035B7B]/40 bg-[#041B26] p-6 text-white shadow-2xl sm:p-10">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left Admission Spotlight Specs */}
-            <div className="flex flex-col justify-between lg:col-span-5">
+    <section
+      ref={sectionRef}
+      aria-label="Admissions Spotlight & Key Metrics"
+      className="bg-[#F3F9FB] py-6 sm:py-8"
+    >
+      <div className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="rounded-2xl border border-[#035B7B]/40 bg-[#041B26] p-4 text-white shadow-xl sm:rounded-3xl sm:p-6 lg:p-7">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
+            {/* Left Interactive Admission Spotlight */}
+            <div className="min-w-0 flex flex-col justify-between lg:col-span-5">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#035B7B] px-3 py-1 text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">
-                  <span className="h-2 w-2 rounded-full bg-[#B0D80B]" />
-                  <span>Admissions Spotlight · 2027</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#035B7B] px-3 py-1 text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">
+                    <span className="h-2 w-2 rounded-full bg-[#B0D80B]" />
+                    <span>Admissions Spotlight · 2027</span>
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#FFDD15]">
+                    Tap a class below
+                  </span>
                 </div>
-                <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+
+                <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
                   Hira Public School{" "}
-                  <span className="block font-wordmark text-4xl text-[#FFAA00] sm:text-5xl">
+                  <span className="block font-wordmark text-3xl text-[#FFAA00] sm:text-4xl">
                     2027 ADMISSIONS
                   </span>
                 </h2>
 
-                <dl className="mt-6 divide-y divide-white/10 text-sm">
-                  {ADMISSION_SPECS.map((row) => (
-                    <div key={row.label} className="flex items-center justify-between gap-4 py-3">
-                      <dt className="text-slate-400">{row.label}</dt>
-                      <dd
-                        className={`text-right font-semibold ${
-                          row.accent ? "text-[#FFDD15]" : "text-slate-100"
+                {/* Interactive Grade Selector Pills */}
+                <div
+                  role="tablist"
+                  aria-label="Select grade to preview admission details"
+                  className="mt-3.5 flex flex-wrap gap-1.5"
+                >
+                  {CLASS_PAGES.map((cls) => {
+                    const active = cls.slug === selectedClass.slug;
+                    return (
+                      <button
+                        key={cls.slug}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setSelectedSlug(cls.slug)}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
+                          active
+                            ? "bg-[#FFAA00] text-[#041B26] shadow-xs"
+                            : "bg-white/10 text-slate-200 hover:bg-[#035B7B] hover:text-white"
                         }`}
                       >
-                        {row.value}
-                      </dd>
-                    </div>
-                  ))}
+                        {cls.grade}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <dl className="mt-4 divide-y divide-white/10 text-xs sm:text-sm">
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-slate-400">Selected Class</dt>
+                    <dd className="text-right font-bold text-[#62EAF9]">
+                      {selectedClass.grade} ({selectedClass.stage})
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-slate-400">Age Guideline</dt>
+                    <dd className="text-right font-semibold text-slate-100">
+                      {selectedClass.ageRange}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-slate-400">One-Time Admission</dt>
+                    <dd className="text-right font-bold text-[#FFDD15]">
+                      ₹{ONE_TIME_ADMISSION_FEE.toLocaleString("en-IN")}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-slate-400">2027 Fee Preview</dt>
+                    <dd className="text-right font-semibold text-[#B0D80B]">
+                      {feeSummary}
+                    </dd>
+                  </div>
                 </dl>
               </div>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
                 <Link
-                  href="/admissions#enquiry-form"
-                  className="btn-sweep btn-sweep-gold inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#FFAA00] px-5 py-3.5 text-sm font-bold text-[#041B26]"
+                  href={`/admissions/${selectedClass.slug}#enquiry-form`}
+                  className="btn-sweep btn-sweep-gold inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#FFAA00] px-4 py-2.5 text-xs font-bold text-[#041B26] sm:text-sm"
                 >
-                  <span>Apply for Admission</span>
+                  <span>Apply for {selectedClass.grade}</span>
                   <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/admissions#fee-structure"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#62EAF9]/30 bg-white/5 px-4 py-3.5 text-xs font-bold text-[#62EAF9] hover:bg-white/10"
+                  href={`/admissions/${selectedClass.slug}`}
+                  className="inline-flex items-center justify-center rounded-lg border border-[#62EAF9]/30 bg-white/5 px-4 py-2.5 text-xs font-bold text-[#62EAF9] hover:bg-white/10"
                 >
-                  <span>View Fee Details</span>
+                  <span>Class Criteria</span>
                 </Link>
               </div>
             </div>
 
-            {/* Right 4-Tile Counters + Co-Curricular Readiness Panel */}
-            <div className="flex flex-col justify-between gap-6 lg:col-span-7">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {/* Right 4-Tile Counters + Interactive Campus Pillars */}
+            <div className="min-w-0 flex flex-col justify-between gap-4 lg:col-span-7">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                 {KEY_COUNTERS.map((stat) => (
                   <div
                     key={stat.id}
-                    className="rounded-2xl border border-white/10 bg-[#035B7B]/25 p-4 text-center"
+                    className="rounded-xl border border-white/10 bg-[#035B7B]/25 p-3 text-center sm:p-3.5"
                   >
-                    <p className="font-wordmark text-3xl font-bold text-[#FFDD15] sm:text-4xl">
+                    <p className="font-wordmark text-2xl font-bold text-[#FFDD15] sm:text-3xl">
                       {stat.displayText
                         ? stat.displayText
                         : `${(counts[stat.id] ?? stat.value).toLocaleString("en-IN")}${stat.suffix}`}
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-white">{stat.label}</p>
-                    <p className="mt-0.5 text-[10px] text-slate-400">{stat.sublabel}</p>
+                    <p className="mt-0.5 text-[11px] font-semibold text-white sm:text-xs">
+                      {stat.label}
+                    </p>
+                    <p className="mt-0.5 hidden text-[10px] text-slate-400 sm:block">
+                      {stat.sublabel}
+                    </p>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#062433] p-6">
+              <div className="rounded-xl border border-white/10 bg-[#062433] p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">
-                      Holistic Campus Pillars
+                    <p className="text-[10px] font-bold tracking-wider text-[#62EAF9] uppercase">
+                      Interactive Campus Pillars
                     </p>
-                    <h3 className="mt-1 font-display text-lg font-bold text-white">
-                      Whole-Child Programs Active Across Grades
+                    <h3 className="mt-0.5 font-display text-base font-bold text-white sm:text-lg">
+                      Whole-Child Programs Across Grades
                     </h3>
                   </div>
-                  <span className="rounded-full bg-[#B0D80B]/15 px-3 py-1 text-xs font-bold text-[#B0D80B]">
+                  <span className="rounded-full bg-[#B0D80B]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#B0D80B]">
                     Limited Seats Open
                   </span>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {READINESS_METRICS.map((m) => (
-                    <div key={m.label} className="rounded-xl bg-[#041B26]/80 p-3.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-100">{m.label}</span>
-                        <span className="font-bold text-[#62EAF9]">{m.tag}</span>
-                      </div>
-                      <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
-                        <div
-                          className={`h-full rounded-full ${m.color}`}
-                          style={{ width: m.pct }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {READINESS_METRICS.map((m, idx) => {
+                    const active = idx === selectedPillar;
+                    return (
+                      <button
+                        key={m.label}
+                        type="button"
+                        onClick={() => setSelectedPillar(idx)}
+                        aria-pressed={active}
+                        className={`rounded-lg border p-3 text-left transition-all ${
+                          active
+                            ? "border-[#FFAA00] bg-[#041B26]"
+                            : "border-white/5 bg-[#041B26]/70 hover:border-white/25"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="truncate font-semibold text-slate-100">
+                            {m.label}
+                          </span>
+                          <span className="shrink-0 font-bold text-[#62EAF9]">{m.tag}</span>
+                        </div>
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                          <div className={`h-full rounded-full ${m.color}`} style={{ width: m.pct }} />
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
+
+                <p className="mt-3 rounded-lg bg-[#041B26]/65 px-3 py-2 text-xs text-slate-200">
+                  <strong className="text-[#FFDD15]">
+                    {READINESS_METRICS[selectedPillar].label}:
+                  </strong>{" "}
+                  {READINESS_METRICS[selectedPillar].detail}
+                </p>
               </div>
             </div>
           </div>

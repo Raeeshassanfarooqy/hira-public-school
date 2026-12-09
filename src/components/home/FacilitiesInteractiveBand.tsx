@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { FACILITIES } from "@/data/school";
 
 export function FacilitiesInteractiveBand() {
@@ -36,12 +36,13 @@ export function FacilitiesInteractiveBand() {
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-2xl border border-[#62EAF9]/25 bg-[#041B26] shadow-2xl">
               <div className="relative aspect-[4/3]">
-                <Image
+                <SmoothImage
+                  key={activeFacility.image}
                   src={activeFacility.image}
                   alt={activeFacility.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover transition-all duration-300"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041B26]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">

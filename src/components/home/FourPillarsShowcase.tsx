@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 
 const PILLARS = [
   {
@@ -62,12 +62,13 @@ export function FourPillarsShowcase() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#D7E6EC] bg-[#F3F9FB] shadow-sm">
               <div className="relative aspect-[4/3]">
-                <Image
+                <SmoothImage
+                  key={current.image}
                   src={current.image}
                   alt={current.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover transition-all duration-300"
+                  className="object-cover"
                 />
                 <span className="absolute top-3 left-3 rounded-full bg-[#041B26]/85 px-3 py-1 text-xs font-bold text-[#FFDD15]">
                   {current.tagline}

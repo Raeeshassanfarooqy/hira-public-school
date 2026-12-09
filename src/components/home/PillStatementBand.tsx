@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { SCHOOL_INFO } from "@/data/school";
 
 export function PillStatementBand() {
@@ -9,7 +9,7 @@ export function PillStatementBand() {
         <p className="font-display text-2xl leading-[1.32] font-semibold tracking-tight text-[#041B26] sm:text-4xl lg:text-[2.75rem]">
           Nurturing the future of{" "}
           <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#62EAF9] bg-[#035B7B] shadow-xs sm:h-10 sm:w-20">
-            <Image
+            <SmoothImage
               src="/images/facilities/facility-smart-class.jpg"
               alt="Islamic Smart Classrooms"
               width={80}
@@ -19,7 +19,7 @@ export function PillStatementBand() {
           </span>{" "}
           primary education with{" "}
           <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#B0D80B] bg-[#167B7B] shadow-xs sm:h-10 sm:w-20">
-            <Image
+            <SmoothImage
               src="/images/campus/students-art-activity.jpg"
               alt="Student creative crafts"
               width={80}
@@ -29,7 +29,7 @@ export function PillStatementBand() {
           </span>{" "}
           Islamic smart classes,{" "}
           <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#FFDD15] bg-[#FFAA00] shadow-xs sm:h-10 sm:w-20">
-            <Image
+            <SmoothImage
               src="/images/facilities/facility-martial-arts.jpg"
               alt="Martial arts discipline"
               width={80}
@@ -39,7 +39,7 @@ export function PillStatementBand() {
           </span>{" "}
           moral discipline, and{" "}
           <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#035B7B] bg-[#041B26] shadow-xs sm:h-10 sm:w-20">
-            <Image
+            <SmoothImage
               src="/images/facilities/facility-sports-olympics.jpg"
               alt="Hira Olympics sports"
               width={80}
