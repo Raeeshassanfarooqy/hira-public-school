@@ -75,10 +75,10 @@ export function HeroSection() {
           />
         </svg>
 
-        {/* Left & Right Floating Pathway Pins (Desktop/Tablet) */}
+        {/* Left & Right Floating Pathway Pins (positioned clear of hero CTAs) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[26%] left-[28%] hidden items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#333542] shadow-md md:flex"
+          className="pointer-events-none absolute bottom-[15%] left-[46%] hidden items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#333542] shadow-md lg:flex"
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FDD635] text-[#333542]">
             <MapPin className="h-3 w-3" />
@@ -87,7 +87,7 @@ export function HeroSection() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[43%] left-[56%] hidden items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#333542] shadow-md lg:flex"
+          className="pointer-events-none absolute top-[46%] left-[63%] hidden items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#333542] shadow-md lg:flex"
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0011C4] text-[#FDD635]">
             <MapPin className="h-3 w-3" />
