@@ -4,7 +4,7 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-wordmark: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-script: var(--font-script), Georgia, cursive;
+  --font-editorial: var(--font-editorial), Georgia, serif;
 
   /* Image 2 Exact Color Combination: Deep Blue, Golden Yellow, Baby Blue, Charcoal Gray */
   --color-navy: #0011C4;           /* Deep Blue */
@@ -57,9 +57,12 @@ h4,
   letter-spacing: -0.015em;
 }
 
-.font-script {
-  font-family: var(--font-script), Georgia, cursive;
-  font-weight: 400;
+.font-script,
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
 }
 
 /* Center-outward Golden Yellow underline for primary nav links */

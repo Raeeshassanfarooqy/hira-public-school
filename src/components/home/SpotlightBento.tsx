@@ -2,38 +2,51 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { CLASS_PAGES, ONE_TIME_ADMISSION_FEE } from "@/data/admissions";
 import { KEY_COUNTERS } from "@/data/school";
 
-const READINESS_METRICS = [
+const CAMPUS_PILLAR_CARDS = [
   {
-    label: "Islamic Smart Classes",
-    tag: "Active",
-    pct: "100%",
-    color: "bg-[#FDD635]",
-    detail: "Interactive digital smart-board phonics, numeracy & daily Sunnah manners.",
+    id: "smart-classes",
+    title: "Islamic Smart Classes",
+    subtitle: "Active · Pre-KG to Class 4",
+    image: "/images/facilities/facility-smart-class.jpg",
+    alt: "Interactive smart classroom lesson at Hira Public School",
+    detail:
+      "Interactive digital smart-board phonics, numeracy, and daily Sunnah etiquette taught by trained educators.",
+    href: "/academics",
   },
   {
-    label: "Hira Olympics & Athletics",
-    tag: "Annual Meet",
-    pct: "92%",
-    color: "bg-[#AAD2FF]",
-    detail: "Cricket, sprints, and Little Olympians pre-school races every November.",
+    id: "hira-olympics",
+    title: "Hira Olympics & Sports",
+    subtitle: "Annual Meet · All Grades",
+    image: "/images/facilities/facility-sports-olympics.jpg",
+    alt: "Students competing in cricket and sprints at Hira Olympics",
+    detail:
+      "Cricket matches, track sprints, and Little Olympians pre-school races building teamwork and vitality.",
+    href: "/facilities",
   },
   {
-    label: "Martial Arts & Assembly",
-    tag: "Weekly",
-    pct: "90%",
-    color: "bg-[#FDD635]",
-    detail: "Morning courtyard assembly paired with disciplined beginner karate training.",
+    id: "martial-arts",
+    title: "Martial Arts & Assembly",
+    subtitle: "Weekly · Disciplined Care",
+    image: "/images/facilities/facility-martial-arts.jpg",
+    alt: "Students practicing martial arts stances in rows",
+    detail:
+      "Morning courtyard assemblies paired with structured beginner karate training for focus and confidence.",
+    href: "/facilities",
   },
   {
-    label: "Fruits & Healthy Snacks",
-    tag: "On Campus",
-    pct: "95%",
-    color: "bg-[#AAD2FF]",
-    detail: "Seasonal fruits and nutritious snacks provided for growing primary learners.",
+    id: "arts-nutrition",
+    title: "Arts, Crafts & Nutrition",
+    subtitle: "On Campus · Whole-Child",
+    image: "/images/campus/students-art-activity.jpg",
+    alt: "Smiling Hira Public School students holding craft drawings",
+    detail:
+      "Creative model-making, Children's Day stage skits, and seasonal fruits with healthy campus snacks.",
+    href: "/gallery",
   },
 ];
 
@@ -90,183 +103,191 @@ export function SpotlightBento() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Admissions Spotlight & Key Metrics"
-      className="bg-[#F0F6FF] py-6 sm:py-8"
+      aria-label="2027 Admissions & Interactive Campus Pillars"
+      className="bg-[#F8FAFF] py-10 sm:py-14"
     >
-      <div className="mx-auto max-w-7xl px-3 sm:px-6">
-        <div className="relative overflow-hidden rounded-2xl border border-[#AAD2FF]/40 bg-[#333542] p-4 text-white shadow-xl sm:rounded-3xl sm:p-6 lg:p-7">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-white/10"
-          />
-          <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
-            {/* Left Interactive Admission Spotlight */}
-            <div className="min-w-0 flex flex-col justify-between lg:col-span-5">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#0011C4] px-3 py-1 text-[11px] font-bold tracking-wider text-[#AAD2FF] uppercase">
-                    <span className="h-2 w-2 rounded-full bg-[#FDD635]" />
-                    <span>Admissions Spotlight · 2027</span>
-                  </div>
-                  <span className="text-[11px] font-semibold text-[#FDD635]">
-                    Tap a class below
-                  </span>
-                </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        {/* Editorial Heading + Sparkle Accent (Inspired by Attached Image) */}
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
+              Admissions Spotlight · 2027
+            </p>
+            <h2
+              style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+              className="mt-1.5 inline-flex flex-wrap items-center gap-2 text-3xl font-semibold text-[#333542] sm:text-4xl"
+            >
+              <span>2027 Admissions &amp;</span>
+              <span className="relative inline-block italic text-[#0011C4]">
+                Transparent Fees
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-1 h-1.5 rounded-full bg-[#FDD635]/80"
+                />
+              </span>
+              <Sparkles className="h-5 w-5 text-[#0011C4]" aria-hidden="true" />
+            </h2>
+          </div>
 
-                <h2 className="mt-3 font-wordmark text-3xl font-extrabold leading-none tracking-tight text-white uppercase sm:text-4xl">
-                  2027 ADMISSIONS{" "}
-                  <span className="font-script block text-[1.1em] font-normal normal-case text-[#FDD635]">
-                    Transparent Fees
-                  </span>
-                </h2>
-
-                {/* Interactive Grade Selector Pills */}
-                <div
-                  role="tablist"
-                  aria-label="Select grade to preview admission details"
-                  className="mt-3.5 flex flex-wrap gap-1.5"
-                >
-                  {CLASS_PAGES.map((cls) => {
-                    const active = cls.slug === selectedClass.slug;
-                    return (
-                      <button
-                        key={cls.slug}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setSelectedSlug(cls.slug)}
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
-                          active
-                            ? "bg-[#FDD635] text-[#333542] shadow-xs"
-                            : "bg-white/10 text-slate-200 hover:bg-[#0011C4] hover:text-white"
-                        }`}
-                      >
-                        {cls.grade}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <dl className="mt-4 divide-y divide-white/10 text-xs sm:text-sm">
-                  <div className="flex items-center justify-between gap-3 py-2">
-                    <dt className="text-slate-300">Selected Class</dt>
-                    <dd className="text-right font-bold text-[#AAD2FF]">
-                      {selectedClass.grade} ({selectedClass.stage})
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-2">
-                    <dt className="text-slate-300">Age Guideline</dt>
-                    <dd className="text-right font-semibold text-white">
-                      {selectedClass.ageRange}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-2">
-                    <dt className="text-slate-300">One-Time Admission</dt>
-                    <dd className="text-right font-bold text-[#FDD635]">
-                      ₹{ONE_TIME_ADMISSION_FEE.toLocaleString("en-IN")}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-2">
-                    <dt className="text-slate-300">2027 Fee Preview</dt>
-                    <dd className="text-right font-semibold text-[#AAD2FF]">
-                      {feeSummary}
-                    </dd>
-                  </div>
-                </dl>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {KEY_COUNTERS.map((stat) => (
+              <div
+                key={stat.id}
+                className="rounded-xl border border-[#D6E4F5] bg-white px-3 py-2 text-center shadow-2xs"
+              >
+                <p className="font-wordmark text-xl font-bold text-[#0011C4] sm:text-2xl">
+                  {stat.displayText
+                    ? stat.displayText
+                    : `${(counts[stat.id] ?? stat.value).toLocaleString("en-IN")}${stat.suffix}`}
+                </p>
+                <p className="text-[10px] font-semibold text-[#5B6073]">{stat.label}</p>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                <Link
-                  href={`/admissions/${selectedClass.slug}#enquiry-form`}
-                  className="btn-sweep btn-sweep-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#FDD635] px-4 py-2.5 text-xs font-bold text-[#333542] sm:text-sm"
-                >
-                  <span>Apply for {selectedClass.grade}</span>
-                  <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href={`/admissions/${selectedClass.slug}`}
-                  className="inline-flex items-center justify-center rounded-full border border-[#AAD2FF]/40 bg-white/5 px-4 py-2.5 text-xs font-bold text-[#AAD2FF] hover:bg-white/10"
-                >
-                  <span>Class Criteria</span>
-                </Link>
-              </div>
-            </div>
+        {/* Horizontal Filter Tab Bar (Questia Riga Style) */}
+        <div
+          role="tablist"
+          aria-label="Select grade to preview 2027 admission details"
+          className="mt-6 flex flex-wrap gap-1.5 border-b border-[#D6E4F5] pb-4"
+        >
+          {CLASS_PAGES.map((cls) => {
+            const active = cls.slug === selectedClass.slug;
+            return (
+              <button
+                key={cls.slug}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedSlug(cls.slug)}
+                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-all ${
+                  active
+                    ? "border-[#0011C4] bg-[#0011C4] text-white shadow-xs"
+                    : "border-[#D6E4F5] bg-white text-[#5B6073] hover:border-[#0011C4]/40 hover:text-[#333542]"
+                }`}
+              >
+                {cls.grade}
+              </button>
+            );
+          })}
+        </div>
 
-            {/* Right 4-Tile Counters + Interactive Campus Pillars */}
-            <div className="min-w-0 flex flex-col justify-between gap-4 lg:col-span-7">
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-                {KEY_COUNTERS.map((stat) => (
-                  <div
-                    key={stat.id}
-                    className="rounded-xl border border-white/10 bg-[#0011C4]/25 p-3 text-center sm:p-3.5"
-                  >
-                    <p className="font-wordmark text-2xl font-bold text-[#FDD635] sm:text-3xl">
-                      {stat.displayText
-                        ? stat.displayText
-                        : `${(counts[stat.id] ?? stat.value).toLocaleString("en-IN")}${stat.suffix}`}
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-semibold text-white sm:text-xs">
-                      {stat.label}
-                    </p>
-                    <p className="mt-0.5 hidden text-[10px] text-slate-300 sm:block">
-                      {stat.sublabel}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-[#272934] p-4 sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-wider text-[#AAD2FF] uppercase">
-                      Interactive Campus Pillars
-                    </p>
-                    <h3 className="mt-0.5 font-display text-base font-bold text-white sm:text-lg">
-                      Whole-Child Programs Across Grades
-                    </h3>
-                  </div>
-                  <span className="rounded-full bg-[#FDD635]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FDD635]">
-                    Limited Seats Open
-                  </span>
-                </div>
-
-                <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {READINESS_METRICS.map((m, idx) => {
-                    const active = idx === selectedPillar;
-                    return (
-                      <button
-                        key={m.label}
-                        type="button"
-                        onClick={() => setSelectedPillar(idx)}
-                        aria-pressed={active}
-                        className={`rounded-lg border p-3 text-left transition-all ${
-                          active
-                            ? "border-[#FDD635] bg-[#333542]"
-                            : "border-white/5 bg-[#333542]/70 hover:border-white/25"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="truncate font-semibold text-slate-100">
-                            {m.label}
-                          </span>
-                          <span className="shrink-0 font-bold text-[#AAD2FF]">{m.tag}</span>
-                        </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                          <div className={`h-full rounded-full ${m.color}`} style={{ width: m.pct }} />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <p className="mt-3 rounded-lg bg-[#333542] px-3 py-2 text-xs text-slate-200">
-                  <strong className="text-[#FDD635]">
-                    {READINESS_METRICS[selectedPillar].label}:
-                  </strong>{" "}
-                  {READINESS_METRICS[selectedPillar].detail}
+        {/* Selected Class Compact Detail Strip */}
+        <div className="mt-5 rounded-xl border border-[#D6E4F5] bg-white p-4 shadow-sm sm:p-5">
+          <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-8">
+              <div className="rounded-lg bg-[#F0F6FF] p-3">
+                <p className="text-[11px] font-semibold text-[#5B6073]">Selected Class</p>
+                <p className="mt-0.5 text-sm font-bold text-[#0011C4]">
+                  {selectedClass.grade} ({selectedClass.stage})
                 </p>
               </div>
+              <div className="rounded-lg bg-[#F0F6FF] p-3">
+                <p className="text-[11px] font-semibold text-[#5B6073]">Age Guideline</p>
+                <p className="mt-0.5 text-sm font-bold text-[#333542]">
+                  {selectedClass.ageRange}
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#FFF8D6] p-3">
+                <p className="text-[11px] font-semibold text-[#5B6073]">One-Time Admission</p>
+                <p className="mt-0.5 text-sm font-bold text-[#333542]">
+                  ₹{ONE_TIME_ADMISSION_FEE.toLocaleString("en-IN")}
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#F0F6FF] p-3">
+                <p className="text-[11px] font-semibold text-[#5B6073]">2027 Fee Preview</p>
+                <p className="mt-0.5 text-xs font-bold text-[#0011C4] sm:text-sm">{feeSummary}</p>
+              </div>
             </div>
+
+            <div className="flex flex-col gap-2 sm:flex-row lg:col-span-4 lg:justify-end">
+              <Link
+                href={`/admissions/${selectedClass.slug}#enquiry-form`}
+                className="btn-sweep btn-sweep-navy inline-flex items-center justify-center gap-2 rounded-md bg-[#0011C4] px-5 py-2.5 text-xs font-bold text-white sm:text-sm"
+              >
+                <span>Apply for {selectedClass.grade}</span>
+                <ArrowRight className="icon-glide h-4 w-4 text-[#FDD635]" aria-hidden="true" />
+              </Link>
+              <Link
+                href={`/admissions/${selectedClass.slug}`}
+                className="inline-flex items-center justify-center rounded-md border border-[#D6E4F5] bg-white px-4 py-2.5 text-xs font-bold text-[#333542] hover:border-[#0011C4] hover:text-[#0011C4]"
+              >
+                <span>Class Criteria</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Campus Pillars — Photo Card Grid (Matched to Destination Cards in Image) */}
+        <div className="mt-8">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
+              Interactive Campus Pillars · Tap Any Card
+            </h3>
+            <span className="rounded-full bg-[#FDD635] px-2.5 py-0.5 text-[11px] font-bold text-[#333542]">
+              Active Across Grades
+            </span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CAMPUS_PILLAR_CARDS.map((card, idx) => {
+              const active = idx === selectedPillar;
+              return (
+                <div
+                  key={card.id}
+                  onClick={() => setSelectedPillar(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedPillar(idx);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={active}
+                  className={`group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border bg-white p-3 transition-all duration-300 ${
+                    active
+                      ? "-translate-y-1 border-[#0011C4] shadow-xl ring-1 ring-[#0011C4]/20"
+                      : "border-[#D6E4F5] shadow-xs hover:-translate-y-0.5 hover:border-[#AAD2FF] hover:shadow-md"
+                  }`}
+                >
+                  <div>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#F0F6FF]">
+                      <SmoothImage
+                        src={card.image}
+                        alt={card.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="px-1 pt-3">
+                      <h4 className="font-display text-base font-bold text-[#333542]">
+                        {card.title}
+                      </h4>
+                      <p className="mt-0.5 text-xs text-[#5B6073]">{card.subtitle}</p>
+                      {active && (
+                        <p className="mt-2.5 text-xs leading-relaxed text-[#5B6073]">
+                          {card.detail}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {active && (
+                    <Link
+                      href={card.href}
+                      onClick={(e) => e.stopPropagation()}
+                      className="btn-sweep btn-sweep-navy mt-3.5 flex w-full items-center justify-between rounded-md bg-[#0011C4] px-3.5 py-2.5 text-xs font-bold text-white"
+                    >
+                      <span>Explore Program</span>
+                      <ArrowRight className="icon-glide h-3.5 w-3.5 text-[#FDD635]" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

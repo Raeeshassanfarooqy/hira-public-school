@@ -26,14 +26,14 @@
 
 ---
 
-## 2. Three-Voice Typography System
+## 2. Three-Voice Official Typography System
 
-1. **Condensed Display (`Barlow Condensed`, 700/800, Uppercase):**
-   Used for punchy hero block headlines (`NURTURING FUTURE LEADERS`), oversized numbered titles (`ISLAMIC SMART CLASSROOMS`), and bold stats.
-2. **Expressive Editorial Script (`Great Vibes`, 400):**
-   Paired inline with Condensed Display in **Golden Yellow** (`#FDD635`) or **Deep Blue** (`#0011C4`) for signature emphasis words (*Leaders*, *a Ritual*, *Bright Futures*).
+1. **Official Editorial Serif (`Playfair Display`, 500/600/700, Regular & Italic):**
+   Used for authoritative institutional headlines (`Explore Hira Public School...`), editorial accents (*Leaders*, *a Pathway*, *Bright Futures*), and section headers.
+2. **Condensed Display (`Barlow Condensed`, 700/800, Uppercase):**
+   Used for oversized numbered showcase titles (`01`–`06`), metric numerals, and bold cropped wordmarks.
 3. **Geometric UI & Body (`Plus Jakarta Sans` — `Uniform`-inspired geometric sans, 400–700):**
-   Clean circular geometric legibility for body text, navigation links, tabular fee schedules (`01`–`09`), pill tags, and interactive forms.
+   Clean circular geometric legibility for navigation links, filter tabs, tabular fee schedules (`01`–`09`), and interactive forms.
 
 ---
 

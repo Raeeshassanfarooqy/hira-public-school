@@ -23,7 +23,10 @@ export function PillStatementBand() {
 
             <h2 className="mt-4 font-wordmark text-4xl leading-[0.95] font-extrabold text-[#333542] uppercase sm:text-5xl">
               LEARNING IS NOT{" "}
-              <span className="font-script block text-[1.1em] font-normal normal-case text-[#0011C4]">
+              <span
+                style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+                className="block text-[0.95em] font-semibold italic normal-case text-[#0011C4]"
+              >
                 a Routine
               </span>
               IT&rsquo;S A PATHWAY

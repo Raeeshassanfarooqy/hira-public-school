@@ -53,7 +53,10 @@ export function FourPillarsShowcase() {
           </p>
           <h2 className="mt-2 font-wordmark text-3xl leading-[0.98] font-extrabold text-[#333542] uppercase sm:text-5xl">
             EVERYTHING CHILDREN NEED TO{" "}
-            <span className="font-script text-[1.15em] font-normal normal-case text-[#0011C4]">
+            <span
+              style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+              className="font-semibold italic normal-case text-[#0011C4] underline decoration-[#FDD635] decoration-4 underline-offset-4"
+            >
               Learn &amp; Grow
             </span>
           </h2>

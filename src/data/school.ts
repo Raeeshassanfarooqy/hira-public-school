@@ -46,8 +46,8 @@ export const BRAND_KIT = {
     { name: "Charcoal Gray", hex: "#333542", usage: "Primary typography, dark architectural bands & footer" },
   ],
   fonts: {
-    display: "Barlow Condensed (Condensed Editorial Display)",
-    script: "Great Vibes (Golden Yellow Script Accent)",
+    display: "Playfair Display (Official Editorial Serif Headings & Accents)",
+    wordmark: "Barlow Condensed (Architectural Display Wordmarks)",
     body: "Plus Jakarta Sans (Uniform-inspired Geometric UI & Body)",
   },
 };

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
+import { Barlow_Condensed, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -14,10 +14,11 @@ const barlow = Barlow_Condensed({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-script",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
   display: "swap",
 });
 
@@ -88,7 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${greatVibes.variable} ${jakarta.variable}`}
+      className={`${barlow.variable} ${playfair.variable} ${jakarta.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-surface text-ink">
         <a

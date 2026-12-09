@@ -3,32 +3,34 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, MapPin, Star } from "lucide-react";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { SCHOOL_INFO } from "@/data/school";
 
 const HERO_SLIDES = [
   {
     src: "/images/campus/campus-hero.jpg",
-    wordmark: "HIRA PUBLIC",
-    line1: "NURTURING",
-    line2: "FUTURE",
-    scriptAccent: "Leaders",
+    eyebrow: "Dhantola · Islampur · West Bengal",
+    headlineBefore: "Explore Hira Public School Through An",
+    headlineHighlight: "Inspiring",
+    headlineAfter: "Learning Pathway",
     subcopy:
-      "English-medium education from Pre-KG to Class 4 in Dhantola, Islampur—blending CBSE, ICSE & WBBSE academics with Islamic Smart Classes.",
-    badgeRightTitle: "Since 2019",
-    badgeRightSub: "Pre-KG – Class 4 · English Medium",
+      "English-medium Pre-KG to Class 4 combining CBSE, ICSE & WBBSE academics with Islamic Smart Classes, sports, and martial arts.",
+    ctaLabel: "Let's Explore",
+    pinLeft: "Pre-KG – UKG",
+    pinRight: "Class 1 – Class 4",
   },
   {
     src: "/images/campus/students-art-activity.jpg",
-    wordmark: "HIRA SCHOOL",
-    line1: "CURIOUS",
-    line2: "MINDS",
-    scriptAccent: "Growing",
+    eyebrow: "Established 2019 · English Medium",
+    headlineBefore: "Nurturing Young Minds With",
+    headlineHighlight: "Joyful",
+    headlineAfter: "Values & Discovery",
     subcopy:
-      "Joyful classrooms, Hira Olympics sports, martial arts discipline, and healthy seasonal snacks supporting every child.",
-    badgeRightTitle: "6+ Tracks",
-    badgeRightSub: "Smart Classes, Martial Arts & Sports",
+      "Hands-on creative crafts, Hira Olympics athletics, martial arts discipline, and healthy seasonal snacks every day.",
+    ctaLabel: "Explore Admissions",
+    pinLeft: "Smart Classes",
+    pinRight: "Hira Olympics",
   },
 ];
 
@@ -37,153 +39,167 @@ export function HeroSection() {
   const slide = HERO_SLIDES[activeSlide];
 
   return (
-    <section
-      aria-label="Hira Public School Highlights"
-      className="relative min-h-[88svh] overflow-hidden bg-[#333542] text-white"
-    >
-      {/* Background Campus Photography */}
-      <div className="pointer-events-none absolute inset-0">
-        <SmoothImage
-          key={slide.src}
-          src={slide.src}
-          alt="Hira Public School campus and students in Dhantola, Islampur"
-          fill
-          priority
-          sizes="100vw"
-          wrapperClassName="absolute inset-0"
-          className="object-cover object-center opacity-50 mix-blend-luminosity"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#333542]/80 via-[#0011C4]/35 to-[#333542]/90" />
-        {/* Elomi-style architectural hairline grid & orbital ring */}
+    <div className="bg-white px-0 sm:px-3 sm:pt-2">
+      <section
+        aria-label="Hira Public School Highlights"
+        className="relative overflow-hidden bg-gradient-to-b from-[#0011C4] via-[#2C64E3] to-[#AAD2FF] text-white sm:rounded-[1.75rem]"
+      >
+        {/* Bottom-Anchored Campus Photography Blending Smoothly Into Blue Sky */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] sm:h-[68%]">
+          <SmoothImage
+            key={slide.src}
+            src={slide.src}
+            alt="Hira Public School campus building and students in Dhantola, Islampur"
+            fill
+            priority
+            sizes="100vw"
+            wrapperClassName="h-full w-full"
+            className="object-cover object-bottom"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2559DB] via-[#2C64E3]/45 to-[#333542]/55" />
+        </div>
+
+        {/* Curved White Pathway SVG & Circular Milestone Pins (Inspired by Attached Image) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 420"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-6 h-56 w-full opacity-90 sm:bottom-10 sm:h-72"
+        >
+          <path
+            d="M -40 310 C 180 390, 380 260, 560 210 C 740 160, 770 65, 675 55 C 585 45, 575 155, 695 190 C 835 230, 1020 140, 1240 60"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Left & Right Floating Pathway Pins (Desktop/Tablet) */}
         <div
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 aspect-square w-[min(78vw,46rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15"
-        />
-        <div aria-hidden="true" className="absolute inset-y-0 left-[8%] hidden w-px bg-white/12 sm:block" />
-        <div aria-hidden="true" className="absolute inset-y-0 right-[8%] hidden w-px bg-white/12 sm:block" />
-      </div>
-
-      <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-between px-4 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-14">
-        {/* Top Row: Location & Slide Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#AAD2FF]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#333542]/75 px-3.5 py-1.5 backdrop-blur-xs">
-            <span className="h-2 w-2 rounded-full bg-[#FDD635]" />
-            <span>Dhantola, Islampur · West Bengal</span>
+          className="pointer-events-none absolute bottom-[26%] left-[28%] hidden items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#333542] shadow-md md:flex"
+        >
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FDD635] text-[#333542]">
+            <MapPin className="h-3 w-3" />
           </span>
-
-          <div className="flex items-center gap-2" role="group" aria-label="Hero slide controls">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.wordmark}
-                type="button"
-                onClick={() => setActiveSlide(idx)}
-                aria-label={`Show slide ${idx + 1}`}
-                aria-pressed={activeSlide === idx}
-                className={`h-2 rounded-full transition-all ${
-                  activeSlide === idx ? "w-8 bg-[#FDD635]" : "w-2.5 bg-white/45 hover:bg-white"
-                }`}
-              />
-            ))}
-          </div>
+          <span>{slide.pinLeft}</span>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[43%] left-[56%] hidden items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#333542] shadow-md lg:flex"
+        >
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0011C4] text-[#FDD635]">
+            <MapPin className="h-3 w-3" />
+          </span>
+          <span>{slide.pinRight}</span>
         </div>
 
-        {/* Center Orbital Composition (Elomi Image 1 Style) */}
-        <div className="my-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          {/* Left Thin-Ring Institutional Seal */}
-          <div className="hidden justify-center lg:col-span-3 lg:flex">
-            <div className="animate-float-gentle flex h-44 w-44 flex-col items-center justify-center rounded-full border border-white/25 bg-[#333542]/35 p-5 text-center backdrop-blur-xs">
-              <p className="text-[10px] font-bold tracking-[0.18em] text-[#AAD2FF] uppercase">
-                Hira Public School
+        {/* Hero Foreground Content */}
+        <div className="relative mx-auto flex min-h-[78svh] max-w-7xl flex-col justify-between px-5 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-16">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            {/* Left-Aligned Authoritative Serif Headline (Questia Riga Style) */}
+            <div className="max-w-2xl lg:col-span-8">
+              <p className="text-xs font-semibold tracking-wider text-[#AAD2FF] uppercase">
+                {slide.eyebrow}
               </p>
-              <p className="mt-1.5 text-xs font-medium text-white/90">
-                English Medium · Pre-KG to Class 4
+
+              <h1
+                style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+                className="mt-3 text-4xl font-semibold leading-[1.06] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,17,196,0.35)] sm:text-5xl lg:text-[3.75rem]"
+              >
+                {slide.headlineBefore}{" "}
+                <span className="italic text-[#FDD635]">{slide.headlineHighlight}</span>{" "}
+                {slide.headlineAfter}
+              </h1>
+
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/95 sm:text-base">
+                {slide.subcopy}
               </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/admissions#enquiry-form"
+                  className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold text-[#0011C4] shadow-md sm:text-sm"
+                >
+                  <span>{slide.ctaLabel}</span>
+                  <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/admissions"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-[#333542]/45 px-5 py-3 text-xs font-bold text-white backdrop-blur-xs transition-colors hover:bg-[#333542]/75 sm:text-sm"
+                >
+                  <span>Explore Classes</span>
+                </Link>
+              </div>
             </div>
-          </div>
 
-          {/* Center Stacked Condensed + Golden Script Headline */}
-          <div className="text-center lg:col-span-6">
-            <h1 className="font-wordmark text-[clamp(3.25rem,8.5vw,6.25rem)] leading-[0.88] font-extrabold tracking-tight text-white uppercase">
-              <span className="block">{slide.line1}</span>
-              <span className="inline-flex flex-wrap items-baseline justify-center gap-x-3">
-                <span>{slide.line2}</span>
-                <span className="font-script text-[1.15em] leading-none font-normal normal-case text-[#FDD635]">
-                  {slide.scriptAccent}
-                </span>
-              </span>
-            </h1>
+            {/* Right Trust Badge + Slide Switcher */}
+            <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
+              <div className="animate-float-gentle flex items-center gap-3 rounded-2xl border border-white/25 bg-[#333542]/65 px-4 py-3 backdrop-blur-md">
+                <div className="flex -space-x-2">
+                  <Image
+                    src="/images/logo-crest.png"
+                    alt="School Crest"
+                    width={30}
+                    height={30}
+                    className="h-8 w-8 rounded-full border border-[#FDD635] bg-white object-contain p-0.5"
+                  />
+                  <Image
+                    src="/images/leadership/founder-farooq-naeemi.jpg"
+                    alt="Founder"
+                    width={30}
+                    height={30}
+                    className="h-8 w-8 rounded-full border border-[#AAD2FF] object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center gap-1">
+                    <span className="font-wordmark text-xl leading-none font-bold text-[#FDD635]">
+                      {SCHOOL_INFO.instagram.followers}+
+                    </span>
+                    <Star className="h-3.5 w-3.5 fill-[#FDD635] text-[#FDD635]" aria-hidden="true" />
+                  </div>
+                  <p className="text-[11px] text-[#AAD2FF]">
+                    Since 2019 · {SCHOOL_INFO.instagram.handle}
+                  </p>
+                </div>
+              </div>
 
-            <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-[#AAD2FF] sm:text-sm">
-              {slide.subcopy}
-            </p>
-
-            <div className="mt-6 inline-flex items-center gap-2">
-              <Link
-                href="/admissions#enquiry-form"
-                className="btn-sweep btn-sweep-gold rounded-full bg-white px-6 py-3 text-xs font-bold text-[#333542] shadow-md hover:text-[#333542] sm:text-sm"
+              <div
+                className="flex items-center gap-2 rounded-full bg-[#333542]/50 px-3 py-1.5 backdrop-blur-xs"
+                role="group"
+                aria-label="Hero slide controls"
               >
-                Explore Admissions
-              </Link>
-              <Link
-                href="/admissions#enquiry-form"
-                aria-label="Go to Admission Enquiry"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0011C4] text-[#FDD635] shadow-md transition-transform hover:scale-105"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Thin-Ring Trust Badge */}
-          <div className="flex justify-center lg:col-span-3">
-            <div className="animate-float-gentle flex items-center gap-3 rounded-2xl border border-white/25 bg-[#333542]/55 px-5 py-4 backdrop-blur-xs lg:h-44 lg:w-44 lg:flex-col lg:justify-center lg:rounded-full lg:text-center">
-              <div className="flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3 w-3 fill-[#FDD635] text-[#FDD635]" aria-hidden="true" />
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.pinLeft}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Show slide ${idx + 1}`}
+                    aria-pressed={activeSlide === idx}
+                    className={`h-2 rounded-full transition-all ${
+                      activeSlide === idx ? "w-7 bg-[#FDD635]" : "w-2 bg-white/60 hover:bg-white"
+                    }`}
+                  />
                 ))}
               </div>
-              <div className="flex -space-x-2">
-                <Image
-                  src="/images/logo-crest.png"
-                  alt="School Crest"
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 rounded-full border border-[#FDD635] bg-white object-contain p-0.5"
-                />
-                <Image
-                  src="/images/leadership/founder-farooq-naeemi.jpg"
-                  alt="Founder"
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 rounded-full border border-[#AAD2FF] object-cover object-top"
-                />
-                <Image
-                  src="/images/campus/students-art-activity.jpg"
-                  alt="Students"
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 rounded-full border border-[#FDD635] object-cover"
-                />
-              </div>
-              <div>
-                <p className="font-wordmark text-xl leading-none font-bold text-[#FDD635]">
-                  {SCHOOL_INFO.instagram.followers}+
-                </p>
-                <p className="mt-0.5 text-[10px] text-white/85">{slide.badgeRightTitle}</p>
-              </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Scroll Cue */}
-        <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.2em] text-[#AAD2FF]/80 uppercase">
-          <span>{SCHOOL_INFO.medium} · {SCHOOL_INFO.gradesRange}</span>
-          <a href="#about-ritual" className="inline-flex items-center gap-2 hover:text-[#FDD635]">
-            <span>Browse to Scroll</span>
-            <span aria-hidden="true">&darr;</span>
-          </a>
+          <div className="mt-10 flex items-center justify-between text-[11px] font-semibold tracking-wider text-white/90 uppercase">
+            <span className="rounded-full bg-[#333542]/60 px-3 py-1 backdrop-blur-xs">
+              {SCHOOL_INFO.medium} · {SCHOOL_INFO.gradesRange}
+            </span>
+            <a
+              href="#about-ritual"
+              className="rounded-full bg-[#333542]/60 px-3 py-1 backdrop-blur-xs hover:text-[#FDD635]"
+            >
+              Scroll to Explore &darr;
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

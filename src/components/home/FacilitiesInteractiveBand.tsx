@@ -35,14 +35,20 @@ export function FacilitiesInteractiveBand() {
           </div>
 
           <div className="text-left md:text-right">
-            <h2 className="font-wordmark text-3xl leading-[0.95] font-extrabold text-[#333542] uppercase sm:text-5xl">
+            <h2 className="font-wordmark text-3xl leading-[0.98] font-extrabold text-[#333542] uppercase sm:text-5xl">
               EDUCATION IS{" "}
-              <span className="font-script text-[1.15em] font-normal normal-case text-[#0011C4]">
+              <span
+                style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+                className="font-semibold italic normal-case text-[#0011C4]"
+              >
                 Not
               </span>
               <span className="block">
-                <span className="font-script mr-2 text-[1.1em] font-normal normal-case text-[#FDD635] drop-shadow-[0_1px_1px_rgba(51,53,66,0.35)]">
-                  A Trend
+                <span
+                  style={{ fontFamily: "var(--font-editorial), Georgia, serif" }}
+                  className="mr-2 font-semibold italic normal-case text-[#0011C4] underline decoration-[#FDD635] decoration-4 underline-offset-4"
+                >
+                  a Trend
                 </span>
                 IT&rsquo;S A RITUAL
               </span>

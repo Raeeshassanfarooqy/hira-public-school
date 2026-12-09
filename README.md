@@ -55,7 +55,7 @@ All static images and PDFs served by the website reside in `public/` so you can 
 
 ## Brand Kit (v3.0)
 - **Brand Kit Files:** [assets/brand-kit.md](assets/brand-kit.md) & [assets/Hira_Public_School_Brand_Kit.pdf](assets/Hira_Public_School_Brand_Kit.pdf)
-- **Fonts:** `Barlow Condensed` (condensed display headlines) + `Great Vibes` (editorial script accents) + `Plus Jakarta Sans` (`Uniform`-inspired geometric UI & body)
+- **Fonts:** `Playfair Display` (official editorial serif headlines & accents) + `Barlow Condensed` (metric numerals & showcase titles) + `Plus Jakarta Sans` (`Uniform`-inspired geometric UI & body)
 - **Palette:** Deep Blue `#0011C4`, Golden Yellow `#FDD635`, Baby Blue `#AAD2FF`, Charcoal Gray `#333542`
 
 ---
