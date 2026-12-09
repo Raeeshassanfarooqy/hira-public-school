@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileDown } from "lucide-react";
-import { KEY_COUNTERS, SCHOOL_INFO } from "@/data/school";
+import { ArrowRight } from "lucide-react";
+import { KEY_COUNTERS } from "@/data/school";
 
 const ADMISSION_SPECS = [
   { label: "Grades Offered", value: "Pre-KG / Pre-Nursery – Class 4", accent: false },
@@ -102,15 +102,12 @@ export function SpotlightBento() {
                   <span>Apply for Admission</span>
                   <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
                 </Link>
-                <a
-                  href={SCHOOL_INFO.documents.feeStructure}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/admissions#fee-structure"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#62EAF9]/30 bg-white/5 px-4 py-3.5 text-xs font-bold text-[#62EAF9] hover:bg-white/10"
                 >
-                  <FileDown className="h-4 w-4" aria-hidden="true" />
-                  <span>Fee PDF</span>
-                </a>
+                  <span>View Fee Details</span>
+                </Link>
               </div>
             </div>
 

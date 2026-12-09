@@ -161,6 +161,33 @@ h4,
   transform: translateY(0);
 }
 
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marqueeSlide 32s linear infinite;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-up {
     opacity: 1;
@@ -171,5 +198,9 @@ h4,
   .btn-sweep,
   .nav-link::after {
     transition: none;
+  }
+  .marquee-track,
+  .animate-float-gentle {
+    animation: none;
   }
 }

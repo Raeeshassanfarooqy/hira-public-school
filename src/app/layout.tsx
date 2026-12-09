@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingContactWidget } from "@/components/layout/FloatingContactWidget";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { SCHOOL_INFO } from "@/data/school";
 
 const barlow = Barlow_Condensed({
@@ -86,6 +87,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <ScrollProgressBar />
         <SiteHeader />
         <main id="main-content" className="flex-1">
           {children}

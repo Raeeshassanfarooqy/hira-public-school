@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, FileDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { CampusMarquee } from "@/components/home/CampusMarquee";
 import { PillStatementBand } from "@/components/home/PillStatementBand";
 import { SpotlightBento } from "@/components/home/SpotlightBento";
 import { FourPillarsShowcase } from "@/components/home/FourPillarsShowcase";
@@ -8,12 +9,13 @@ import { FacilitiesInteractiveBand } from "@/components/home/FacilitiesInteracti
 import { LeadershipBentoGrid } from "@/components/home/LeadershipBentoGrid";
 import { NoticesBuzzTabs } from "@/components/home/NoticesBuzzTabs";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { SCHOOL_INFO } from "@/data/school";
+import { AnimatedText } from "@/components/ui/AnimatedText";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <CampusMarquee />
 
       <RevealOnScroll>
         <PillStatementBand />
@@ -46,31 +48,30 @@ export default function HomePage() {
             <span className="inline-block rounded-full bg-[#B0D80B] px-3 py-1 text-xs font-bold text-[#041B26] uppercase">
               Limited Seats · Pre-KG to Class 4
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
-              Begin Your Child&rsquo;s Journey at Hira Public School
-            </h2>
+            <AnimatedText
+              as="h2"
+              text="Begin Your Child's Journey at Hira Public School"
+              className="mt-3 font-display text-3xl font-bold sm:text-4xl"
+            />
             <p className="mt-3 text-sm leading-relaxed text-[#62EAF9]/90 sm:text-base">
-              Submit an online admission enquiry, schedule a campus visit in Dhantola,
-              or download our official 2027 Fee Structure and Prospectus.
+              Explore class-wise admission guidelines, review the full 2027 Fee
+              Structure, or submit an online enquiry for our Dhantola campus.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/admissions#enquiry-form"
-              className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-full bg-[#FFAA00] px-6 py-3.5 text-sm font-bold text-[#041B26] shadow-sm"
+              className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-md bg-[#FFAA00] px-6 py-3.5 text-sm font-bold text-[#041B26] shadow-sm"
             >
               <span>Apply for Admission</span>
               <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
             </Link>
-            <a
-              href={SCHOOL_INFO.documents.feeStructure}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#62EAF9]/40 bg-[#041B26]/50 px-5 py-3.5 text-sm font-bold text-white hover:bg-[#041B26]"
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-md border border-[#62EAF9]/40 bg-[#041B26]/50 px-5 py-3.5 text-sm font-bold text-white hover:bg-[#041B26]"
             >
-              <FileDown className="h-4 w-4 text-[#FFDD15]" aria-hidden="true" />
-              <span>2027 Fee Structure PDF</span>
-            </a>
+              <span>Contact Us</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -110,7 +110,6 @@ export const SCHOOL_INFO = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
   {
     label: "Our School",
     href: "/about",
@@ -132,7 +131,7 @@ export const NAV_ITEMS: NavItem[] = [
         description: "Founder, Managing Director, Principal & SMC",
       },
       {
-        label: "Campus Facilities",
+        label: "Facilities",
         href: "/facilities",
         description: "Smart classrooms, library, sports & martial arts",
       },
@@ -156,11 +155,26 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "Class 4", href: "/admissions/class-4" },
     ],
   },
-  { label: "Academics", href: "/academics" },
+  {
+    label: "Academics",
+    href: "/academics",
+    columns: 1,
+    children: [
+      {
+        label: "Curriculum & Pedagogy",
+        href: "/academics",
+        description: "CBSE, ICSE & WBBSE aligned Pre-KG to Class 4 framework",
+      },
+      {
+        label: "Co-Curricular & Calendar",
+        href: "/academics#co-curricular",
+        description: "Martial arts, Hira Olympics & annual campus schedule",
+      },
+    ],
+  },
   { label: "Notices", href: "/notices" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Disclosure", href: "/mandatory-disclosure" },
-  { label: "Contact", href: "/contact" },
+  { label: "Mandatory Disclosure", href: "/mandatory-disclosure" },
 ];
 
 export const KEY_COUNTERS: StatItem[] = [

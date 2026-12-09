@@ -86,7 +86,7 @@ export function HeroSection() {
         {/* Middle Floating Proof Row */}
         <div className="mt-6 flex flex-col items-start justify-between gap-6 sm:mt-10 sm:flex-row sm:items-center">
           {/* Left Community Avatar Stack */}
-          <div className="rounded-2xl border border-white/20 bg-[#041B26]/65 px-4 py-3 backdrop-blur-md">
+          <div className="animate-float-gentle rounded-2xl border border-white/20 bg-[#041B26]/65 px-4 py-3 backdrop-blur-md">
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2">
                 <Image
@@ -123,7 +123,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Highlight Stat */}
-          <div className="rounded-2xl border border-white/20 bg-[#041B26]/65 px-4 py-3 text-left backdrop-blur-md sm:text-right">
+          <div className="animate-float-gentle rounded-2xl border border-white/20 bg-[#041B26]/65 px-4 py-3 text-left backdrop-blur-md sm:text-right">
             <div className="flex items-center gap-1.5 sm:justify-end">
               <span className="font-wordmark text-2xl leading-none font-bold text-[#FFDD15]">
                 {slide.badgeRightTitle}
