@@ -26,16 +26,16 @@ export function NoticesBuzzTabs() {
           <div
             role="tablist"
             aria-label="Campus update views"
-            className="inline-flex rounded-lg border border-border bg-white p-1"
+            className="inline-flex rounded-full border border-[#D7E6EC] bg-white p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "notices"}
               onClick={() => setActiveTab("notices")}
-              className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === "notices"
-                  ? "bg-navy text-white"
+                  ? "bg-[#035B7B] text-white"
                   : "text-ink-muted hover:text-navy"
               }`}
             >
@@ -47,9 +47,9 @@ export function NoticesBuzzTabs() {
               role="tab"
               aria-selected={activeTab === "instagram"}
               onClick={() => setActiveTab("instagram")}
-              className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === "instagram"
-                  ? "bg-emerald text-white"
+                  ? "bg-[#167B7B] text-white"
                   : "text-ink-muted hover:text-navy"
               }`}
             >

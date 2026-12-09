@@ -1,30 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
 
-  /* Hira Public School Executive Brand Kit (from Crest, IG @hira__public_school & 2027 Fee Form) */
-  --color-navy: #0F2942;
-  --color-navy-dark: #091B2E;
-  --color-navy-light: #1B4268;
-  --color-emerald: #1B6B3A;
-  --color-emerald-dark: #14532D;
-  --color-emerald-soft: #EBF7F0;
-  --color-teal: #0D8A7E;
-  --color-gold: #D4AF37;
-  --color-gold-dark: #B59020;
-  --color-gold-soft: #FEF8E6;
+  /* Dream Colors #6 Theme + Hira Public School Brand System */
+  --color-navy: #035B7B;           /* Blue Sapphire */
+  --color-navy-dark: #041B26;      /* Deep Sapphire Obsidian */
+  --color-navy-light: #0A779E;
+  --color-emerald: #167B7B;        /* Metallic Seaweed */
+  --color-emerald-dark: #0F5959;
+  --color-emerald-soft: #E6F6F6;
+  --color-teal: #167B7B;           /* Metallic Seaweed */
+  --color-sky: #62EAF9;            /* Sky Blue */
+  --color-lime: #B0D80B;           /* Vivid Lime Green */
+  --color-gold: #FFAA00;           /* Chrome Yellow */
+  --color-gold-dark: #E09200;
+  --color-metallic-yellow: #FFDD15;/* Metallic Yellow */
+  --color-gold-soft: #FFF8DB;
 
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F6F8FB;
-  --color-surface-warm: #FAF8F2;
-  --color-surface-sage: #F2F7F4;
-  --color-ink: #1E293B;
-  --color-ink-muted: #475569;
-  --color-border: #E2E8F0;
+  --color-surface-muted: #F3F9FB;
+  --color-surface-warm: #F9FCFD;
+  --color-surface-sage: #ECF7F7;
+  --color-ink: #0C2330;
+  --color-ink-muted: #486575;
+  --color-border: #D7E6EC;
 
-  --shadow-raised: 0 18px 40px -22px rgba(15, 41, 66, 0.35);
+  --shadow-raised: 0 20px 44px -22px rgba(3, 91, 123, 0.35);
 }
 
 html {
@@ -44,10 +48,15 @@ h3,
 h4,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
 }
 
-/* Premier-inspired center-outward gold underline for primary nav links */
+.font-wordmark {
+  font-family: var(--font-wordmark);
+  letter-spacing: -0.02em;
+}
+
+/* Center-outward Chrome Yellow underline for primary nav links */
 .nav-link {
   position: relative;
   transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -89,7 +98,7 @@ h4,
 }
 
 .btn-sweep-gold:hover {
-  box-shadow: inset 0 -4rem 0 0 var(--color-gold-dark);
+  box-shadow: inset 0 -4rem 0 0 var(--color-metallic-yellow);
 }
 
 .btn-sweep-navy:hover {
@@ -124,7 +133,6 @@ h4,
   overflow: hidden;
 }
 
-/* Dropdown menu smooth settle */
 @keyframes dropdownSettle {
   from {
     opacity: 0;
@@ -140,7 +148,6 @@ h4,
   animation: dropdownSettle 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Scroll-reveal entrance animation */
 .reveal-up {
   opacity: 0;
   transform: translateY(24px);

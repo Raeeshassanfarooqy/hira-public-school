@@ -183,7 +183,7 @@ export default function AcademicsPage() {
               </div>
               <Link
                 href="/admissions"
-                className="mt-6 inline-flex items-center gap-2 self-start rounded-md bg-gold px-5 py-2.5 text-sm font-bold text-navy hover:bg-gold-dark"
+                className="btn-sweep btn-sweep-gold mt-6 inline-flex items-center gap-2 self-start rounded-full bg-[#FFAA00] px-5 py-2.5 text-sm font-bold text-[#041B26]"
               >
                 <span>Explore Admissions</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

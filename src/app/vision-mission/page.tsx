@@ -86,7 +86,7 @@ export default function VisionMissionPage() {
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {CORE_VALUES.map((val) => (
                 <div key={val.number} className="rounded-xl border border-border bg-white p-5 shadow-xs">
-                  <span className="font-display text-2xl font-bold text-gold-dark">
+                  <span className="font-wordmark text-3xl font-bold text-[#167B7B]">
                     {val.number}
                   </span>
                   <h3 className="mt-2 font-display text-lg font-bold text-navy">

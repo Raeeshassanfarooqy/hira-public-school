@@ -143,8 +143,8 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
               <span
                 className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
                   isOpen
-                    ? "border-gold bg-gold-soft text-gold-dark"
-                    : "border-border text-ink-muted group-hover:border-gold group-hover:text-gold-dark"
+                    ? "border-[#FFAA00] bg-[#FFF8DB] text-[#041B26]"
+                    : "border-border text-ink-muted group-hover:border-[#FFAA00] group-hover:text-[#041B26]"
                 }`}
               >
                 <ChevronDown

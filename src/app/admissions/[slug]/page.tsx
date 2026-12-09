@@ -95,7 +95,7 @@ export default async function ClassAdmissionPage({
                         href={`/admissions/${c.slug}`}
                         className={`flex items-center justify-between py-2.5 transition-colors duration-200 ${
                           isCurrent
-                            ? "font-bold text-gold-dark"
+                            ? "font-bold text-[#167B7B]"
                             : "text-ink-muted hover:text-navy"
                         }`}
                       >

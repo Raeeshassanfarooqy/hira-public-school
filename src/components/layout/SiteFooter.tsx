@@ -1,197 +1,165 @@
+"use client";
+
+import { FormEvent, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Clock, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SCHOOL_INFO } from "@/data/school";
 
 export function SiteFooter() {
+  const router = useRouter();
+  const [quickEmail, setQuickEmail] = useState("");
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     SCHOOL_INFO.mapQuery
   )}`;
 
+  function handleQuickEnquiry(e: FormEvent) {
+    e.preventDefault();
+    router.push("/admissions#enquiry-form");
+  }
+
   return (
-    <footer className="border-t-4 border-gold bg-navy text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <Image
-                src="/images/logo-crest.png"
-                alt="Hira Public School Crest"
-                width={52}
-                height={52}
-                className="h-13 w-13 rounded-full bg-white p-1 object-contain"
-              />
-              <div>
-                <p className="font-display text-lg font-bold text-white">
-                  {SCHOOL_INFO.name}
-                </p>
-                <p className="text-xs font-medium text-gold">
-                  {SCHOOL_INFO.locationShort}
-                </p>
-              </div>
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              &ldquo;{SCHOOL_INFO.tagline}&rdquo; English-medium education from
-              Pre-KG to Class 4 blending strong foundational academics with
-              Islamic Smart Classes, sports, and character care.
+    <footer className="overflow-hidden bg-[#041B26] text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6">
+        {/* Top Horizontal Nav Bar (Inspired by Images 1 & 2 Footer) */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 text-xs font-semibold tracking-wide text-slate-300">
+          <Link href="/" className="hover:text-[#FFDD15]">Home</Link>
+          <Link href="/about" className="hover:text-[#FFDD15]">Our School</Link>
+          <Link href="/academics" className="hover:text-[#FFDD15]">Academics</Link>
+          <Link href="/admissions" className="hover:text-[#FFDD15]">Admissions</Link>
+          <Link href="/mandatory-disclosure" className="hover:text-[#FFDD15]">Mandatory Disclosure</Link>
+          <Link href="/contact" className="hover:text-[#FFDD15]">Contact</Link>
+        </div>
+
+        {/* Middle 3-Column Executive Info Band */}
+        <div className="grid grid-cols-1 gap-10 py-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-300">
+              <strong className="text-white">{SCHOOL_INFO.name}</strong> — &ldquo;
+              {SCHOOL_INFO.tagline}&rdquo; English-medium education from Pre-KG to Class 4 in
+              Dhantola, Islampur, West Bengal.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <a
-                href={SCHOOL_INFO.instagram.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold"
+
+            {/* Quick Enquiry Email Pill matching Image 2 Footer */}
+            <form onSubmit={handleQuickEnquiry} className="mt-5 flex max-w-sm items-center rounded-full bg-white p-1.5 shadow-sm">
+              <input
+                type="email"
+                aria-label="Enter email to start admission enquiry"
+                placeholder="Parent Email for Updates..."
+                value={quickEmail}
+                onChange={(e) => setQuickEmail(e.target.value)}
+                className="w-full bg-transparent px-3.5 text-xs font-medium text-[#041B26] placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Go to admission enquiry"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFAA00] text-[#041B26] transition-transform hover:scale-105"
               >
-                <Instagram className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>{SCHOOL_INFO.instagram.handle}</span>
-              </a>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+          </div>
+
+          <div className="space-y-4 md:col-span-4">
+            <div>
+              <p className="text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">Email</p>
               <a
-                href={`https://wa.me/${SCHOOL_INFO.whatsappNumber}?text=${encodeURIComponent(
-                  SCHOOL_INFO.phones[0].whatsappPrompt
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-emerald/50 bg-emerald/20 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald"
+                href={`mailto:${SCHOOL_INFO.email}`}
+                className="mt-1 block text-sm font-semibold text-white hover:text-[#FFDD15]"
               >
-                <MessageCircle className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>WhatsApp Desk</span>
+                {SCHOOL_INFO.email}
               </a>
+            </div>
+            <div>
+              <p className="text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">Phone</p>
+              <div className="mt-1 space-y-1 text-sm font-semibold text-white">
+                {SCHOOL_INFO.phones.map((p) => (
+                  <a key={p.raw} href={`tel:+${p.raw}`} className="block hover:text-[#FFDD15]">
+                    {p.display}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">Campus</p>
+              <p className="mt-1 text-xs text-slate-300">{SCHOOL_INFO.address}</p>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h2 className="font-display text-xs font-bold tracking-wider text-gold uppercase">
-              Our School
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+          <div className="md:col-span-3">
+            <p className="text-[11px] font-bold tracking-wider text-[#62EAF9] uppercase">
+              Connect &amp; Resources
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm font-medium text-white">
               <li>
-                <Link href="/about" className="hover:text-gold">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/vision-mission" className="hover:text-gold">
-                  Vision &amp; Mission
-                </Link>
-              </li>
-              <li>
-                <Link href="/leadership" className="hover:text-gold">
-                  Leadership &amp; MD
-                </Link>
-              </li>
-              <li>
-                <Link href="/facilities" className="hover:text-gold">
-                  Campus Facilities
-                </Link>
-              </li>
-              <li>
-                <Link href="/academics" className="hover:text-gold">
-                  Academics
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Admissions & Compliance */}
-          <div className="lg:col-span-3">
-            <h2 className="font-display text-xs font-bold tracking-wider text-gold uppercase">
-              Admissions &amp; Notices
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/admissions" className="hover:text-gold">
-                  Admissions Overview
-                </Link>
-              </li>
-              <li>
-                <Link href="/admissions/nursery" className="hover:text-gold">
-                  Pre-Primary (Pre-KG – UKG)
-                </Link>
-              </li>
-              <li>
-                <Link href="/admissions/class-1" className="hover:text-gold">
-                  Primary Wing (Class 1 – 4)
-                </Link>
-              </li>
-              <li>
-                <Link href="/admissions#fee-structure" className="hover:text-gold">
-                  2027 Fee Structure
-                </Link>
-              </li>
-              <li>
-                <Link href="/notices" className="hover:text-gold">
-                  Notices &amp; Circulars
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-gold">
-                  Photo Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/mandatory-disclosure" className="hover:text-gold">
-                  Mandatory Public Disclosure
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Campus Contact */}
-          <div className="lg:col-span-3">
-            <h2 className="font-display text-xs font-bold tracking-wider text-gold uppercase">
-              Campus Address &amp; Office
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <div>
-                  <p>{SCHOOL_INFO.address}</p>
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
-                  >
-                    <span>Open in Google Maps</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <div className="space-y-1">
-                  {SCHOOL_INFO.phones.map((p) => (
-                    <a
-                      key={p.raw}
-                      href={`tel:+${p.raw}`}
-                      className="block hover:text-gold"
-                    >
-                      {p.display}
-                    </a>
-                  ))}
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <a href={`mailto:${SCHOOL_INFO.email}`} className="hover:text-gold">
-                  {SCHOOL_INFO.email}
+                <a
+                  href={SCHOOL_INFO.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#FFAA00]"
+                >
+                  <span>Instagram ({SCHOOL_INFO.instagram.handle})</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>{SCHOOL_INFO.officeHours}</span>
+              <li>
+                <a
+                  href={`https://wa.me/${SCHOOL_INFO.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#B0D80B]"
+                >
+                  <span>WhatsApp Desk</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#62EAF9]"
+                >
+                  <span>Google Maps Directions</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SCHOOL_INFO.documents.feeStructure}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#FFDD15]"
+                >
+                  <span>2027 Fee Structure PDF</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>
-            &copy; {new Date().getFullYear()} {SCHOOL_INFO.name}, Islampur. All rights reserved.
+        {/* Legal Strip */}
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-5 text-[11px] text-slate-400 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} {SCHOOL_INFO.name}. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link href="/mandatory-disclosure" className="hover:text-white">
+              Mandatory Disclosure
+            </Link>
+            <Link href="/notices" className="hover:text-white">
+              Official Circulars
+            </Link>
+          </div>
+        </div>
+
+        {/* Giant Cropped Brand Wordmark (Inspired by Images 1 & 2 Footer) */}
+        <div className="mt-4 -mb-10 select-none overflow-hidden text-center sm:-mb-14">
+          <p
+            aria-hidden="true"
+            className="font-wordmark text-[clamp(4.25rem,16vw,13.5rem)] leading-[0.82] font-extrabold tracking-tight text-[#FFAA00] uppercase"
+          >
+            HIRA PUBLIC
           </p>
-          <p>English Medium · Pre-KG to Class 4 · Dhantola, West Bengal</p>
         </div>
       </div>
     </footer>

@@ -40,15 +40,16 @@ export interface LeadershipProfile {
 
 export const BRAND_KIT = {
   palette: [
-    { name: "Institutional Navy", hex: "#0F2942", usage: "Primary headers, footers & authority bands" },
-    { name: "Hira Emerald", hex: "#1B6B3A", usage: "School crest green, CTAs & academic tags" },
-    { name: "Crest Gold", hex: "#D4AF37", usage: "Primary Apply CTAs, underlines & awards" },
-    { name: "Fee Teal", hex: "#0D8A7E", usage: "Structured fee bands & highlights" },
-    { name: "Warm Ivory", hex: "#FAF8F2", usage: "Editorial & leadership background surfaces" },
+    { name: "Blue Sapphire", hex: "#035B7B", usage: "Primary institutional surface, dark bands & headings" },
+    { name: "Sky Blue", hex: "#62EAF9", usage: "Electric cyan highlights & dark-mode status tags" },
+    { name: "Chrome Yellow", hex: "#FFAA00", usage: "Primary Apply CTAs, hero wordmark & directional accents" },
+    { name: "Metallic Yellow", hex: "#FFDD15", usage: "Uniform-inspired highlights & hover fills" },
+    { name: "Metallic Seaweed", hex: "#167B7B", usage: "Secondary surfaces, fee bands & action accents" },
+    { name: "Vivid Lime Green", hex: "#B0D80B", usage: "Admissions-open pills & readiness indicators" },
   ],
   fonts: {
-    display: "Montserrat (Executive Display Headings)",
-    body: "Outfit (Geometric Google-Sans-inspired UI & Body)",
+    display: "Barlow Condensed (Architectural Hero & Footer Wordmark)",
+    body: "Plus Jakarta Sans (Editorial Statements & Geometric UI)",
   },
 };
 

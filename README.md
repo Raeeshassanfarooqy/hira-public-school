@@ -54,8 +54,9 @@ All static images and PDFs served by the website reside in `public/` so you can 
    - `RESEND_API_KEY` — Sends formatted HTML email alerts to `hirapublicschool90@gmail.com` (`ADMISSION_NOTIFY_EMAIL`) and an instant confirmation receipt to the parent's email address when provided.
 
 ## Brand Kit
-- **Fonts:** `Montserrat` (headings/display) + `Outfit` (Google-Sans-inspired geometric UI & body)
-- **Palette:** Institutional Navy `#0F2942`, Hira Emerald `#1B6B3A`, Crest Gold `#D4AF37`, Fee Teal `#0D8A7E`, Warm Ivory `#FAF8F2`
+- **Brand Kit Files:** [assets/brand-kit.md](assets/brand-kit.md) & [assets/Hira_Public_School_Brand_Kit.pdf](assets/Hira_Public_School_Brand_Kit.pdf)
+- **Fonts:** `Barlow Condensed` (architectural hero & footer wordmarks) + `Plus Jakarta Sans` (editorial statements & UI body)
+- **Palette (Dream Colors #6):** Blue Sapphire `#035B7B`, Sky Blue `#62EAF9`, Chrome Yellow `#FFAA00`, Metallic Yellow `#FFDD15`, Metallic Seaweed `#167B7B`, Vivid Lime Green `#B0D80B`, Deep Obsidian `#041B26`
 
 ---
 

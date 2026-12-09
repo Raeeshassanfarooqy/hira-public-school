@@ -73,7 +73,7 @@ export default function FacilitiesPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <Link
                 href="/admissions#enquiry-form"
-                className="inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-bold text-navy hover:bg-gold-dark"
+                className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-full bg-[#FFAA00] px-6 py-3 text-sm font-bold text-[#041B26]"
               >
                 <span>Schedule a Campus Visit</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

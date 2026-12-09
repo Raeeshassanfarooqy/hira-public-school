@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Montserrat, Outfit } from "next/font/google";
+import { Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingContactWidget } from "@/components/layout/FloatingContactWidget";
 import { SCHOOL_INFO } from "@/data/school";
 
-const montserrat = Montserrat({
+const barlow = Barlow_Condensed({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  weight: ["700", "800"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
-const outfit = Outfit({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -77,7 +78,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${montserrat.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${jakarta.variable}`}>
       <body className="flex min-h-screen flex-col bg-surface text-ink">
         <a
           href="#main-content"
