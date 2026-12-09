@@ -46,7 +46,7 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
             </span>
           </div>
 
-          {detail.monthlyFee && (
+          {detail.monthlyFee ? (
             <div className="rounded-md border border-border p-3.5">
               <p className="font-bold text-navy">Monthly Fees ({detail.monthlyFee.grade})</p>
               <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
@@ -64,9 +64,16 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
                 </div>
               </div>
             </div>
+          ) : (
+            <div className="rounded-md border border-border bg-surface-muted p-3.5 text-xs">
+              <p className="font-bold text-navy">Monthly Tuition &amp; Vehicle Fees</p>
+              <p className="mt-1 text-ink-muted">
+                Monthly schedule is listed under Pre-KG (₹1,100/mo) and KG (₹1,150/mo) in the 2027 Fee Structure; exact applicability is confirmed by the school office.
+              </p>
+            </div>
           )}
 
-          {detail.sessionCharge && (
+          {detail.sessionCharge ? (
             <div className="rounded-md border border-border p-3.5">
               <p className="font-bold text-navy">
                 Textbook, Session &amp; Uniform ({detail.sessionCharge.grade})
@@ -89,6 +96,13 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
                   <strong className="text-emerald-dark">₹{detail.sessionCharge.subtotal}</strong>
                 </div>
               </div>
+            </div>
+          ) : (
+            <div className="rounded-md border border-border bg-surface-muted p-3.5 text-xs">
+              <p className="font-bold text-navy">Textbook, Session &amp; Uniform Charges</p>
+              <p className="mt-1 text-ink-muted">
+                Annual kit charges are listed under Pre-Nursery / Nursery (Subtotal ₹5,000) in Part D; exact applicability is confirmed by the school office.
+              </p>
             </div>
           )}
 
@@ -143,8 +157,8 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
               <span
                 className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
                   isOpen
-                    ? "border-[#FFAA00] bg-[#FFF8DB] text-[#041B26]"
-                    : "border-border text-ink-muted group-hover:border-[#FFAA00] group-hover:text-[#041B26]"
+                    ? "border-[#FDD635] bg-[#FFF8D6] text-[#333542]"
+                    : "border-border text-ink-muted group-hover:border-[#FDD635] group-hover:text-[#333542]"
                 }`}
               >
                 <ChevronDown

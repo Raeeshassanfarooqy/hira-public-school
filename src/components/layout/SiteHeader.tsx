@@ -77,14 +77,14 @@ export function SiteHeader() {
       } z-40 transition-all duration-500 ${
         transparentMode
           ? "border-b border-transparent bg-transparent text-white"
-          : "border-b border-[#D7E6EC] bg-white/95 text-[#0C2330] shadow-sm backdrop-blur"
+          : "border-b border-[#D6E4F5] bg-white/95 text-[#333542] shadow-sm backdrop-blur"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <Link
           href="/"
           aria-label="Hira Public School home"
-          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFAA00]"
+          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDD635]"
         >
           <Image
             src="/images/logo-crest.png"
@@ -94,21 +94,21 @@ export function SiteHeader() {
             className={`h-10 w-10 rounded-full object-contain p-0.5 transition-all sm:h-11 sm:w-11 ${
               transparentMode
                 ? "border border-white/40 bg-white/95 shadow-sm"
-                : "border border-[#D7E6EC] bg-white"
+                : "border border-[#D6E4F5] bg-white"
             }`}
             priority
           />
           <div>
             <p
               className={`font-display text-base font-bold leading-tight transition-colors sm:text-lg ${
-                transparentMode ? "text-white" : "text-[#035B7B]"
+                transparentMode ? "text-white" : "text-[#0011C4]"
               }`}
             >
               Hira Public School
             </p>
             <p
               className={`text-[11px] font-semibold tracking-wide uppercase transition-colors ${
-                transparentMode ? "text-[#62EAF9]" : "text-[#167B7B]"
+                transparentMode ? "text-[#AAD2FF]" : "text-[#0011C4]"
               }`}
             >
               Islampur · West Bengal
@@ -137,17 +137,17 @@ export function SiteHeader() {
                     className={`nav-link inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold ${
                       transparentMode
                         ? active
-                          ? "is-active text-[#FFDD15]"
-                          : "text-white/95 hover:text-[#FFDD15]"
+                          ? "is-active text-[#FDD635]"
+                          : "text-white/95 hover:text-[#FDD635]"
                         : active
-                          ? "is-active text-[#035B7B]"
-                          : "text-[#0C2330] hover:text-[#035B7B]"
+                          ? "is-active text-[#0011C4]"
+                          : "text-[#333542] hover:text-[#0011C4]"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
                       className={`h-4 w-4 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#FFAA00]" : ""
+                        isOpen ? "rotate-180 text-[#FDD635]" : ""
                       }`}
                       aria-hidden="true"
                     />
@@ -158,7 +158,7 @@ export function SiteHeader() {
                       <div
                         role="menu"
                         style={{ boxShadow: "var(--shadow-raised)" }}
-                        className={`dropdown-animate rounded-xl border border-[#D7E6EC] border-t-2 border-t-[#FFAA00] bg-white p-2.5 text-[#0C2330] ${
+                        className={`dropdown-animate rounded-xl border border-[#D6E4F5] border-t-2 border-t-[#FDD635] bg-white p-2.5 text-[#333542] ${
                           item.columns === 2 ? "grid w-[26rem] grid-cols-2 gap-1" : "w-72 space-y-0.5"
                         }`}
                       >
@@ -171,13 +171,13 @@ export function SiteHeader() {
                               role="menuitem"
                               className={`block rounded-lg px-3 py-2 transition-colors duration-200 ${
                                 subActive
-                                  ? "bg-[#E6F6F6] font-semibold text-[#035B7B]"
-                                  : "hover:bg-[#F3F9FB] hover:text-[#035B7B]"
+                                  ? "bg-[#EFF7FE] font-semibold text-[#0011C4]"
+                                  : "hover:bg-[#F0F6FF] hover:text-[#0011C4]"
                               }`}
                             >
-                              <p className="text-sm font-semibold text-[#041B26]">{sub.label}</p>
+                              <p className="text-sm font-semibold text-[#333542]">{sub.label}</p>
                               {sub.description && (
-                                <p className="mt-0.5 text-xs text-[#486575]">{sub.description}</p>
+                                <p className="mt-0.5 text-xs text-[#5B6073]">{sub.description}</p>
                               )}
                             </Link>
                           );
@@ -197,11 +197,11 @@ export function SiteHeader() {
                 className={`nav-link whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold ${
                   transparentMode
                     ? active
-                      ? "is-active text-[#FFDD15]"
-                      : "text-white/95 hover:text-[#FFDD15]"
+                      ? "is-active text-[#FDD635]"
+                      : "text-white/95 hover:text-[#FDD635]"
                     : active
-                      ? "is-active text-[#035B7B]"
-                      : "text-[#0C2330] hover:text-[#035B7B]"
+                      ? "is-active text-[#0011C4]"
+                      : "text-[#333542] hover:text-[#0011C4]"
                 }`}
               >
                 {item.label}
@@ -213,7 +213,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/contact"
-            className="btn-sweep btn-sweep-gold hidden whitespace-nowrap rounded-md bg-[#FFAA00] px-5 py-2.5 text-sm font-bold text-[#041B26] shadow-xs sm:inline-flex"
+            className="btn-sweep btn-sweep-gold hidden whitespace-nowrap rounded-md bg-[#FDD635] px-5 py-2.5 text-sm font-bold text-[#333542] shadow-xs sm:inline-flex"
           >
             Contact Us
           </Link>
@@ -224,8 +224,8 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors xl:hidden ${
               transparentMode
-                ? "border-white/30 bg-white/15 text-white hover:bg-[#FFAA00] hover:text-[#041B26]"
-                : "border-[#D7E6EC] bg-[#F3F9FB] text-[#035B7B] hover:bg-[#FFDD15] hover:text-[#041B26]"
+                ? "border-white/30 bg-white/15 text-white hover:bg-[#FDD635] hover:text-[#333542]"
+                : "border-[#D6E4F5] bg-[#F0F6FF] text-[#0011C4] hover:bg-[#FDD635] hover:text-[#333542]"
             }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -237,14 +237,14 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="dropdown-animate max-h-[80vh] overflow-y-auto border-t border-[#D7E6EC] bg-white px-4 py-4 text-[#0C2330] xl:hidden"
+          className="dropdown-animate max-h-[80vh] overflow-y-auto border-t border-[#D6E4F5] bg-white px-4 py-4 text-[#333542] xl:hidden"
         >
           <nav aria-label="Mobile" className="space-y-1.5">
             {NAV_ITEMS.map((item) => {
               if (item.children) {
                 const subOpen = !!mobileAccordions[item.label];
                 return (
-                  <div key={item.label} className="overflow-hidden rounded-lg border border-[#D7E6EC]">
+                  <div key={item.label} className="overflow-hidden rounded-lg border border-[#D6E4F5]">
                     <button
                       type="button"
                       aria-expanded={subOpen}
@@ -254,27 +254,27 @@ export function SiteHeader() {
                           [item.label]: !prev[item.label],
                         }))
                       }
-                      className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-bold text-[#035B7B]"
+                      className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-bold text-[#0011C4]"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-300 ${
-                          subOpen ? "rotate-180 text-[#FFAA00]" : ""
+                          subOpen ? "rotate-180 text-[#FDD635]" : ""
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                     <div className="accordion-panel" data-open={subOpen ? "true" : "false"}>
                       <div>
-                        <div className="grid grid-cols-1 gap-1 border-t border-[#D7E6EC] bg-[#F3F9FB] p-2 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-1 border-t border-[#D6E4F5] bg-[#F0F6FF] p-2 sm:grid-cols-2">
                           {item.children.map((sub) => (
                             <Link
                               key={sub.href}
                               href={sub.href}
                               className={`block rounded px-3 py-2 text-sm ${
                                 pathname === sub.href
-                                  ? "bg-[#E6F6F6] font-semibold text-[#035B7B]"
-                                  : "text-[#0C2330] hover:bg-white"
+                                  ? "bg-[#EFF7FE] font-semibold text-[#0011C4]"
+                                  : "text-[#333542] hover:bg-white"
                               }`}
                             >
                               {sub.label}
@@ -292,8 +292,8 @@ export function SiteHeader() {
                   href={item.href}
                   className={`block rounded-lg px-3.5 py-2.5 text-sm font-semibold ${
                     pathname === item.href
-                      ? "bg-[#E6F6F6] text-[#035B7B]"
-                      : "text-[#0C2330] hover:bg-[#F3F9FB]"
+                      ? "bg-[#EFF7FE] text-[#0011C4]"
+                      : "text-[#333542] hover:bg-[#F0F6FF]"
                   }`}
                 >
                   {item.label}
@@ -303,7 +303,7 @@ export function SiteHeader() {
             <div className="pt-3">
               <Link
                 href="/contact"
-                className="btn-sweep btn-sweep-gold block w-full rounded-md bg-[#FFAA00] px-4 py-3 text-center text-sm font-bold text-[#041B26]"
+                className="btn-sweep btn-sweep-gold block w-full rounded-md bg-[#FDD635] px-4 py-3 text-center text-sm font-bold text-[#333542]"
               >
                 Contact Us
               </Link>

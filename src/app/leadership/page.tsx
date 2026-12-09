@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Award, CheckCircle2, Quote, Users } from "lucide-react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
+import { Award, CheckCircle2, Users } from "lucide-react";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { INAUGURATION_PATRONS, LEADERSHIP_PROFILES } from "@/data/school";
@@ -17,7 +17,7 @@ export default function LeadershipPage() {
       <PageBanner
         eyebrow="Our School"
         title="Leadership & Governance"
-        subtitle="Guided by Founder Dr. Muhammed Farooq Naeemi Al Bukhari, Managing Director Advocate Rahuf Bukhari, dedicated educators, and community patrons."
+        subtitle="Founder Dr. Muhammed Farooq Naeemi Al Bukhari and Managing Director Advocate Rahuf Bukhari lead Hira Public School."
         breadcrumb="Leadership & Governance"
       />
 
@@ -28,7 +28,7 @@ export default function LeadershipPage() {
               <article className="grid grid-cols-1 items-start gap-8 rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12">
                 <div className={`lg:col-span-4 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                   <div className="relative mx-auto aspect-[3/4] max-w-xs overflow-hidden rounded-xl border-2 border-gold/40 bg-navy-dark shadow-sm">
-                    <Image
+                    <SmoothImage
                       src={leader.image}
                       alt={leader.imageAlt}
                       fill
@@ -49,10 +49,9 @@ export default function LeadershipPage() {
                 </div>
 
                 <div className={`lg:col-span-8 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <Quote className="h-8 w-8 text-gold" aria-hidden="true" />
-                  <blockquote className="mt-3 font-display text-xl font-bold leading-snug text-navy sm:text-2xl">
-                    &ldquo;{leader.quote}&rdquo;
-                  </blockquote>
+                  <p className="font-display text-xl font-bold leading-snug text-navy sm:text-2xl">
+                    {leader.summary}
+                  </p>
 
                   {/* Designations & Credentials */}
                   <ul className="mt-5 grid grid-cols-1 gap-2 rounded-xl border border-border bg-surface-muted p-4 sm:grid-cols-2">

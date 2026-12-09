@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { PageBanner } from "@/components/ui/PageBanner";
@@ -8,7 +8,7 @@ import { FACILITIES } from "@/data/school";
 export const metadata: Metadata = {
   title: "Campus Facilities",
   description:
-    "Explore Islamic Smart Classrooms, Library & Discovery Lab, Hira Olympics playground, martial arts courtyard, creative arts, and campus safety at Hira Public School.",
+    "Hira Public School facilities in Dhantola include Islamic Smart Classrooms, a library, sports ground, martial arts courtyard, arts spaces, and campus transport.",
 };
 
 export default function FacilitiesPage() {
@@ -17,7 +17,7 @@ export default function FacilitiesPage() {
       <PageBanner
         eyebrow="Campus Infrastructure"
         title="Campus Facilities & Learning Spaces"
-        subtitle="Purpose-built learning environments in Dhantola, Islampur designed to nurture curiosity, discipline, creativity, and physical vitality."
+        subtitle="See the smart classrooms, library, sports ground, martial arts courtyard, arts spaces, and other facilities at Hira in Dhantola."
         breadcrumb="Facilities"
       />
 
@@ -30,7 +30,7 @@ export default function FacilitiesPage() {
             >
               <div className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface-muted">
-                  <Image
+                  <SmoothImage
                     src={facility.image}
                     alt={facility.imageAlt}
                     fill
@@ -73,7 +73,7 @@ export default function FacilitiesPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <Link
                 href="/admissions#enquiry-form"
-                className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-full bg-[#FFAA00] px-6 py-3 text-sm font-bold text-[#041B26]"
+                className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-full bg-[#FDD635] px-6 py-3 text-sm font-bold text-[#333542]"
               >
                 <span>Schedule a Campus Visit</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

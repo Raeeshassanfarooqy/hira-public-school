@@ -19,12 +19,12 @@ const MISSION_PILLARS = [
     text: "Combine interactive digital smart classrooms with daily Sunnah etiquette, empathy, and ethical awareness.",
   },
   {
-    title: "Whole-Child Wellness",
-    text: "Support physical health through martial arts, Hira Olympics sports, and campus seasonal fruits and healthy snacks.",
+    title: "Sports & Daily Care",
+    text: "Pupils take part in martial arts, Hira Olympics, and daily outdoor play. Seasonal fruit and snacks are provided.",
   },
   {
-    title: "Accessible Quality Education",
-    text: "Keep modern primary education transparent, welcoming, and affordable for families across Dhantola and Islampur.",
+    title: "Admissions & Fees",
+    text: "Families can review the current fee structure and contact the school office about admissions.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function VisionMissionPage() {
       <PageBanner
         eyebrow="Purpose & Principles"
         title="Vision, Mission & Core Values"
-        subtitle="Every classroom, assembly, and sports field at Hira Public School is guided by academic clarity and enduring moral purpose."
+        subtitle="Hira Public School teaches English-medium classes from Pre-KG through Class 4, alongside Islamic Studies and daily Sunnah manners."
         breadcrumb="Vision & Mission"
       />
 
@@ -47,10 +47,9 @@ export default function VisionMissionPage() {
               </span>
               <h2 className="mt-5 font-display text-3xl font-bold">Our Vision</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-200">
-                To nurture confident, compassionate, and intellectually curious young
-                learners in Islampur and Uttar Dinajpur by uniting modern English-medium
-                foundational academics with strong moral and Islamic character—making every
-                classroom a true pathway to the future.
+                Hira Public School provides English-medium education from Pre-KG through
+                Class 4 in Dhantola, with Islamic Studies and daily Sunnah manners alongside
+                academic lessons.
               </p>
             </div>
 
@@ -81,12 +80,17 @@ export default function VisionMissionPage() {
               <p className="text-xs font-bold tracking-widest uppercase">Five Institutional Values</p>
             </div>
             <h2 className="mt-2 font-display text-3xl font-bold text-navy">
-              Core Values We Live Every Day
+              The School's Values
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-              {CORE_VALUES.map((val) => (
-                <div key={val.number} className="rounded-xl border border-border bg-white p-5 shadow-xs">
-                  <span className="font-wordmark text-3xl font-bold text-[#167B7B]">
+              {CORE_VALUES.map((val, idx) => (
+                <div
+                  key={val.number}
+                  className={`rounded-xl border border-border bg-white p-5 shadow-xs ${
+                    idx === CORE_VALUES.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+                  }`}
+                >
+                  <span className="font-wordmark text-3xl font-bold text-[#0011C4]">
                     {val.number}
                   </span>
                   <h3 className="mt-2 font-display text-lg font-bold text-navy">

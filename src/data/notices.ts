@@ -66,7 +66,7 @@ export const NOTICES: NoticeItem[] = [
     date: "Nov 13, 2026",
     category: "Events & Sports",
     summary:
-      "Students celebrated Children's Day with creative classroom activities, cheerful stage moments, and special appreciation from teachers.",
+      "Students took part in classroom activities and stage performances for Children's Day.",
     sourceTag: "Instagram Campus Event",
     externalUrl: "https://www.instagram.com/hira__public_school/",
     externalLabel: "See Post on Instagram",
@@ -118,11 +118,11 @@ export const INSTAGRAM_HIGHLIGHTS: InstagramHighlight[] = [
   },
   {
     id: "ig-assembly",
-    title: "Warm Morning Courtyard Assembly",
+    title: "Morning Courtyard Assembly",
     date: "Nov 23, 2026",
     tag: "Campus Routine",
     caption:
-      "Morning lines, discipline, and joyful energy as students gather in the courtyard before heading to Islamic Smart Classes.",
+      "Students gather in the courtyard for morning assembly before classes begin.",
     image: "/images/campus/campus-hero.jpg",
     url: "https://www.instagram.com/hira__public_school/",
   },
@@ -132,7 +132,7 @@ export const INSTAGRAM_HIGHLIGHTS: InstagramHighlight[] = [
     date: "Campus Showcase",
     tag: "Arts & Crafts",
     caption:
-      "Young artists proudly presenting their colorful matchstick-and-paper house collages outside the Hira Education Centre wing.",
+      "Students display paper and matchstick house collages outside the Hira Education Centre wing.",
     image: "/images/campus/campus-craft-courtyard.jpg",
     url: "https://www.instagram.com/hira__public_school/",
   },

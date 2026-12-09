@@ -32,7 +32,7 @@ export interface LeadershipProfile {
   credentials: string[];
   name: string;
   nameNote: string;
-  quote: string;
+  summary: string;
   message: string[];
   image: string;
   imageAlt: string;
@@ -40,16 +40,15 @@ export interface LeadershipProfile {
 
 export const BRAND_KIT = {
   palette: [
-    { name: "Blue Sapphire", hex: "#035B7B", usage: "Primary institutional surface, dark bands & headings" },
-    { name: "Sky Blue", hex: "#62EAF9", usage: "Electric cyan highlights & dark-mode status tags" },
-    { name: "Chrome Yellow", hex: "#FFAA00", usage: "Primary Apply CTAs, hero wordmark & directional accents" },
-    { name: "Metallic Yellow", hex: "#FFDD15", usage: "Uniform-inspired highlights & hover fills" },
-    { name: "Metallic Seaweed", hex: "#167B7B", usage: "Secondary surfaces, fee bands & action accents" },
-    { name: "Vivid Lime Green", hex: "#B0D80B", usage: "Admissions-open pills & readiness indicators" },
+    { name: "Deep Blue", hex: "#0011C4", usage: "Primary brand authority, expanded showcase cards & CTAs" },
+    { name: "Golden Yellow", hex: "#FDD635", usage: "Editorial script highlights, active buttons & badges" },
+    { name: "Baby Blue", hex: "#AAD2FF", usage: "Soft surface washes, pill tags & crisp borders" },
+    { name: "Charcoal Gray", hex: "#333542", usage: "Primary typography, dark architectural bands & footer" },
   ],
   fonts: {
-    display: "Barlow Condensed (Architectural Hero & Footer Wordmark)",
-    body: "Plus Jakarta Sans (Editorial Statements & Geometric UI)",
+    display: "Barlow Condensed (Condensed Editorial Display)",
+    script: "Great Vibes (Golden Yellow Script Accent)",
+    body: "Plus Jakarta Sans (Uniform-inspired Geometric UI & Body)",
   },
 };
 
@@ -57,7 +56,7 @@ export const SCHOOL_INFO = {
   name: "Hira Public School",
   shortName: "HPS Islampur",
   medium: "English Medium",
-  tagline: "School is not just a building, it's a pathway to the future.",
+  tagline: "English-medium learning in Dhantola since 2019.",
   establishedNote: "Est. 2019 (Crest) · Campus Wing Inaugurated March 2023",
   gradesRange: "Pre-KG – Class 4",
   locationShort: "Dhantola, Islampur, West Bengal",
@@ -99,7 +98,7 @@ export const SCHOOL_INFO = {
     url: "https://www.instagram.com/hira__public_school/",
     followers: "1,493",
     posts: "147",
-    bio: "School is not just a building, it's a pathway to the future · Iwa Chowk | Dhantola | West Bengal",
+    bio: "Founder of Hira Public School · Iwa Chowk | Dhantola | West Bengal",
   },
   documents: {
     feeStructure: "/documents/Hira_Public_School_Fee_Structure_2027.pdf",
@@ -201,11 +200,11 @@ export const KEY_COUNTERS: StatItem[] = [
     sublabel: "@hira__public_school followers & families",
   },
   {
-    id: "journey",
+    id: "founded",
     value: 2019,
     suffix: "",
     displayText: "Since 2019",
-    label: "Dedicated Legacy",
+    label: "School opened",
     sublabel: "Serving Dhantola & Islampur families",
   },
 ];
@@ -220,13 +219,13 @@ export const WHY_CHOOSE_ITEMS = [
   {
     title: "Islamic Smart Classes",
     description:
-      "Interactive digital classroom learning seamlessly paired with daily Sunnah etiquette, moral values, and Islamic character building.",
+      "Lessons use digital smart boards and include Islamic Studies and daily Sunnah manners.",
     icon: "MonitorPlay",
   },
   {
     title: "Trained & Caring Educators",
     description:
-      "Dedicated teachers who nurture foundational literacy, joyful curiosity, and individualized attention for every child.",
+      "Teachers work with pupils on early reading, writing, and mathematics.",
     icon: "Users",
   },
   {
@@ -238,7 +237,7 @@ export const WHY_CHOOSE_ITEMS = [
   {
     title: "Seasonal Fruits & Healthy Snacks",
     description:
-      "Whole-child care on campus featuring nutritious seasonal fruits and healthy snacks to support growing young learners.",
+      "Seasonal fruit and snacks are provided to pupils during the school day.",
     icon: "HeartHandshake",
   },
   {
@@ -255,9 +254,9 @@ export const FACILITIES: FacilityItem[] = [
     number: "01",
     title: "Islamic Smart Classrooms",
     shortDesc:
-      "Bright classrooms equipped with interactive smart boards blending visual phonics, numeracy, and moral instruction.",
+      "Bright classrooms with interactive smart boards for phonics, maths, and lessons.",
     fullDesc:
-      "Our bright, well-ventilated classrooms bring foundational lessons to life with digital smart boards, visual storytelling, and interactive phonics—integrated with Islamic moral education and daily Sunnah values.",
+      "Classrooms use digital smart boards for visual lessons and phonics practice. Islamic Studies and daily Sunnah manners are part of school life.",
     highlights: [
       "Interactive smart board visuals for Pre-KG to Class 4",
       "Child-friendly seating and bright learning displays",
@@ -271,7 +270,7 @@ export const FACILITIES: FacilityItem[] = [
     number: "02",
     title: "Library & Discovery Lab",
     shortDesc:
-      "Curated children's reading corner paired with guided early computer literacy and hands-on discovery stations.",
+      "A reading corner, beginner computer activities, and hands-on learning materials.",
     fullDesc:
       "Students build early reading habits with illustrated storybooks, encyclopedias, and globes while gaining age-appropriate digital familiarity at guided computer learning stations.",
     highlights: [
@@ -289,7 +288,7 @@ export const FACILITIES: FacilityItem[] = [
     shortDesc:
       "Active outdoor play, cricket matches, musical chair races, and our flagship Hira Olympics & Little Olympians meets.",
     fullDesc:
-      "Physical vitality is central to childhood at Hira Public School. Our open courtyard and playground host daily games, cricket practice, and annual Hira Olympics & Little Olympians athletic meets.",
+      "The courtyard and playground are used for daily games, cricket practice, and the annual Hira Olympics and Little Olympians meets.",
     highlights: [
       "Annual Hira Olympics (Classes 1–4) & Little Olympians (Pre-School)",
       "Team cricket, sprint tracks, and fun relay races",
@@ -317,18 +316,18 @@ export const FACILITIES: FacilityItem[] = [
   {
     id: "arts-surprise-activities",
     number: "05",
-    title: "Arts, Crafts & Surprise Activities",
+    title: "Arts, Crafts & School Events",
     shortDesc:
       "Hands-on model making, drawing showcases, stage skits, and creative surprise activity days.",
     fullDesc:
-      "Creativity thrives through regular craft workshops, architectural paper-house collages, stage dramas, and surprise activity sessions designed to build joyful expression and fine motor skills.",
+      "Pupils make paper models and drawings, perform stage skits, and take part in school events.",
     highlights: [
       "Weekly drawing, paper-craft & model-making sessions",
       "Stage skits, Children's Day & cultural showcases",
-      "Surprise creative activities across all classes",
+      "Creative activities across classes",
     ],
     image: "/images/campus/students-art-activity.jpg",
-    imageAlt: "Hira Public School students joyfully displaying colorful house craft drawings",
+    imageAlt: "Hira Public School students displaying house craft drawings",
   },
   {
     id: "campus-safety-nutrition",
@@ -337,7 +336,7 @@ export const FACILITIES: FacilityItem[] = [
     shortDesc:
       "Supervised campus environment, optional school vehicle connectivity, and seasonal fruits & healthy snacks provided.",
     fullDesc:
-      "Parents trust Hira Public School for holistic care—from a secure walled courtyard and optional monthly school vehicle routes across Dhantola & Islampur to nutritious seasonal fruits and snacks.",
+      "The campus has a walled courtyard. School transport is available on selected routes, and seasonal fruit and snacks are provided.",
     highlights: [
       "Seasonal fruits & healthy snacks provided on campus",
       "Affordable monthly vehicle transport option",
@@ -361,12 +360,12 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       "Director, Quadisiyya Islamic Complex & Tayba Centre (Kollam, Kerala)",
       "National President, Sunni Students' Federation (SSF) · Author & Scholar",
     ],
-    quote:
-      "School is not just a building, it's a pathway to the future—illuminating minds with knowledge and hearts with prophetic grace and values.",
+    summary:
+      "Founded Hira Public School in Dhantola in 2019; also serves as General Secretary of the Indian Welfare Association.",
     message: [
-      "When we laid the foundation for Hira Public School in Dhantola, Islampur, our vision was to build a sanctuary of learning where rural and semi-urban families could access high-standard English-medium education enriched by moral clarity and spiritual warmth.",
-      "Working hand in hand with the Indian Welfare Association (IWA), dedicated scholars, and generous community patrons—including the March 2023 inauguration of our Hira Education Centre wing—we continue to expand opportunities so every child learns with dignity, curiosity, and ethical strength.",
-      "Education at its finest transforms not just one student, but an entire generation. May Hira Public School continue to nurture thoughtful, compassionate leaders for tomorrow.",
+      "Hira Public School opened in Dhantola in 2019 and teaches English-medium classes from Pre-KG through Class 4.",
+      "The Hira Education Centre campus wing was inaugurated in March 2023. The Indian Welfare Association is listed among the school's founding organisations.",
+      "School activities include smart classes, arts and crafts, martial arts, and the annual Hira Olympics.",
     ],
     image: "/images/leadership/founder-farooq-naeemi.jpg",
     imageAlt: "Dr. Muhammed Farooq Naeemi Al Bukhari, Founder of Hira Public School",
@@ -381,12 +380,11 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       "Managing Director, Hira Public School",
       "Legal Counsel & Institutional Governance Lead",
     ],
-    quote:
-      "Strong governance, transparent policies, and deep care for every family ensure our school remains both trustworthy and accessible.",
+    summary: "Advocate Rahuf Bukhari is the Managing Director of Hira Public School.",
     message: [
-      "At Hira Public School, institutional stewardship means honoring every promise we make to parents—from transparent, clearly itemized fees and safe campus transport to dedicated educators and ethical administration.",
-      "As Managing Director, my focus is ensuring that our academic vision translates into reliable day-to-day operations, compliant public disclosures, and continuous campus growth across Dhantola and Islampur.",
-      "We are deeply grateful to the parents and community members who entrust their children's foundational years to our care.",
+      "The school publishes its fee structure and mandatory disclosures for families.",
+      "School transport is available on selected routes in Dhantola and Islampur. Contact the office to confirm route availability.",
+      "For current fees, admission requirements, or school records, contact the Hira Public School office.",
     ],
     image: "/images/leadership/leader-md-rahuf.jpg",
     imageAlt: "Representative portrait for Advocate Rahuf Bukhari, Managing Director of Hira Public School",
@@ -400,12 +398,11 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     credentials: [
       "Academic & Campus Leadership (Pre-KG to Class 4)",
     ],
-    quote:
-      "Every morning assembly begins with warmth, discipline, and purpose—making every school day safe, joyful, and meaningful.",
+    summary: "The Principal leads teaching and academic life from Pre-KG through Class 4.",
     message: [
-      "Welcome to Hira Public School. From Pre-KG and Nursery through Class 4, our trained educators focus closely on each child's foundational literacy, numeracy, creativity, and everyday manners.",
-      "Whether students are exploring concepts in our Islamic Smart Classes, crafting colorful models with classmates, practicing martial arts in the courtyard, or cheering at the annual Hira Olympics, we strive to cultivate both capability and kindness.",
-      "We warmly invite parents to visit our Dhantola campus near Iwa Chowk, meet our teachers, and partner with us in your child's earliest and most formative years.",
+      "Hira Public School teaches English, mathematics, environmental studies, languages, and Islamic Studies.",
+      "The school day includes morning assembly. Pupils also take part in arts and crafts, martial arts, and sports.",
+      "Families can contact the school office to ask about admissions or arrange a campus visit in Dhantola.",
     ],
     image: "/images/leadership/leader-principal.jpg",
     imageAlt: "Representative portrait for Hira Public School Principal",
@@ -431,12 +428,12 @@ export const ACADEMIC_STAGES = [
     grades: "Pre-KG · Pre-Nursery · Nursery · KG · LKG · UKG",
     ageRange: "2.5 – 6 Years",
     summary:
-      "Gentle transition from home to school through phonics, sensory crafts, moral stories, seasonal nutrition, and Little Olympians play.",
+      "Early-years classes cover English phonics, counting, moral stories, crafts, and physical play.",
     subjects: [
       "English Phonics & Rhymes",
       "Early Numeracy & Shapes",
       "Moral Habits & Sunnah Etiquette",
-      "Art, Craft & Surprise Activities",
+      "Art & Craft",
     ],
   },
   {
@@ -444,7 +441,7 @@ export const ACADEMIC_STAGES = [
     grades: "Class 1 · Class 2 · Class 3 · Class 4",
     ageRange: "6 – 10 Years",
     summary:
-      "Structured English-medium learning aligned with CBSE, ICSE, and WBBSE competencies—strengthening reading fluency, math reasoning, and digital awareness.",
+      "English-medium classes cover English, mathematics, environmental studies, languages, and Islamic Studies.",
     subjects: [
       "English & Grammar",
       "Mathematics & Mental Reasoning",
@@ -458,22 +455,22 @@ export const CORE_VALUES = [
   {
     number: "01",
     title: "Faith & Moral Integrity",
-    description: "Grounding daily speech and conduct in Sunnah manners, honesty, and respect for elders.",
+    description: "Daily Sunnah manners, honesty, and respect for elders.",
   },
   {
     number: "02",
     title: "Academic Curiosity",
-    description: "Building joyful reading, questioning, and problem-solving habits from the earliest years.",
+    description: "Reading, asking questions, and solving problems from the early years.",
   },
   {
     number: "03",
-    title: "Joyful Creativity",
-    description: "Celebrating arts, crafts, stage dramas, and hands-on surprise activities every week.",
+    title: "Creativity",
+    description: "Arts, crafts, and stage performances during the school year.",
   },
   {
     number: "04",
     title: "Discipline & Vitality",
-    description: "Cultivating confidence and physical fitness through martial arts and Hira Olympics.",
+    description: "Martial arts practice and participation in Hira Olympics.",
   },
   {
     number: "05",

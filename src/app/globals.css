@@ -4,31 +4,32 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-wordmark: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-script), Georgia, cursive;
 
-  /* Dream Colors #6 Theme + Hira Public School Brand System */
-  --color-navy: #035B7B;           /* Blue Sapphire */
-  --color-navy-dark: #041B26;      /* Deep Sapphire Obsidian */
-  --color-navy-light: #0A779E;
-  --color-emerald: #167B7B;        /* Metallic Seaweed */
-  --color-emerald-dark: #0F5959;
-  --color-emerald-soft: #E6F6F6;
-  --color-teal: #167B7B;           /* Metallic Seaweed */
-  --color-sky: #62EAF9;            /* Sky Blue */
-  --color-lime: #B0D80B;           /* Vivid Lime Green */
-  --color-gold: #FFAA00;           /* Chrome Yellow */
-  --color-gold-dark: #E09200;
-  --color-metallic-yellow: #FFDD15;/* Metallic Yellow */
-  --color-gold-soft: #FFF8DB;
+  /* Image 2 Exact Color Combination: Deep Blue, Golden Yellow, Baby Blue, Charcoal Gray */
+  --color-navy: #0011C4;           /* Deep Blue */
+  --color-navy-dark: #333542;      /* Charcoal Gray dark surfaces */
+  --color-navy-light: #1F32DF;
+  --color-emerald: #0011C4;        /* Unified Deep Blue primary action */
+  --color-emerald-dark: #000B8A;
+  --color-emerald-soft: #EBF3FF;
+  --color-teal: #0011C4;
+  --color-sky: #AAD2FF;            /* Baby Blue */
+  --color-lime: #FDD635;           /* Golden Yellow highlights */
+  --color-gold: #FDD635;           /* Golden Yellow */
+  --color-gold-dark: #E8BE14;
+  --color-metallic-yellow: #FEE15A;
+  --color-gold-soft: #FFF8D6;
 
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F3F9FB;
-  --color-surface-warm: #F9FCFD;
-  --color-surface-sage: #ECF7F7;
-  --color-ink: #0C2330;
-  --color-ink-muted: #486575;
-  --color-border: #D7E6EC;
+  --color-surface-muted: #F0F6FF;  /* Baby-Blue tinted crisp light surface */
+  --color-surface-warm: #F8FAFF;
+  --color-surface-sage: #EAF3FF;
+  --color-ink: #333542;            /* Charcoal Gray */
+  --color-ink-muted: #5B6073;
+  --color-border: #D6E4F5;
 
-  --shadow-raised: 0 20px 44px -22px rgba(3, 91, 123, 0.35);
+  --shadow-raised: 0 22px 44px -20px rgba(0, 17, 196, 0.25);
 }
 
 html {
@@ -48,15 +49,20 @@ h3,
 h4,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .font-wordmark {
   font-family: var(--font-wordmark);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
-/* Center-outward Chrome Yellow underline for primary nav links */
+.font-script {
+  font-family: var(--font-script), Georgia, cursive;
+  font-weight: 400;
+}
+
+/* Center-outward Golden Yellow underline for primary nav links */
 .nav-link {
   position: relative;
   transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -98,11 +104,11 @@ h4,
 }
 
 .btn-sweep-gold:hover {
-  box-shadow: inset 0 -4rem 0 0 var(--color-metallic-yellow);
+  box-shadow: inset 0 -4rem 0 0 var(--color-gold-dark);
 }
 
 .btn-sweep-navy:hover {
-  box-shadow: inset 0 -4rem 0 0 var(--color-navy-dark);
+  box-shadow: inset 0 -4rem 0 0 var(--color-emerald-dark);
 }
 
 .btn-sweep-emerald:hover {

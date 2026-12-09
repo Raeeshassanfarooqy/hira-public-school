@@ -1,61 +1,81 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SmoothImage } from "@/components/ui/SmoothImage";
-import { SCHOOL_INFO } from "@/data/school";
+
+const PILL_TAGS = [
+  { label: "English Medium", bg: "bg-[#AAD2FF]/45 text-[#333542]" },
+  { label: "Islamic Smart", bg: "bg-[#FDD635]/45 text-[#333542]" },
+  { label: "Martial Arts", bg: "bg-[#333542]/10 text-[#333542]" },
+  { label: "Hira Olympics", bg: "bg-[#0011C4]/10 text-[#0011C4]" },
+];
 
 export function PillStatementBand() {
   return (
-    <section className="bg-[#F3F9FB] py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-        <p className="font-display text-2xl leading-[1.32] font-semibold tracking-tight text-[#041B26] sm:text-4xl lg:text-[2.75rem]">
-          Nurturing the future of{" "}
-          <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#62EAF9] bg-[#035B7B] shadow-xs sm:h-10 sm:w-20">
-            <SmoothImage
-              src="/images/facilities/facility-smart-class.jpg"
-              alt="Islamic Smart Classrooms"
-              width={80}
-              height={40}
-              className="h-full w-full object-cover"
-            />
-          </span>{" "}
-          primary education with{" "}
-          <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#B0D80B] bg-[#167B7B] shadow-xs sm:h-10 sm:w-20">
-            <SmoothImage
-              src="/images/campus/students-art-activity.jpg"
-              alt="Student creative crafts"
-              width={80}
-              height={40}
-              className="h-full w-full object-cover"
-            />
-          </span>{" "}
-          Islamic smart classes,{" "}
-          <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#FFDD15] bg-[#FFAA00] shadow-xs sm:h-10 sm:w-20">
-            <SmoothImage
-              src="/images/facilities/facility-martial-arts.jpg"
-              alt="Martial arts discipline"
-              width={80}
-              height={40}
-              className="h-full w-full object-cover"
-            />
-          </span>{" "}
-          moral discipline, and{" "}
-          <span className="mx-1 inline-flex h-8 w-16 align-middle overflow-hidden rounded-full border-2 border-[#035B7B] bg-[#041B26] shadow-xs sm:h-10 sm:w-20">
-            <SmoothImage
-              src="/images/facilities/facility-sports-olympics.jpg"
-              alt="Hira Olympics sports"
-              width={80}
-              height={40}
-              className="h-full w-full object-cover"
-            />
-          </span>{" "}
-          joyful growth.
-        </p>
+    <section id="about-ritual" className="bg-white py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Left Editorial Statement (Image 1 Bottom-Left Style) */}
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F0F6FF] px-3 py-1 text-[11px] font-bold tracking-wider text-[#0011C4] uppercase">
+              <span className="h-2 w-2 rounded-full bg-[#FDD635]" />
+              <span>Hira Public · About Us</span>
+            </span>
 
-        <p className="mx-auto mt-6 max-w-2xl text-xs font-medium text-[#486575] sm:text-sm">
-          {SCHOOL_INFO.medium} · Pre-KG to Class 4 · Aligned with CBSE, ICSE &amp; WBBSE ·{" "}
-          <Link href="/about" className="font-bold text-[#035B7B] underline hover:text-[#167B7B]">
-            Read our school story
-          </Link>
-        </p>
+            <h2 className="mt-4 font-wordmark text-4xl leading-[0.95] font-extrabold text-[#333542] uppercase sm:text-5xl">
+              LEARNING IS NOT{" "}
+              <span className="font-script block text-[1.1em] font-normal normal-case text-[#0011C4]">
+                a Routine
+              </span>
+              IT&rsquo;S A PATHWAY
+            </h2>
+          </div>
+
+          {/* Center Stacked Pill Tags */}
+          <div className="flex flex-wrap gap-2.5 lg:col-span-3 lg:flex-col lg:items-start">
+            {PILL_TAGS.map((tag) => (
+              <span
+                key={tag.label}
+                className={`inline-block rounded-full px-4 py-1.5 text-xs font-bold ${tag.bg}`}
+              >
+                {tag.label}
+              </span>
+            ))}
+          </div>
+
+          {/* Right Narrative + Inline Pill Capsules */}
+          <div className="lg:col-span-4">
+            <p className="text-sm leading-relaxed text-[#5B6073] sm:text-base">
+              In Dhantola, Islampur, Hira Public School blends{" "}
+              <span className="mx-1 inline-flex h-6 w-12 align-middle overflow-hidden rounded-full border border-[#AAD2FF]">
+                <SmoothImage
+                  src="/images/facilities/facility-smart-class.jpg"
+                  alt="Smart classrooms"
+                  width={48}
+                  height={24}
+                  className="h-full w-full object-cover"
+                />
+              </span>{" "}
+              CBSE, ICSE &amp; WBBSE-aligned foundations with{" "}
+              <span className="mx-1 inline-flex h-6 w-12 align-middle overflow-hidden rounded-full border border-[#FDD635]">
+                <SmoothImage
+                  src="/images/campus/students-art-activity.jpg"
+                  alt="Creative student activities"
+                  width={48}
+                  height={24}
+                  className="h-full w-full object-cover"
+                />
+              </span>{" "}
+              Islamic Smart Classes, martial arts, and seasonal nutrition care.
+            </p>
+            <Link
+              href="/about"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0011C4] hover:underline"
+            >
+              <span>Read Our School Story</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

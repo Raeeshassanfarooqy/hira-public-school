@@ -50,10 +50,10 @@ export default async function ClassAdmissionPage({
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_17rem] lg:gap-14">
           <div className="space-y-8">
             <div>
-              <p className="text-xs font-bold tracking-widest text-[#167B7B] uppercase">
+              <p className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
                 Class Guidelines &amp; Fee Breakdown
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#035B7B]">
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#0011C4]">
                 Everything You Need for {detail.grade}
               </h2>
             </div>
@@ -63,14 +63,14 @@ export default async function ClassAdmissionPage({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="#enquiry-form"
-                className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-md bg-[#FFAA00] px-5 py-3 text-xs font-bold text-[#041B26]"
+                className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-md bg-[#FDD635] px-5 py-3 text-xs font-bold text-[#333542]"
               >
                 <span>Enquire for {detail.grade}</span>
                 <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/admissions#downloads"
-                className="text-xs font-bold text-[#035B7B] underline hover:text-[#167B7B]"
+                className="text-xs font-bold text-[#0011C4] underline hover:text-[#0011C4]"
               >
                 Download Prospectus &amp; Fee Brochure
               </Link>
@@ -79,9 +79,9 @@ export default async function ClassAdmissionPage({
 
           {/* Sticky Sidebar */}
           <aside aria-label="Other Classes">
-            <div className="rounded-xl border border-[#D7E6EC] bg-[#F3F9FB] p-5 lg:sticky lg:top-28">
-              <h3 className="font-display text-base font-bold text-[#035B7B]">Other Classes</h3>
-              <ul className="mt-3 divide-y divide-[#D7E6EC] text-sm">
+            <div className="rounded-xl border border-[#D6E4F5] bg-[#F0F6FF] p-5 lg:sticky lg:top-28">
+              <h3 className="font-display text-base font-bold text-[#0011C4]">Other Classes</h3>
+              <ul className="mt-3 divide-y divide-[#D6E4F5] text-sm">
                 {CLASS_PAGES.map((c) => {
                   const isCurrent = c.slug === detail.slug;
                   return (
@@ -90,8 +90,8 @@ export default async function ClassAdmissionPage({
                         href={`/admissions/${c.slug}`}
                         className={`flex items-center justify-between py-2.5 transition-colors duration-200 ${
                           isCurrent
-                            ? "font-bold text-[#167B7B]"
-                            : "text-[#486575] hover:text-[#035B7B]"
+                            ? "font-bold text-[#0011C4]"
+                            : "text-[#5B6073] hover:text-[#0011C4]"
                         }`}
                       >
                         <span>{c.grade}</span>
@@ -107,47 +107,47 @@ export default async function ClassAdmissionPage({
       </section>
 
       {/* Pre-filled Enquiry Form */}
-      <section id="enquiry-form" className="bg-[#ECF7F7] py-16 sm:py-20">
+      <section id="enquiry-form" className="bg-[#EFF7FE] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="text-xs font-bold tracking-widest text-[#167B7B] uppercase">
+              <p className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
                 Apply for {detail.grade}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#035B7B]">
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#0011C4]">
                 Admission Enquiry Form
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#486575]">
+              <p className="mt-3 text-sm leading-relaxed text-[#5B6073]">
                 Submit your child&rsquo;s details for {detail.grade}. Our admission office
                 will get in touch to schedule a campus interaction.
               </p>
-              <div className="mt-6 space-y-2 rounded-xl border border-[#D7E6EC] bg-white p-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#035B7B]">
-                  <PhoneCall className="h-4 w-4 text-[#167B7B]" aria-hidden="true" />
+              <div className="mt-6 space-y-2 rounded-xl border border-[#D6E4F5] bg-white p-5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#0011C4]">
+                  <PhoneCall className="h-4 w-4 text-[#0011C4]" aria-hidden="true" />
                   <span>Direct Helplines</span>
                 </div>
                 {SCHOOL_INFO.phones.map((p) => (
                   <a
                     key={p.raw}
                     href={`tel:+${p.raw}`}
-                    className="block text-sm font-medium text-[#167B7B] hover:underline"
+                    className="block text-sm font-medium text-[#0011C4] hover:underline"
                   >
                     {p.display}
                   </a>
                 ))}
                 <a
                   href={`mailto:${SCHOOL_INFO.email}`}
-                  className="block pt-1 text-xs font-bold text-[#035B7B] hover:underline"
+                  className="block pt-1 text-xs font-bold text-[#0011C4] hover:underline"
                 >
                   Email: {SCHOOL_INFO.email}
                 </a>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#D7E6EC] bg-white p-6 shadow-xs sm:p-8 lg:col-span-8">
+            <div className="rounded-2xl border border-[#D6E4F5] bg-white p-6 shadow-xs sm:p-8 lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="py-12 text-center text-sm text-[#486575]">
+                  <div className="py-12 text-center text-sm text-[#5B6073]">
                     Loading enquiry form...
                   </div>
                 }

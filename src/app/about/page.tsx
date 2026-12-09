@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Landmark } from "lucide-react";
 import { PageBanner } from "@/components/ui/PageBanner";
@@ -8,7 +8,7 @@ import { INAUGURATION_PATRONS, SCHOOL_INFO } from "@/data/school";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover Hira Public School in Dhantola, Islampur—our founding story, March 2023 campus inauguration milestone, and English-medium learning philosophy.",
+    "Hira Public School is an English-medium Pre-KG to Class 4 school in Dhantola, Islampur. The Hira Education Centre campus wing opened in March 2023.",
 };
 
 const PILLARS = [
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageBanner
         eyebrow="Our School"
         title="About Hira Public School"
-        subtitle="Serving families across Dhantola, Islampur, and Uttar Dinajpur with joyful, values-grounded English-medium education."
+        subtitle="Hira is an English-medium school in Dhantola, Islampur, for children from Pre-KG through Class 4."
         breadcrumb="About Us"
       />
 
@@ -37,19 +37,17 @@ export default function AboutPage() {
               Our Story &amp; Ethos
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-              &ldquo;{SCHOOL_INFO.tagline}&rdquo;
+              {SCHOOL_INFO.tagline}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-muted">
-              Established as a dedicated early-years and primary school in Haji Nagar, Mir
-              Basti, Dhantola (near Iwa Chowk, Islampur), Hira Public School was created
-              to give children in our community strong academic foundations without
-              compromising moral upbringing or family affordability.
+              Hira Public School opened in 2019 in Haji Nagar, Mir Basti, Dhantola, near
+              Iwa Chowk. It offers English-medium classes from Pre-KG through Class 4,
+              with Islamic Studies and daily Sunnah manners alongside academic lessons.
             </p>
             <p className="mt-3 text-base leading-relaxed text-ink-muted">
-              In <strong>March 2023</strong>, our expanded campus wing—the{" "}
-              <strong>Hira Education Centre</strong>—was inaugurated in the presence of
-              visiting scholars and community patrons, strengthening our capacity for
-              smart classrooms, creative workshops, and courtyard assemblies.
+              The <strong>Hira Education Centre</strong> campus wing was inaugurated in{" "}
+              <strong>March 2023</strong>. The campus includes smart classrooms and a
+              courtyard used for morning assemblies and outdoor activities.
             </p>
 
             <ul className="mt-6 space-y-2.5">
@@ -80,7 +78,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-6 space-y-6">
             <div className="overflow-hidden rounded-2xl border border-border shadow-md">
-              <Image
+              <SmoothImage
                 src="/images/campus/campus-hero.jpg"
                 alt="Hira Public School campus building and sunlit student courtyard"
                 width={900}

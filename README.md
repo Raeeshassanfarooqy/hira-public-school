@@ -53,10 +53,10 @@ All static images and PDFs served by the website reside in `public/` so you can 
    - `ADMISSION_WEBHOOK_URL` — Deploy `scripts/google-apps-script.gs` as a Google Apps Script Web App to save every admission enquiry and contact message into Google Sheets (and optionally send free Gmail confirmations).
    - `RESEND_API_KEY` — Sends formatted HTML email alerts to `hirapublicschool90@gmail.com` (`ADMISSION_NOTIFY_EMAIL`) and an instant confirmation receipt to the parent's email address when provided.
 
-## Brand Kit
+## Brand Kit (v3.0)
 - **Brand Kit Files:** [assets/brand-kit.md](assets/brand-kit.md) & [assets/Hira_Public_School_Brand_Kit.pdf](assets/Hira_Public_School_Brand_Kit.pdf)
-- **Fonts:** `Barlow Condensed` (architectural hero & footer wordmarks) + `Plus Jakarta Sans` (editorial statements & UI body)
-- **Palette (Dream Colors #6):** Blue Sapphire `#035B7B`, Sky Blue `#62EAF9`, Chrome Yellow `#FFAA00`, Metallic Yellow `#FFDD15`, Metallic Seaweed `#167B7B`, Vivid Lime Green `#B0D80B`, Deep Obsidian `#041B26`
+- **Fonts:** `Barlow Condensed` (condensed display headlines) + `Great Vibes` (editorial script accents) + `Plus Jakarta Sans` (`Uniform`-inspired geometric UI & body)
+- **Palette:** Deep Blue `#0011C4`, Golden Yellow `#FDD635`, Baby Blue `#AAD2FF`, Charcoal Gray `#333542`
 
 ---
 

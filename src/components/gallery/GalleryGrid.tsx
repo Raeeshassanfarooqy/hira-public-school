@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+
 import { ChevronLeft, ChevronRight, Instagram, Maximize2, X } from "lucide-react";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS, GalleryCategory } from "@/data/gallery";
@@ -99,12 +99,14 @@ export function GalleryGrid() {
           </button>
         ))}
 
-        {/* Instagram Feed CTA Card */}
+        {/* Instagram Feed CTA Card (spans cleanly on sm when photo count is even to prevent free cells) */}
         <a
           href={SCHOOL_INFO.instagram.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col justify-between rounded-xl border-2 border-dashed border-emerald/40 bg-emerald-soft p-6 text-left transition-colors hover:border-emerald hover:bg-emerald/10"
+          className={`flex flex-col justify-between rounded-xl border-2 border-dashed border-[#0011C4]/35 bg-[#F0F6FF] p-6 text-left transition-colors hover:border-[#0011C4] hover:bg-[#AAD2FF]/25 ${
+            photos.length % 2 === 0 ? "sm:col-span-2 lg:col-span-1" : ""
+          }`}
         >
           <div>
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-emerald text-white">
@@ -131,11 +133,11 @@ export function GalleryGrid() {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-dark/90 p-4 backdrop-blur-xs"
+          className="photo-viewer-backdrop fixed inset-0 z-50 flex items-center justify-center bg-navy-dark/90 p-4 backdrop-blur-xs"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl"
+            className="photo-viewer-panel relative w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -148,7 +150,8 @@ export function GalleryGrid() {
             </button>
 
             <div className="relative aspect-[16/10] w-full bg-black">
-              <Image
+              <SmoothImage
+                key={activePhoto.src}
                 src={activePhoto.src}
                 alt={activePhoto.alt}
                 fill

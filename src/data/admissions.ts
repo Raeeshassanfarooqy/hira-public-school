@@ -169,7 +169,7 @@ export const CLASS_PAGES: ClassDetail[] = [
     stage: "Pre-Primary",
     ageRange: "2.5 – 3+ Years",
     overview:
-      "A joyful, gentle entry into school life focused on social comfort, sensory crafts, rhymes, moral stories, and healthy seasonal snacks.",
+      "Pre-KG introduces children to group activities through rhymes, crafts, stories, and outdoor play.",
     eligibilityCriteria: [
       "Minimum age guideline: 2.5 to 3+ years (exact cut-off confirmed by school office).",
       "No prior formal schooling required; informal parent-child welcome interaction.",
@@ -191,7 +191,7 @@ export const CLASS_PAGES: ClassDetail[] = [
     stage: "Pre-Primary",
     ageRange: "2.5 – 3.5 Years",
     overview:
-      "Play-based early learning nurturing speech confidence, motor coordination, Sunnah greetings, and Little Olympians physical play.",
+      "Play-based classes introduce speech, movement, Sunnah greetings, and group play.",
     eligibilityCriteria: [
       "Age guideline: 2.5 – 3.5 years (applicability vs Pre-KG confirmed by school office).",
       "Friendly introductory meeting with parents and early-years teacher.",
@@ -213,7 +213,7 @@ export const CLASS_PAGES: ClassDetail[] = [
     stage: "Pre-Primary",
     ageRange: "3+ – 4 Years",
     overview:
-      "Building early English phonics, counting foundations, creative coloring & house crafts, and joyful group habits in a nurturing environment.",
+      "Nursery classes cover English phonics, early counting, drawing, crafts, and group activities.",
     eligibilityCriteria: [
       "Minimum age guideline: 3+ to 4 years.",
       "Play-readiness interaction with our early-years educators.",
@@ -349,7 +349,7 @@ export const CLASS_PAGES: ClassDetail[] = [
     stage: "Primary",
     ageRange: "8+ Years",
     overview:
-      "Expanding analytical problem solving, creative writing, discovery lab projects, Islamic values, and leadership in morning assemblies.",
+      "Class 3 includes problem-solving, creative writing, discovery lab projects, Islamic Studies, and morning assembly.",
     eligibilityCriteria: [
       "Minimum age guideline: 8+ years.",
       "Passed Class 2 from a recognized school.",
