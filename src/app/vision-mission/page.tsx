@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import { Compass, Eye, Target } from "lucide-react";
+import { PageBanner } from "@/components/ui/PageBanner";
+import { CORE_VALUES } from "@/data/school";
+
+export const metadata: Metadata = {
+  title: "Vision & Mission",
+  description:
+    "Explore Hira Public School's Vision, Mission pillars, and 5 Core Values guiding English-medium and moral education in Islampur, West Bengal.",
+};
+
+const MISSION_PILLARS = [
+  {
+    title: "Strong Academic Foundation",
+    text: "Deliver structured Pre-KG to Class 4 English-medium instruction aligned with CBSE, ICSE, and WBBSE standards.",
+  },
+  {
+    title: "Islamic Smart Learning",
+    text: "Combine interactive digital smart classrooms with daily Sunnah etiquette, empathy, and ethical awareness.",
+  },
+  {
+    title: "Whole-Child Wellness",
+    text: "Support physical health through martial arts, Hira Olympics sports, and campus seasonal fruits and healthy snacks.",
+  },
+  {
+    title: "Accessible Quality Education",
+    text: "Keep modern primary education transparent, welcoming, and affordable for families across Dhantola and Islampur.",
+  },
+];
+
+export default function VisionMissionPage() {
+  return (
+    <>
+      <PageBanner
+        eyebrow="Purpose & Principles"
+        title="Vision, Mission & Core Values"
+        subtitle="Every classroom, assembly, and sports field at Hira Public School is guided by academic clarity and enduring moral purpose."
+        breadcrumb="Vision & Mission"
+      />
+
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-navy p-8 text-white">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-gold">
+                <Eye className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h2 className="mt-5 font-display text-3xl font-bold">Our Vision</h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-200">
+                To nurture confident, compassionate, and intellectually curious young
+                learners in Islampur and Uttar Dinajpur by uniting modern English-medium
+                foundational academics with strong moral and Islamic character—making every
+                classroom a true pathway to the future.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-emerald-soft p-8">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-emerald text-white">
+                <Target className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h2 className="mt-5 font-display text-3xl font-bold text-navy">Our Mission</h2>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {MISSION_PILLARS.map((pillar) => (
+                  <div key={pillar.title} className="rounded-lg border border-emerald/20 bg-white p-4">
+                    <h3 className="font-display text-base font-bold text-navy">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      {pillar.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Core Values */}
+          <div className="mt-16">
+            <div className="flex items-center gap-2 text-emerald">
+              <Compass className="h-5 w-5" aria-hidden="true" />
+              <p className="text-xs font-bold tracking-widest uppercase">Five Institutional Values</p>
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-bold text-navy">
+              Core Values We Live Every Day
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+              {CORE_VALUES.map((val) => (
+                <div key={val.number} className="rounded-xl border border-border bg-white p-5 shadow-xs">
+                  <span className="font-display text-2xl font-bold text-gold-dark">
+                    {val.number}
+                  </span>
+                  <h3 className="mt-2 font-display text-lg font-bold text-navy">
+                    {val.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                    {val.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
