@@ -33,6 +33,7 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const targetOfficeEmail = data.officeEmail || SCHOOL_OFFICE_EMAIL;
 
     if (data.type === "contact_message") {
       const sheet = getOrCreateSheet(ss, "Contact Messages", [
@@ -56,18 +57,35 @@ function doPost(e) {
       ]);
 
       if (SEND_EMAIL_VIA_APPS_SCRIPT) {
-        MailApp.sendEmail({
-          to: SCHOOL_OFFICE_EMAIL,
-          subject: `[${data.referenceId}] ${data.subject} — ${data.name}`,
-          body:
-            `New Contact Message\n\n` +
-            `Reference: ${data.referenceId}\n` +
-            `Name: ${data.name}\n` +
-            `Phone: ${data.phone}\n` +
-            `Email: ${data.email || "Not provided"}\n` +
-            `Subject: ${data.subject}\n\n` +
-            `Message:\n${data.message}`,
-        });
+        if (!data.officeEmailSent) {
+          MailApp.sendEmail({
+            to: targetOfficeEmail,
+            replyTo: data.email || targetOfficeEmail,
+            subject: `[${data.referenceId}] ${data.subject} — ${data.name}`,
+            body:
+              `New Contact Message\n\n` +
+              `Reference: ${data.referenceId}\n` +
+              `Name: ${data.name}\n` +
+              `Phone: ${data.phone}\n` +
+              `Email: ${data.email || "Not provided"}\n` +
+              `Subject: ${data.subject}\n\n` +
+              `Message:\n${data.message}`,
+          });
+        }
+
+        if (data.email && data.sendApplicantConfirmation && !data.applicantEmailSent) {
+          MailApp.sendEmail({
+            to: data.email,
+            replyTo: targetOfficeEmail,
+            subject: `Message Received — Hira Public School (${data.referenceId})`,
+            body:
+              `Dear ${data.name},\n\n` +
+              `Thank you for contacting Hira Public School, Dhantola, Islampur.\n` +
+              `Your reference ID is ${data.referenceId}. Our school office will respond shortly.\n\n` +
+              `Helplines: +91 73563 54353 / +91 99475 65954\n` +
+              `Email: ${targetOfficeEmail}`,
+          });
+        }
       }
     } else {
       const sheet = getOrCreateSheet(ss, "Admissions", [
@@ -101,26 +119,30 @@ function doPost(e) {
       ]);
 
       if (SEND_EMAIL_VIA_APPS_SCRIPT) {
-        MailApp.sendEmail({
-          to: SCHOOL_OFFICE_EMAIL,
-          subject: `[${data.referenceId}] ${data.enquiryType} — ${data.studentName} (${data.grade})`,
-          body:
-            `New ${data.enquiryType}\n\n` +
-            `Reference ID: ${data.referenceId}\n` +
-            `Academic Year: ${data.academicYear}\n` +
-            `Grade: ${data.grade}\n` +
-            `Student Name: ${data.studentName}\n` +
-            `DOB: ${data.dob}\n` +
-            `Parent / Guardian: ${data.parentName}\n` +
-            `Phone: ${data.phone}\n` +
-            `Email: ${data.email || "Not provided"}\n` +
-            `Address: ${data.city}\n` +
-            `Notes: ${data.message || "-"}\n`,
-        });
+        if (!data.officeEmailSent) {
+          MailApp.sendEmail({
+            to: targetOfficeEmail,
+            replyTo: data.email || targetOfficeEmail,
+            subject: `[${data.referenceId}] ${data.enquiryType} — ${data.studentName} (${data.grade})`,
+            body:
+              `New ${data.enquiryType}\n\n` +
+              `Reference ID: ${data.referenceId}\n` +
+              `Academic Year: ${data.academicYear}\n` +
+              `Grade: ${data.grade}\n` +
+              `Student Name: ${data.studentName}\n` +
+              `DOB: ${data.dob}\n` +
+              `Parent / Guardian: ${data.parentName}\n` +
+              `Phone: ${data.phone}\n` +
+              `Email: ${data.email || "Not provided"}\n` +
+              `Address: ${data.city}\n` +
+              `Notes: ${data.message || "-"}\n`,
+          });
+        }
 
-        if (data.email && data.sendApplicantConfirmation) {
+        if (data.email && data.sendApplicantConfirmation && !data.applicantEmailSent) {
           MailApp.sendEmail({
             to: data.email,
+            replyTo: targetOfficeEmail,
             subject: `Application Received — Hira Public School (${data.referenceId})`,
             body:
               `Dear ${data.parentName},\n\n` +
@@ -129,7 +151,7 @@ function doPost(e) {
               `Application Reference ID: ${data.referenceId}\n\n` +
               `Our admission office will reach out to you shortly on ${data.phone} to schedule your campus visit and interaction.\n\n` +
               `Admission Helplines: +91 73563 54353 / +91 99475 65954\n` +
-              `Email: ${SCHOOL_OFFICE_EMAIL}\n` +
+              `Email: ${targetOfficeEmail}\n` +
               `Address: Haji Nagar, Mir Basti, Dhantola, Islampur, Uttar Dinajpur, West Bengal`,
           });
         }

@@ -4,11 +4,9 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { CampusMarquee } from "@/components/home/CampusMarquee";
 import { PillStatementBand } from "@/components/home/PillStatementBand";
 import { SpotlightBento } from "@/components/home/SpotlightBento";
-import { FourPillarsShowcase } from "@/components/home/FourPillarsShowcase";
 import { FacilitiesInteractiveBand } from "@/components/home/FacilitiesInteractiveBand";
 import { LeadershipBentoGrid } from "@/components/home/LeadershipBentoGrid";
 import { NoticesBuzzTabs } from "@/components/home/NoticesBuzzTabs";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 
 export default function HomePage() {
@@ -16,30 +14,11 @@ export default function HomePage() {
     <>
       <HeroSection />
       <CampusMarquee />
-
-      <RevealOnScroll>
-        <PillStatementBand />
-      </RevealOnScroll>
-
-      <RevealOnScroll>
-        <SpotlightBento />
-      </RevealOnScroll>
-
-      <RevealOnScroll>
-        <FourPillarsShowcase />
-      </RevealOnScroll>
-
-      <RevealOnScroll>
-        <FacilitiesInteractiveBand />
-      </RevealOnScroll>
-
-      <RevealOnScroll>
-        <LeadershipBentoGrid />
-      </RevealOnScroll>
-
-      <RevealOnScroll>
-        <NoticesBuzzTabs />
-      </RevealOnScroll>
+      <PillStatementBand />
+      <SpotlightBento />
+      <FacilitiesInteractiveBand />
+      <LeadershipBentoGrid />
+      <NoticesBuzzTabs />
 
       {/* Final Conversion CTA Band */}
       <section className="bg-[#0011C4] py-14 text-white sm:py-16">
@@ -55,7 +34,6 @@ export default function HomePage() {
             />
             <p className="mt-3 text-sm leading-relaxed text-[#AAD2FF]/90 sm:text-base">
               Choose a class to check age eligibility and 2027 fees, then send an enquiry.
-
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

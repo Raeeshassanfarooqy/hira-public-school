@@ -19,7 +19,7 @@ import { SCHOOL_INFO } from "@/data/school";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Hira Public School in Dhantola, Islampur, West Bengal. Department helplines, WhatsApp campus visit booking, email (hirapublicschool@gmail.com), and Google Maps.",
+    "Contact Hira Public School in Dhantola, Islampur, West Bengal. Department helplines, WhatsApp campus visit booking, email (hirapublicschool90@gmail.com), and Google Maps.",
 };
 
 export default function ContactPage() {

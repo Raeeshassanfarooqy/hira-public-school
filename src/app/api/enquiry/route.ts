@@ -98,21 +98,6 @@ export async function POST(request: Request) {
       sendApplicantConfirmation: Boolean(applicantEmail),
     };
 
-    let sheetSaved = false;
-    const webhookUrl = process.env.ADMISSION_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        const hookRes = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(record),
-        });
-        sheetSaved = hookRes.ok;
-      } catch {
-        sheetSaved = false;
-      }
-    }
-
     let officeEmailSent = false;
     let applicantEmailSent = false;
     const resendKey = process.env.RESEND_API_KEY;
@@ -125,7 +110,7 @@ export async function POST(request: Request) {
         apiKey: resendKey,
         from: fromEmail,
         to: [officeEmail],
-        replyTo: applicantEmail || undefined,
+        replyTo: applicantEmail || officeEmail,
         subject: `[${referenceId}] ${record.enquiryType} — ${record.studentName} (${record.grade})`,
         text: [
           `New ${record.enquiryType} Received`,
@@ -139,13 +124,14 @@ export async function POST(request: Request) {
           `Parent Email: ${record.email || "Not provided"}`,
           `City / Address: ${record.city}`,
           `Message: ${record.message || "None"}`,
+          `Office Email: ${officeEmail}`,
           `Submitted At: ${receivedAt}`,
         ].join("\n"),
         html: `
           <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden">
             <div style="background:#0F2942;color:#ffffff;padding:18px 24px;border-bottom:4px solid #D4AF37">
               <h2 style="margin:0;font-size:18px">Hira Public School — New ${record.enquiryType}</h2>
-              <p style="margin:4px 0 0;font-size:13px;color:#D4AF37">Reference: ${referenceId}</p>
+              <p style="margin:4px 0 0;font-size:13px;color:#D4AF37">Reference: ${referenceId} · ${officeEmail}</p>
             </div>
             <div style="padding:20px 24px;color:#1E293B;font-size:14px;line-height:1.6">
               <table style="width:100%;border-collapse:collapse">
@@ -213,10 +199,30 @@ export async function POST(request: Request) {
       }
     }
 
+    let sheetSaved = false;
+    const webhookUrl = process.env.ADMISSION_WEBHOOK_URL;
+    if (webhookUrl) {
+      try {
+        const hookRes = await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...record,
+            officeEmailSent,
+            applicantEmailSent,
+          }),
+        });
+        sheetSaved = hookRes.ok;
+      } catch {
+        sheetSaved = false;
+      }
+    }
+
     return NextResponse.json({
       ok: true,
       referenceId,
       receivedAt,
+      officeEmail,
       notifications: {
         sheetSaved,
         officeEmailSent,

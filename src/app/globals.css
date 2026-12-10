@@ -157,17 +157,41 @@ h4,
   animation: dropdownSettle 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.reveal-up {
+/* Element-level Text & Image Scroll Fade-In Animations (No Whole-Section Motion) */
+html[data-scroll-intro="ready"] .scroll-fade-text {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(14px);
   transition:
     opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal-up[data-visible="true"] {
+html[data-scroll-intro="ready"] .scroll-fade-text[data-intro-visible="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+
+.smooth-image .photo-placeholder {
+  background: linear-gradient(135deg, #EFF7FE 0%, #D6E4F5 100%);
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+.smooth-image[data-loaded="true"][data-inview="true"] .photo-placeholder {
+  opacity: 0;
+}
+
+.smooth-image .photo-reveal-image {
+  opacity: 0;
+  transform: scale(1.04) translateY(10px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.smooth-image[data-inview="true"] .photo-reveal-image {
+  opacity: 1;
+  transform: scale(1) translateY(0);
 }
 
 @keyframes marqueeSlide {
@@ -198,7 +222,8 @@ h4,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-up {
+  html[data-scroll-intro="ready"] .scroll-fade-text,
+  .smooth-image .photo-reveal-image {
     opacity: 1;
     transform: none;
     transition: none;
