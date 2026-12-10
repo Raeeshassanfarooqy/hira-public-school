@@ -31,7 +31,7 @@ export const NOTICES: NoticeItem[] = [
     date: "Academic Session 2027",
     category: "Circulars",
     summary:
-      "Itemized fee schedule covering the one-time New Admission Fee (₹7,000), Monthly Tuition & Vehicle Fees (Pre-KG to Class 4), Textbook/Session/Uniform Charges, and Additional Charges (₹450).",
+      "Itemized fee schedule covering the one-time New Admission Fee (₹7,000), Monthly Tuition & Vehicle Fees (Pre-KG to Class 4, with Class 5 confirmed by office), Textbook/Session/Uniform Charges, and Additional Charges (₹450).",
     sourceTag: "Official PDF Circular",
     pdfUrl: "/documents/Hira_Public_School_Fee_Structure_2027.pdf",
     pdfLabel: "View Fee Structure PDF",
@@ -39,11 +39,11 @@ export const NOTICES: NoticeItem[] = [
   },
   {
     id: "admissions-open-limited-seats",
-    title: "Admissions Open — Pre-KG to Grade 4 (Limited Seats Available)",
+    title: "Admissions Open — Pre-KG to 5th Standard (Limited Seats Available)",
     date: "Nov 27, 2026",
     category: "Admissions",
     summary:
-      "Applications and campus enquiries are open for Pre-KG through Class 4. Contact our admission helplines (+91 81578 06792 / +91 98834 11597) or submit the online enquiry form.",
+      "Applications and campus enquiries are open for Pre-KG through Class 5 (5th Standard). Contact our admission helplines (+91 81578 06792 / +91 98834 11597) or submit the online enquiry form.",
     sourceTag: "Admission Notice & @hira__public_school",
     pdfUrl: "/documents/Hira_Public_School_Prospectus_2027.pdf",
     pdfLabel: "Download Prospectus (Template)",
@@ -112,7 +112,7 @@ export const INSTAGRAM_HIGHLIGHTS: InstagramHighlight[] = [
     date: "Nov 27, 2026",
     tag: "Admissions",
     caption:
-      "Stage showcase & parent outreach inviting Dhantola & Islampur families to book seats for Pre-KG through Class 4.",
+      "Stage showcase & parent outreach inviting Dhantola & Islampur families to book seats for Pre-KG through Class 5 (5th Standard).",
     image: "/images/notices/admission-poster.jpg",
     url: "https://www.instagram.com/hira__public_school/",
   },

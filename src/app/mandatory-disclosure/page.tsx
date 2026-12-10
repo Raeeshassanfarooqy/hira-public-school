@@ -7,12 +7,14 @@ import {
   RESULT_ACADEMICS_ROWS,
   STAFF_INFRASTRUCTURE_ROWS,
 } from "@/data/disclosure";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Mandatory Public Disclosure",
   description:
-    "Institutional transparency and mandatory public disclosure record for Hira Public School, Dhantola, Islampur, West Bengal.",
-};
+    "Institutional transparency and mandatory public disclosure record for Hira Public School (Pre-KG to Class 5 / 5th Standard), Dhantola, Islampur, West Bengal.",
+  path: "/mandatory-disclosure",
+});
 
 export default function MandatoryDisclosurePage() {
   return (

@@ -13,7 +13,7 @@ const ACADEMIC_TRACKS = [
     subtitle: "Interactive audio-visual boards paired with daily Sunnah manners",
     description:
       "Children learn English phonics, mathematics, and environmental science on digital smart boards while practicing respectful greetings, cleanliness, and moral character every morning.",
-    badge: "Pre-KG to Class 4",
+    badge: "Pre-KG to Class 5",
     image: "/images/facilities/facility-smart-class.jpg",
     imageAlt: "Interactive smart classroom lesson at Hira Public School",
   },
@@ -31,11 +31,11 @@ const ACADEMIC_TRACKS = [
   {
     id: "primary-wing",
     number: "03",
-    title: "Multi-Board Primary Wing (Class 1 to Class 4)",
+    title: "Multi-Board Primary Wing (Class 1 to Class 5)",
     subtitle: "CBSE, ICSE & WBBSE aligned core academic mastery",
     description:
       "Rigorous English, Mathematics, Science, and Computer literacy classes that prepare students seamlessly for higher secondary board success.",
-    badge: "Ages 6 – 10 Yrs",
+    badge: "Ages 6 – 11 Yrs",
     image: "/images/facilities/facility-library-lab.jpg",
     imageAlt: "Students studying in the Hira Public School library and reading corner",
   },
@@ -171,14 +171,14 @@ export function PillStatementBand() {
                         </div>
                       </div>
 
-                      {/* KEWOL Signature Circular Photo Cutout */}
-                      <div className="flex justify-center sm:col-span-4 sm:justify-end">
-                        <div className="relative h-32 w-32 overflow-hidden rounded-full border-4 border-white bg-[#EAF3FF] shadow-md sm:h-36 sm:w-36">
+                      {/* Signature Theme Chamfered Photo Card */}
+                      <div className="flex justify-center drop-shadow-md sm:col-span-4 sm:justify-end">
+                        <div className="kewol-chamfer-tr relative aspect-[4/3] w-44 overflow-hidden rounded-tl-2xl rounded-bl-2xl border-2 border-[#D6E4F5] bg-[#EAF3FF] sm:w-48">
                           <SmoothImage
                             src={track.image}
                             alt={track.imageAlt}
                             fill
-                            sizes="150px"
+                            sizes="200px"
                             className="object-cover"
                           />
                         </div>

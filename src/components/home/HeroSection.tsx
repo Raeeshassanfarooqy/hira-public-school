@@ -195,34 +195,37 @@ export function HeroSection() {
           <HeroStatsSpotlightCard />
 
           {/* Card 2 (Center): Clean HD Campus Courtyard & Students Photo Card */}
-          <div
-            data-kewol-card
-            className="relative min-h-[270px] overflow-hidden rounded-[1.5rem] bg-[#EAF3FF] shadow-xl lg:col-span-4"
-          >
-            <SmoothImage
-              src="/images/campus/generated-footer-campus.jpg"
-              alt="Smiling Hira Public School students walking across the sunlit Dhantola campus courtyard"
-              fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#061539]/55 via-transparent to-transparent" />
+          <div className="lg:col-span-4 drop-shadow-[0_16px_30px_rgba(0,17,196,0.14)]">
+            <div
+              data-kewol-card
+              className="kewol-chamfer-tr relative h-full min-h-[270px] overflow-hidden rounded-tl-2xl rounded-bl-2xl border-2 border-[#AAD2FF] bg-[#EAF3FF]"
+            >
+              <SmoothImage
+                src="/images/campus/generated-footer-campus.jpg"
+                alt="Smiling Hira Public School students walking across the sunlit Dhantola campus courtyard"
+                fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061539]/55 via-transparent to-transparent" />
 
-            <div className="absolute inset-x-4 bottom-3 flex items-center justify-between text-[11px] font-bold text-white">
-              <span className="rounded-full bg-[#0011C4]/90 px-3 py-1 backdrop-blur-xs">
-                Pre-KG to Class 4
-              </span>
-              <span className="rounded-full bg-[#FDD635] px-3 py-1 text-[#0B111E]">
-                2027–28 Open
-              </span>
+              <div className="absolute inset-x-4 bottom-3 flex items-center justify-between text-[11px] font-bold text-white">
+                <span className="rounded-full bg-[#0011C4]/90 px-3 py-1 backdrop-blur-xs">
+                  Pre-KG to Class 5
+                </span>
+                <span className="rounded-full bg-[#FDD635] px-3 py-1 text-[#0B111E]">
+                  2027–28 Open
+                </span>
+              </div>
             </div>
           </div>
 
           {/* Card 3 (Right): Rating & Leadership Quote Card with Bottom Tinted Footer Strip */}
-          <div
-            data-kewol-card
-            className="flex flex-col justify-between overflow-hidden rounded-[1.5rem] border-[5px] border-[#EAF3FF] bg-white shadow-xl lg:col-span-4"
-          >
+          <div className="lg:col-span-4 drop-shadow-[0_16px_30px_rgba(0,17,196,0.14)]">
+            <div
+              data-kewol-card
+              className="kewol-chamfer-tr flex h-full flex-col justify-between overflow-hidden rounded-tl-2xl rounded-bl-2xl border-2 border-[#AAD2FF] bg-white"
+            >
             <div className="p-6">
               <div className="flex items-center gap-1.5 text-lg font-extrabold text-[#333542]">
                 <Star
@@ -260,14 +263,15 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between bg-[#EAF3FF] px-6 py-3 text-[11px] font-bold text-[#333542]">
-              <span>EST. 2019 · DHANTOLA, ISLAMPUR</span>
-              <span
-                aria-hidden="true"
-                className="font-serif text-xl leading-none text-[#0011C4]/50"
-              >
-                &rdquo;
-              </span>
+              <div className="flex items-center justify-between bg-[#EAF3FF] px-6 py-3 text-[11px] font-bold text-[#333542]">
+                <span>EST. 2019 · DHANTOLA, ISLAMPUR</span>
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-xl leading-none text-[#0011C4]/50"
+                >
+                  &rdquo;
+                </span>
+              </div>
             </div>
           </div>
         </div>

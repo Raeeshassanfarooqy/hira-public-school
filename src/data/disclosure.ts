@@ -107,7 +107,7 @@ export const RESULT_ACADEMICS_ROWS: DisclosureRow[] = [
   {
     sl: 1,
     label: "Classes Offered",
-    value: "Pre-KG / Pre-Nursery, Nursery, KG, LKG, UKG, and Class 1 to Class 4",
+    value: "Pre-KG / Pre-Nursery, Nursery, KG, LKG, UKG, and Class 1 to Class 5 (5th Standard)",
     verified: true,
   },
   {

@@ -4,12 +4,14 @@ import { ArrowRight, CheckCircle2, ChevronUp } from "lucide-react";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { FACILITIES } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Campus Facilities",
   description:
-    "Hira Public School facilities in Dhantola include Islamic Smart Classrooms, a library, sports ground, martial arts courtyard, arts spaces, and campus transport.",
-};
+    "Hira Public School facilities in Dhantola, Islampur include Islamic Smart Classrooms, library & computer corner, sports ground, martial arts courtyard, and campus transport.",
+  path: "/facilities",
+});
 
 export default function FacilitiesPage() {
   return (
@@ -53,7 +55,7 @@ export default function FacilitiesPage() {
                           Facility {facility.number}
                         </span>
                         <span className="rounded-full bg-[#FDD635] px-3 py-1 text-[11px] font-extrabold text-[#333542]">
-                          Pre-KG – Class 4
+                          Pre-KG – Class 5
                         </span>
                       </div>
                     </div>

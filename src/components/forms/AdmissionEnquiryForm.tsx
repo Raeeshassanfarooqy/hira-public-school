@@ -46,7 +46,15 @@ export function AdmissionEnquiryForm({ defaultGrade = "Pre-KG" }: AdmissionEnqui
   const [receipt, setReceipt] = useState<{
     referenceId: string;
     studentName: string;
+    grade: string;
+    academicYear: string;
+    parentName: string;
+    phone: string;
+    dob: string;
+    city: string;
     applicantEmail: string;
+    enquiryType: string;
+    applicantEmailSent: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -83,7 +91,15 @@ export function AdmissionEnquiryForm({ defaultGrade = "Pre-KG" }: AdmissionEnqui
         setReceipt({
           referenceId: data.referenceId,
           studentName: form.studentName,
+          grade: form.grade,
+          academicYear: form.academicYear,
+          parentName: form.parentName,
+          phone: form.phone,
+          dob: form.dob,
+          city: form.city,
           applicantEmail: form.email.trim(),
+          enquiryType: form.enquiryType,
+          applicantEmailSent: Boolean(data.notifications?.applicantEmailSent),
         });
         setForm(makeInitial(false));
       }
@@ -95,24 +111,66 @@ export function AdmissionEnquiryForm({ defaultGrade = "Pre-KG" }: AdmissionEnqui
   }
 
   if (receipt) {
+    const mailtoSubject = encodeURIComponent(
+      `[${receipt.referenceId}] ${receipt.enquiryType} — ${receipt.studentName} (${receipt.grade})`
+    );
+    const mailtoBody = encodeURIComponent(
+      [
+        `Reference ID: ${receipt.referenceId}`,
+        `Academic Year: ${receipt.academicYear}`,
+        `Grade: ${receipt.grade}`,
+        `Student Name: ${receipt.studentName}`,
+        `Date of Birth: ${receipt.dob}`,
+        `Parent / Guardian: ${receipt.parentName}`,
+        `Phone: ${receipt.phone}`,
+        `Email: ${receipt.applicantEmail || "Not provided"}`,
+        `Address: ${receipt.city}`,
+      ].join("\n")
+    );
+
     return (
       <div
         role="status"
-        className="rounded-xl border border-emerald/30 bg-emerald-soft p-8 text-center"
+        className="rounded-xl border border-emerald/30 bg-emerald-soft p-6 text-center sm:p-8"
       >
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald" aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold text-navy">
           Enquiry Received — {receipt.referenceId}
         </h3>
         <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink">
-          Thank you for submitting an enquiry for <strong>{receipt.studentName}</strong>.
+          Thank you for submitting an enquiry for <strong>{receipt.studentName}</strong> ({receipt.grade}, {receipt.academicYear}).
           {receipt.applicantEmail ? (
             <>
               {" "}
-              A confirmation copy is queued for <strong>{receipt.applicantEmail}</strong>.
+              {receipt.applicantEmailSent
+                ? "An auto-reply confirmation has been sent to "
+                : "A confirmation copy has been queued for "}
+              <strong>{receipt.applicantEmail}</strong>.
             </>
-          ) : null}{" "}
-          For immediate campus visit scheduling, you may call{" "}
+          ) : null}
+        </p>
+
+        <dl className="mx-auto mt-5 grid max-w-md grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-border bg-white p-4 text-left text-xs">
+          <div>
+            <dt className="font-semibold text-ink-muted">Parent / Guardian</dt>
+            <dd className="font-bold text-ink">{receipt.parentName}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink-muted">Phone</dt>
+            <dd className="font-bold text-ink">{receipt.phone}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink-muted">Class</dt>
+            <dd className="font-bold text-ink">{receipt.grade}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink-muted">Address</dt>
+            <dd className="font-bold text-ink">{receipt.city}</dd>
+          </div>
+        </dl>
+
+        <p className="mx-auto mt-4 max-w-lg text-xs text-ink-muted">
+          For immediate campus visit scheduling, call{" "}
           <a href={`tel:+${SCHOOL_INFO.phones[0].raw}`} className="font-bold text-emerald underline">
             {SCHOOL_INFO.phones[0].display}
           </a>{" "}
@@ -122,13 +180,22 @@ export function AdmissionEnquiryForm({ defaultGrade = "Pre-KG" }: AdmissionEnqui
           </a>
           .
         </p>
-        <button
-          type="button"
-          onClick={() => setReceipt(null)}
-          className="mt-6 rounded-md bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-light"
-        >
-          Submit Another Enquiry
-        </button>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setReceipt(null)}
+            className="rounded-md bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-light"
+          >
+            Submit Another Enquiry
+          </button>
+          <a
+            href={`mailto:${SCHOOL_INFO.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
+            className="rounded-md border border-navy/30 bg-white px-5 py-2.5 text-sm font-semibold text-navy hover:bg-surface-muted"
+          >
+            Email Copy to School
+          </a>
+        </div>
       </div>
     );
   }

@@ -16,12 +16,19 @@ import {
   SESSION_CHARGES_TABLE,
 } from "@/data/admissions";
 import { SCHOOL_INFO } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Admissions & 2027 Fee Structure",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Admissions & 2027 Fee Structure (Pre-KG to 5th Standard)",
   description:
-    "Apply to Hira Public School (Pre-KG to Class 4). Explore class-wise admission guides, eligibility matrix, full 2027 fee structure details, brochures, and online enquiry form.",
-};
+    "Apply online to Hira Public School (Pre-KG to Class 5 / 5th Standard) in Dhantola, Islampur. View class-wise eligibility, 2027 fee structure, brochures, and submit your admission enquiry.",
+  path: "/admissions",
+  keywords: [
+    "Hira Public School admission 2027",
+    "5th standard admission Islampur",
+    "Pre-KG Nursery school fee structure Dhantola",
+  ],
+});
 
 const BROCHURE_DOWNLOADS = [
   {
@@ -45,13 +52,53 @@ export default function AdmissionsPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Admissions Open · Pre-KG to Class 4"
+        eyebrow="Admissions Open · Pre-KG to Class 5 (5th Standard)"
         title="What Is It Like to Study at Hira Public School?"
-        subtitle="Limited seats open for Pre-KG, Pre-Nursery, Nursery, KG, LKG, UKG, and Classes 1–4. Choose a class below to view full criteria or apply online."
+        subtitle="Limited seats open for Pre-KG, Pre-Nursery, Nursery, KG, LKG, UKG, and Classes 1–5 (5th Standard). Apply online below or explore class-wise guides."
         breadcrumb="Admissions"
       />
 
-      {/* KEWOL Board 3 Top Section: Chamfered Campus Photo + Layered Deep Blue Admission Promise Card */}
+      {/* Online Application Form Placed Directly Before Hira Admission Promise */}
+      <section id="enquiry-form" className="bg-[#EAF3FF]/60 py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="text-xs font-bold tracking-wider text-[#0011C4] uppercase">
+                Online Application
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#333542]">
+                Admission Enquiry Form
+              </h2>
+              <div className="mt-2 flex items-center gap-2 text-[#0011C4]">
+                <ChevronUp className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                <span className="h-0.5 w-8 bg-[#0011C4]" />
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[#5B6073]">
+                Share your child&rsquo;s details and preferred grade (Pre-KG through
+                Class 5). Our admission team will contact you to schedule a campus
+                interaction in Dhantola, Islampur.
+              </p>
+            </div>
+
+            <div
+              data-kewol-card
+              className="rounded-2xl border border-[#D6E4F5] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8"
+            >
+              <Suspense
+                fallback={
+                  <div className="py-12 text-center text-sm text-[#5B6073]">
+                    Loading admission enquiry form...
+                  </div>
+                }
+              >
+                <AdmissionEnquiryForm />
+              </Suspense>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* KEWOL Board 3 Section: Chamfered Campus Photo + Layered Deep Blue Hira Admission Promise Card */}
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="kewol-chamfer-tr relative aspect-[21/9] min-h-[240px] w-full overflow-hidden rounded-tl-2xl rounded-bl-2xl bg-[#061539] shadow-lg sm:min-h-[320px]">
@@ -88,9 +135,10 @@ export default function AdmissionsPage() {
                   Regardless of Starting Level, Every Child Receives Personal Mentorship
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#E2ECFF]">
-                  From 2.5-year-old Pre-KG beginners to Class 4 primary scholars, our
-                  educators evaluate age readiness, guide parents through transparent
-                  fee options, and welcome families for an in-person Dhantola campus tour.
+                  From 2.5-year-old Pre-KG beginners to Class 5 (5th Standard) primary
+                  scholars, our educators evaluate age readiness, guide parents through
+                  transparent fee options, and welcome families for an in-person Dhantola
+                  campus tour.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
@@ -128,7 +176,7 @@ export default function AdmissionsPage() {
                 <span className="font-bold text-[#FDD635]">
                   01 · Multi-Board Primary Curriculum (CBSE · ICSE · WBBSE)
                 </span>
-                <span className="text-[#AAD2FF]">Pre-KG to Class 4</span>
+                <span className="text-[#AAD2FF]">Pre-KG to Class 5</span>
               </div>
               <div className="flex items-center justify-between px-6 py-3 sm:px-10">
                 <span className="font-bold text-white">
@@ -150,7 +198,7 @@ export default function AdmissionsPage() {
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
                 <p className="text-xs font-bold tracking-wider text-[#0011C4] uppercase">
-                  Class-Wise Admission Guides · 10 Levels
+                  Class-Wise Admission Guides · 11 Levels
                 </p>
                 <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#333542]">
                   Choose the Right Class for Your Child
@@ -296,7 +344,7 @@ export default function AdmissionsPage() {
               Complete 2027 Fee Structure Details
             </h2>
             <p className="mt-1 text-sm text-[#5B6073]">
-              All applicable fees for Pre-KG through Class 4 are listed transparently below.
+              Official 2027 published fees for Pre-KG through Class 4 are listed transparently below; Class 5 (5th Standard) fee details are confirmed by the school office.
             </p>
           </div>
 
@@ -480,45 +528,6 @@ export default function AdmissionsPage() {
                 </a>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Enquiry Form (Direct Helplines Box Kept Removed per User Request) */}
-      <section id="enquiry-form" className="bg-[#EAF3FF]/60 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-bold tracking-wider text-[#0011C4] uppercase">
-                Online Application
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#333542]">
-                Admission Enquiry Form
-              </h2>
-              <div className="mt-2 flex items-center gap-2 text-[#0011C4]">
-                <ChevronUp className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
-                <span className="h-0.5 w-8 bg-[#0011C4]" />
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#5B6073]">
-                Share your child&rsquo;s details and preferred grade. Our admission team will
-                contact you to schedule a campus interaction in Dhantola, Islampur.
-              </p>
-            </div>
-
-            <div
-              data-kewol-card
-              className="rounded-2xl border border-[#D6E4F5] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8"
-            >
-              <Suspense
-                fallback={
-                  <div className="py-12 text-center text-sm text-[#5B6073]">
-                    Loading admission enquiry form...
-                  </div>
-                }
-              >
-                <AdmissionEnquiryForm />
-              </Suspense>
-            </div>
           </div>
         </div>
       </section>

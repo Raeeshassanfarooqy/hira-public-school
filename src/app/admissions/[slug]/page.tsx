@@ -7,6 +7,7 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { ClassAccordion } from "@/components/admissions/ClassAccordion";
 import { AdmissionEnquiryForm } from "@/components/forms/AdmissionEnquiryForm";
 import { CLASS_PAGES } from "@/data/admissions";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return CLASS_PAGES.map((c) => ({ slug: c.slug }));
@@ -20,10 +21,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const detail = CLASS_PAGES.find((c) => c.slug === slug);
   if (!detail) return { title: "Class Admission" };
-  return {
+  return buildPageMetadata({
     title: `Admission — ${detail.grade}`,
-    description: `Eligibility, 2027 fee details, required documents, and online enquiry for ${detail.grade} (${detail.ageRange}) at Hira Public School, Islampur.`,
-  };
+    description: `Eligibility, 2027 fee details, required documents, and online enquiry for ${detail.grade} (${detail.ageRange}) at Hira Public School, Dhantola, Islampur.`,
+    path: `/admissions/${detail.slug}`,
+    keywords: [`${detail.grade} admission Islampur`, `${detail.grade} Dhantola school`],
+  });
 }
 
 export default async function ClassAdmissionPage({
@@ -86,7 +89,7 @@ export default async function ClassAdmissionPage({
               className="rounded-2xl border border-[#D6E4F5] bg-[#F8FAFF] p-5 lg:sticky lg:top-24"
             >
               <h3 className="font-display text-base font-extrabold text-[#0011C4]">
-                All 10 Admission Levels
+                All 11 Admission Levels
               </h3>
               <ul className="mt-3 space-y-2 text-xs">
                 {CLASS_PAGES.map((c) => {

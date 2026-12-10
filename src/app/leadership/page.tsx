@@ -3,12 +3,14 @@ import { Award, CheckCircle2, ChevronUp } from "lucide-react";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { INAUGURATION_PATRONS, LEADERSHIP_PROFILES } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Leadership & Governance",
   description:
-    "Leadership of Hira Public School: Founder Dr. Muhammed Farooq Naeemi Al Bukhari, Managing Director Advocate Rahuf Bukhari, Principal, and School Management Committee.",
-};
+    "Leadership of Hira Public School, Dhantola, Islampur: Founder Dr. Muhammed Farooq Naeemi Al Bukhari, Managing Director Advocate Rahuf Bukhari, Principal, and School Management Committee.",
+  path: "/leadership",
+});
 
 export default function LeadershipPage() {
   return (

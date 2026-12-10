@@ -49,7 +49,7 @@ const PARENT_TESTIMONIALS: ParentTestimonial[] = [
     quote:
       "Our son looks forward to martial arts practice and Hira Olympics every year. His posture, confidence, and daily Sunnah manners have grown visibly.",
     parentName: "Sajid Hussain",
-    relation: "Father of Class 4 Student",
+    relation: "Father of Class 5 Student",
     location: "Mir Basti, Dhantola",
     initials: "SH",
     highlightTag: "Martial Arts & Sports",

@@ -7,6 +7,7 @@ import { FloatingContactWidget } from "@/components/layout/FloatingContactWidget
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { ScrollIntroObserver } from "@/components/ui/ScrollIntroObserver";
 import { SCHOOL_INFO } from "@/data/school";
+import { DEFAULT_OG_IMAGE, LOCAL_SEO_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 const barlow = Barlow_Condensed({
   subsets: ["latin"],
@@ -30,37 +31,48 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hira Public School | English Medium School in Dhantola, Islampur, West Bengal",
+    default:
+      "Hira Public School | Best English Medium School in Dhantola, Islampur (Pre-KG to 5th Standard)",
     template: "%s | Hira Public School",
   },
   description:
-    "Hira Public School in Dhantola, Islampur, West Bengal offers English-medium Pre-KG to Class 4 education aligned with CBSE, ICSE & WBBSE, Islamic Smart Classes, martial arts, and affordable fees.",
-  keywords: [
-    "Hira Public School",
-    "Islampur school",
-    "Dhantola English Medium School",
-    "Uttar Dinajpur primary school",
-    "Islamic Smart Classes West Bengal",
-    "Pre-KG to Class 4 admissions",
-  ],
+    "Hira Public School in Dhantola, Islampur, Uttar Dinajpur, West Bengal offers English-medium Pre-KG to Class 5 (5th Standard) education aligned with CBSE, ICSE & WBBSE, Islamic Smart Classes, martial arts, and transparent fees.",
+  keywords: LOCAL_SEO_KEYWORDS,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Hira Public School — A Pathway to the Future",
+    title: "Hira Public School — English Medium (Pre-KG to 5th Standard) | Dhantola, Islampur",
     description:
-      "English-medium Pre-KG to Class 4 institution in Dhantola, Islampur, Uttar Dinajpur, West Bengal.",
+      "2027–28 Admissions Open for Pre-KG to Class 5 (5th Standard). CBSE, ICSE & WBBSE aligned English-medium learning with Islamic Smart Classrooms in Dhantola, Islampur, West Bengal.",
+    url: "/",
+    siteName: "Hira Public School",
     type: "website",
     locale: "en_IN",
-    images: [
-      {
-        url: "/images/campus/campus-hero.jpg",
-        width: 1200,
-        height: 675,
-        alt: "Hira Public School Campus in Dhantola, Islampur",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hira Public School — Pre-KG to 5th Standard | Dhantola, Islampur",
+    description:
+      "2027–28 Admissions Open for Pre-KG to Class 5 (5th Standard) in Dhantola, Islampur, Uttar Dinajpur.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
   icons: {
     icon: "/images/logo-crest.png",
+    apple: "/images/logo-crest.png",
   },
 };
 
@@ -73,16 +85,41 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "School",
     name: SCHOOL_INFO.name,
+    alternateName: "HPS Dhantola Islampur",
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/logo-crest.png`,
+    image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
     email: SCHOOL_INFO.email,
+    foundingDate: "2019",
     description:
-      "English-medium primary and pre-primary school in Dhantola, Islampur, Uttar Dinajpur, West Bengal offering Pre-KG through Class 4.",
+      "English-medium primary and pre-primary school in Dhantola, Islampur, Uttar Dinajpur, West Bengal offering Pre-KG through Class 5 (5th Standard) aligned with CBSE, ICSE & WBBSE patterns.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Haji Nagar, Mir Basti, Dhantola, Near Iwa Chowk",
       addressLocality: "Islampur",
       addressRegion: "West Bengal",
+      postalCode: "733202",
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 26.265,
+      longitude: 88.19,
+    },
+    areaServed: [
+      { "@type": "Place", name: "Dhantola, Islampur" },
+      { "@type": "Place", name: "Iwa Chowk, Islampur" },
+      { "@type": "City", name: "Islampur" },
+      { "@type": "AdministrativeArea", name: "Uttar Dinajpur, West Bengal" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "08:00",
+        closes: "14:00",
+      },
+    ],
     telephone: SCHOOL_INFO.phones.map((p) => p.display),
     sameAs: [SCHOOL_INFO.instagram.url],
   };

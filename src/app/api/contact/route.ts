@@ -1,4 +1,11 @@
 import { NextResponse } from "next/server";
+import {
+  appendRowToGoogleSheets,
+  escapeHtml,
+  postToAppsScriptWebhook,
+  recordLocalBackup,
+  sendEmailViaConfiguredTransport,
+} from "@/lib/admissions-delivery";
 
 const DEFAULT_OFFICE_EMAIL = "hirapublicschool90@gmail.com";
 
@@ -38,128 +45,107 @@ export async function POST(request: Request) {
       sendApplicantConfirmation: Boolean(senderEmail),
     };
 
-    let officeEmailSent = false;
+    let officeEmailSent = await sendEmailViaConfiguredTransport({
+      to: [officeEmail],
+      replyTo: senderEmail || officeEmail,
+      subject: `[${referenceId}] ${record.subject} — ${record.name}`,
+      text: [
+        `New Website Contact Message`,
+        `Reference ID: ${referenceId}`,
+        `Name: ${record.name}`,
+        `Phone: ${record.phone}`,
+        `Email: ${record.email || "Not provided"}`,
+        `Subject: ${record.subject}`,
+        `Message: ${record.message}`,
+        `Office Email: ${officeEmail}`,
+        `Submitted At: ${receivedAt}`,
+      ].join("\n"),
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #D6E4F5;border-radius:10px;overflow:hidden">
+          <div style="background:#0011C4;color:#ffffff;padding:18px 24px;border-bottom:4px solid #FDD635">
+            <h2 style="margin:0;font-size:18px">Hira Public School — Contact Message</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:#FDD635">Reference: ${escapeHtml(referenceId)} · ${escapeHtml(officeEmail)}</p>
+          </div>
+          <div style="padding:20px 24px;color:#333542;font-size:14px;line-height:1.6">
+            <table style="width:100%;border-collapse:collapse">
+              <tr><td style="padding:6px 0;font-weight:bold;width:140px">Name:</td><td>${escapeHtml(record.name)}</td></tr>
+              <tr><td style="padding:6px 0;font-weight:bold">Phone:</td><td>${escapeHtml(record.phone)}</td></tr>
+              <tr><td style="padding:6px 0;font-weight:bold">Email:</td><td>${escapeHtml(record.email || "Not provided")}</td></tr>
+              <tr><td style="padding:6px 0;font-weight:bold">Subject:</td><td>${escapeHtml(record.subject)}</td></tr>
+              <tr><td style="padding:6px 0;font-weight:bold">Message:</td><td>${escapeHtml(record.message)}</td></tr>
+            </table>
+          </div>
+        </div>
+      `,
+    });
+
     let applicantEmailSent = false;
-    const resendKey = process.env.RESEND_API_KEY;
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL || "Hira Public School <onboarding@resend.dev>";
-
-    if (resendKey) {
-      // 1. Instant Alert to Hira Public School Office (hirapublicschool90@gmail.com)
-      try {
-        const officeRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            from: fromEmail,
-            to: [officeEmail],
-            reply_to: senderEmail || officeEmail,
-            subject: `[${referenceId}] ${record.subject} — ${record.name}`,
-            text: [
-              `New Website Contact Message`,
-              `Reference ID: ${referenceId}`,
-              `Name: ${record.name}`,
-              `Phone: ${record.phone}`,
-              `Email: ${record.email || "Not provided"}`,
-              `Subject: ${record.subject}`,
-              `Message: ${record.message}`,
-              `Office Email: ${officeEmail}`,
-              `Submitted At: ${receivedAt}`,
-            ].join("\n"),
-            html: `
-              <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden">
-                <div style="background:#0F2942;color:#ffffff;padding:18px 24px;border-bottom:4px solid #D4AF37">
-                  <h2 style="margin:0;font-size:18px">Hira Public School — Contact Message</h2>
-                  <p style="margin:4px 0 0;font-size:13px;color:#D4AF37">Reference: ${referenceId} · ${officeEmail}</p>
-                </div>
-                <div style="padding:20px 24px;color:#1E293B;font-size:14px;line-height:1.6">
-                  <table style="width:100%;border-collapse:collapse">
-                    <tr><td style="padding:6px 0;font-weight:bold;width:140px">Name:</td><td>${record.name}</td></tr>
-                    <tr><td style="padding:6px 0;font-weight:bold">Phone:</td><td>${record.phone}</td></tr>
-                    <tr><td style="padding:6px 0;font-weight:bold">Email:</td><td>${record.email || "Not provided"}</td></tr>
-                    <tr><td style="padding:6px 0;font-weight:bold">Subject:</td><td>${record.subject}</td></tr>
-                    <tr><td style="padding:6px 0;font-weight:bold">Message:</td><td>${record.message}</td></tr>
-                  </table>
-                </div>
-              </div>
-            `,
-          }),
-        });
-        officeEmailSent = officeRes.ok;
-      } catch {
-        officeEmailSent = false;
-      }
-
-      // 2. Instant Confirmation to Sender (if email provided)
-      if (senderEmail) {
-        try {
-          const senderRes = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${resendKey}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              from: fromEmail,
-              to: [senderEmail],
-              reply_to: officeEmail,
-              subject: `Message Received — Hira Public School (${referenceId})`,
-              text: [
-                `Dear ${record.name},`,
-                ``,
-                `Thank you for contacting Hira Public School, Dhantola, Islampur.`,
-                `Your reference ID is ${referenceId}. Our school office will respond shortly.`,
-                ``,
-                `Helplines: Office: +91 81578 06792 / School Phone: +91 98834 11597`,
-                `Email: ${officeEmail}`,
-              ].join("\n"),
-              html: `
-                <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden">
-                  <div style="background:#0F2942;color:#ffffff;padding:20px 24px;border-bottom:4px solid #D4AF37">
-                    <h2 style="margin:0;font-size:20px">Hira Public School</h2>
-                    <p style="margin:4px 0 0;font-size:13px;color:#D4AF37">Dhantola, Islampur, West Bengal · English Medium</p>
-                  </div>
-                  <div style="padding:24px;color:#1E293B;font-size:14px;line-height:1.6">
-                    <p>Dear <strong>${record.name}</strong>,</p>
-                    <p>Thank you for contacting <strong>Hira Public School</strong>. Your message regarding <strong>${record.subject}</strong> has been received (Reference ID: <strong>${referenceId}</strong>).</p>
-                    <p>Our school office team will respond shortly.</p>
-                    <p style="margin-top:18px;font-size:13px;color:#475569">
-                      <strong>Helplines:</strong> Office: +91 81578 06792 · School Phone: +91 98834 11597<br/>
-                      <strong>Email:</strong> ${officeEmail}
-                    </p>
-                  </div>
-                </div>
-              `,
-            }),
-          });
-          applicantEmailSent = senderRes.ok;
-        } catch {
-          applicantEmailSent = false;
-        }
-      }
+    if (senderEmail) {
+      applicantEmailSent = await sendEmailViaConfiguredTransport({
+        to: [senderEmail],
+        replyTo: officeEmail,
+        subject: `Message Received — Hira Public School (${referenceId})`,
+        text: [
+          `Dear ${record.name},`,
+          ``,
+          `Thank you for contacting Hira Public School, Dhantola, Islampur.`,
+          `Your reference ID is ${referenceId}. Our school office will respond shortly.`,
+          ``,
+          `Helplines: Office: +91 81578 06792 / School Phone: +91 98834 11597`,
+          `Email: ${officeEmail}`,
+        ].join("\n"),
+        html: `
+          <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #D6E4F5;border-radius:10px;overflow:hidden">
+            <div style="background:#0011C4;color:#ffffff;padding:20px 24px;border-bottom:4px solid #FDD635">
+              <h2 style="margin:0;font-size:20px">Hira Public School</h2>
+              <p style="margin:4px 0 0;font-size:13px;color:#FDD635">Dhantola, Islampur, West Bengal · English Medium</p>
+            </div>
+            <div style="padding:24px;color:#333542;font-size:14px;line-height:1.6">
+              <p>Dear <strong>${escapeHtml(record.name)}</strong>,</p>
+              <p>Thank you for contacting <strong>Hira Public School</strong>. Your message regarding <strong>${escapeHtml(record.subject)}</strong> has been received (Reference ID: <strong>${escapeHtml(referenceId)}</strong>).</p>
+              <p>Our school office team will respond shortly.</p>
+              <p style="margin-top:18px;font-size:13px;color:#5B6073">
+                <strong>Helplines:</strong> Office: +91 81578 06792 · School Phone: +91 98834 11597<br/>
+                <strong>Email:</strong> ${escapeHtml(officeEmail)}
+              </p>
+            </div>
+          </div>
+        `,
+      });
     }
 
-    let sheetSaved = false;
-    const webhookUrl = process.env.ADMISSION_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        const hookRes = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...record,
-            officeEmailSent,
-            applicantEmailSent,
-          }),
-        });
-        sheetSaved = hookRes.ok;
-      } catch {
-        sheetSaved = false;
-      }
+    let sheetSaved = await appendRowToGoogleSheets([
+      receivedAt,
+      referenceId,
+      "Contact Message",
+      "",
+      "",
+      "",
+      "",
+      record.name,
+      record.phone,
+      record.email,
+      "",
+      `[${record.subject}] ${record.message}`,
+    ]);
+
+    const webhookResult = await postToAppsScriptWebhook({
+      ...record,
+      officeEmailSent,
+      applicantEmailSent,
+    });
+    if (webhookResult.ok) {
+      if (webhookResult.sheetSaved) sheetSaved = true;
+      if (webhookResult.officeEmailSent) officeEmailSent = true;
+      if (webhookResult.applicantEmailSent) applicantEmailSent = true;
     }
+
+    await recordLocalBackup({
+      ...record,
+      sheetSaved,
+      officeEmailSent,
+      applicantEmailSent,
+    });
 
     return NextResponse.json({
       ok: true,

@@ -26,7 +26,22 @@ export function SmoothImage({
       return;
     }
     const el = containerRef.current;
-    if (!el) return;
+    if (!el) {
+      setInView(true);
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    if (rect.top < vh + 220 && rect.bottom > -220) {
+      setInView(true);
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -35,11 +50,19 @@ export function SmoothImage({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0, rootMargin: "220px 0px 220px 0px" }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const safetyTimer = window.setTimeout(() => {
+      setInView(true);
+    }, 800);
+
+    return () => {
+      window.clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
   }, [priority]);
 
   return (

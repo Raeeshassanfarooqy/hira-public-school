@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Photo Gallery",
   description:
-    "Browse campus photos, creative craft showcases, smart classrooms, martial arts, and Hira Olympics highlights from Hira Public School.",
-};
+    "Browse campus photos, creative craft showcases, smart classrooms, martial arts, and Hira Olympics highlights from Hira Public School, Dhantola, Islampur.",
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return (

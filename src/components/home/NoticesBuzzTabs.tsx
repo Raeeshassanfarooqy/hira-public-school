@@ -8,7 +8,7 @@ import { INSTAGRAM_HIGHLIGHTS, NOTICES } from "@/data/notices";
 import { SCHOOL_INFO } from "@/data/school";
 
 export function NoticesBuzzTabs() {
-  const [activeTab, setActiveTab] = useState<"notices" | "instagram">("notices");
+  const [activeTab, setActiveTab] = useState<"instagram" | "notices">("instagram");
 
   return (
     <section
@@ -39,20 +39,6 @@ export function NoticesBuzzTabs() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === "notices"}
-              onClick={() => setActiveTab("notices")}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
-                activeTab === "notices"
-                  ? "bg-[#0011C4] text-white"
-                  : "text-[#5B6073] hover:text-[#333542]"
-              }`}
-            >
-              <Bell className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Official Notices</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeTab === "instagram"}
               onClick={() => setActiveTab("instagram")}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
@@ -63,6 +49,20 @@ export function NoticesBuzzTabs() {
             >
               <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Instagram Buzz</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "notices"}
+              onClick={() => setActiveTab("notices")}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
+                activeTab === "notices"
+                  ? "bg-[#0011C4] text-white"
+                  : "text-[#5B6073] hover:text-[#333542]"
+              }`}
+            >
+              <Bell className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Official Notices</span>
             </button>
           </div>
         </div>

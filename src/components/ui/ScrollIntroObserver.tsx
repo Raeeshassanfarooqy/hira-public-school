@@ -3,72 +3,99 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const TEXT_SELECTOR =
-  "#main-content h1, #main-content h2, #main-content h3, #main-content h4, #main-content p, #main-content li, #main-content blockquote, #main-content dt, #main-content dd";
-
-const CARD_SELECTOR =
-  "#main-content article, #main-content [data-kewol-card]";
+const CARD_SELECTOR = "#main-content [data-kewol-card]";
 
 export function ScrollIntroObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    let io: IntersectionObserver | null = null;
-    let mo: MutationObserver | null = null;
+    // Text is always immediately visible; only moderately-sized below-the-fold cards animate gently.
+    document.documentElement.setAttribute("data-scroll-intro", "ready");
 
-    // Wait until after React hydration completes before attaching attributes
-    const timerId = window.setTimeout(() => {
-      document.documentElement.setAttribute("data-scroll-intro", "ready");
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      io = new IntersectionObserver(
-        (entries) => {
-          let batchIndex = 0;
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              const target = entry.target as HTMLElement;
-              const stagger = Math.min(batchIndex * 45, 240);
-              target.style.transitionDelay = `${stagger}ms`;
-              target.setAttribute("data-intro-visible", "true");
-              batchIndex += 1;
-              io?.unobserve(target);
-            }
+    const cardNodes = Array.from(
+      document.querySelectorAll<HTMLElement>(CARD_SELECTOR)
+    );
+
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      cardNodes.forEach((node) => {
+        node.setAttribute("data-intro-kind", "card");
+        node.setAttribute("data-intro-visible", "true");
+      });
+      return;
+    }
+
+    const viewportH = window.innerHeight || 900;
+
+    const revealCard = (target: HTMLElement, delayMs = 0) => {
+      if (delayMs > 0) {
+        target.style.transitionDelay = `${delayMs}ms`;
+      } else {
+        target.style.transitionDelay = "0ms";
+      }
+      target.setAttribute("data-intro-visible", "true");
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        let batchIndex = 0;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const target = entry.target as HTMLElement;
+            revealCard(target, Math.min(batchIndex * 40, 160));
+            batchIndex += 1;
+            io.unobserve(target);
           }
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
-      );
+        }
+      },
+      { threshold: 0, rootMargin: "140px 0px 140px 0px" }
+    );
 
-      function registerElements() {
-        if (!io) return;
-        const textNodes = document.querySelectorAll<HTMLElement>(TEXT_SELECTOR);
-        textNodes.forEach((node) => {
-          if (node.hasAttribute("data-intro-kind")) return;
-          node.setAttribute("data-intro-kind", "text");
-          io?.observe(node);
-        });
+    cardNodes.forEach((node) => {
+      // Never hide marquee cards or tall tables/forms that exceed viewport height
+      if (node.closest(".testimonial-marquee-track")) return;
+      const rect = node.getBoundingClientRect();
+      node.setAttribute("data-intro-kind", "card");
 
-        const cardNodes = document.querySelectorAll<HTMLElement>(CARD_SELECTOR);
-        cardNodes.forEach((node) => {
-          if (node.hasAttribute("data-intro-kind")) return;
-          node.setAttribute("data-intro-kind", "card");
-          io?.observe(node);
-        });
+      if (rect.top < viewportH + 80 || rect.height > viewportH * 0.85) {
+        revealCard(node, 0);
+      } else {
+        node.setAttribute("data-intro-visible", "false");
+        io.observe(node);
       }
+    });
 
-      registerElements();
+    const revealVisibleOnScroll = () => {
+      const vh = window.innerHeight || 900;
+      cardNodes.forEach((node) => {
+        if (node.getAttribute("data-intro-visible") === "true") return;
+        const rect = node.getBoundingClientRect();
+        if (rect.top < vh + 140) {
+          revealCard(node, 0);
+          io.unobserve(node);
+        }
+      });
+    };
 
-      const mainEl = document.getElementById("main-content");
-      if (mainEl) {
-        mo = new MutationObserver(() => {
-          registerElements();
-        });
-        mo.observe(mainEl, { childList: true, subtree: true });
-      }
-    }, 60);
+    window.addEventListener("scroll", revealVisibleOnScroll, { passive: true });
+
+    // Safety timer: ensure no card ever remains hidden even on slow/unusual scroll containers
+    const safetyTimer = window.setTimeout(() => {
+      cardNodes.forEach((node) => {
+        if (node.getAttribute("data-intro-visible") !== "true") {
+          revealCard(node, 0);
+          io.unobserve(node);
+        }
+      });
+    }, 650);
 
     return () => {
-      window.clearTimeout(timerId);
-      io?.disconnect();
-      mo?.disconnect();
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("scroll", revealVisibleOnScroll);
+      io.disconnect();
     };
   }, [pathname]);
 

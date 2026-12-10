@@ -16,12 +16,19 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { SCHOOL_INFO } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us & Campus Map",
   description:
-    "Contact Hira Public School in Dhantola, Islampur, West Bengal. Department helplines, WhatsApp campus visit booking, email (hirapublicschool90@gmail.com), and Google Maps.",
-};
+    "Contact Hira Public School in Haji Nagar, Mir Basti, Dhantola, Near Iwa Chowk, Islampur, West Bengal. Call +91 81578 06792, WhatsApp, email hirapublicschool90@gmail.com, or view Google Maps directions.",
+  path: "/contact",
+  keywords: [
+    "Hira Public School contact number",
+    "Hira Public School Dhantola Google Map",
+    "Iwa Chowk Dhantola school phone",
+  ],
+});
 
 export default function ContactPage() {
   const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(

@@ -15,112 +15,54 @@ export function LeadershipBentoGrid() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
-          {/* LEFT COLUMN: Editorial Headline Card + Dual Faculty Portrait Cards */}
-          <div className="flex flex-col gap-4 lg:col-span-6">
-            {/* Top-Left Editorial Headline Block */}
-            <div
-              data-kewol-card
-              className="flex flex-1 flex-col justify-between rounded-[1.5rem] bg-[#EDF3FB] p-7 sm:p-10"
-            >
-              <div>
-                <h2 className="font-display text-3xl font-black tracking-tight text-[#0B111E] uppercase leading-[1.03] sm:text-[2.6rem] lg:text-[2.9rem]">
-                  <span className="flex items-center gap-4">
-                    <span>GUIDED</span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 140 16"
-                      fill="none"
-                      className="h-4 w-24 shrink-0 text-[#0011C4] sm:w-32"
-                    >
-                      <line
-                        x1="0"
-                        y1="8"
-                        x2="136"
-                        y2="8"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                      />
-                      <path
-                        d="M129 2L136.5 8L129 14"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="block">BY MENTORS</span>
-                  <span className="block">WHO CARE</span>
-                </h2>
-              </div>
-
-              <p className="mt-10 max-w-md text-xs leading-relaxed text-[#4B5565] sm:mt-16 sm:text-sm">
-                Our founder, managing director, and dedicated educators build
-                personal relationships with every family in Dhantola, guiding
-                Pre-KG to Class 4 learners with smart classes and daily moral care.
-              </p>
-            </div>
-
-            {/* Bottom-Left 2-Column Tall Faculty Portrait Cards */}
-            <div className="grid grid-cols-2 gap-4">
-              <Link
-                href="/leadership"
-                data-kewol-card
-                className="group relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.5rem] bg-[#D6E4F5] sm:min-h-[350px]"
-              >
-                <SmoothImage
-                  src={md.image}
-                  alt={md.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061539]/85 via-[#061539]/15 to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 z-10">
-                  <p className="text-[11px] font-medium text-[#AAD2FF]">
-                    {md.name}
-                  </p>
-                  <p className="font-display text-sm font-extrabold tracking-tight text-white uppercase sm:text-base">
-                    #MANAGING DIRECTOR
-                  </p>
-                </div>
-              </Link>
-
-              <Link
-                href="/leadership"
-                data-kewol-card
-                className="group relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.5rem] border border-[#D6E4F5] bg-[#E8EFF8] sm:min-h-[350px]"
-              >
-                {principal.image ? (
-                  <>
-                    <SmoothImage
-                      src={principal.image}
-                      alt={principal.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#061539]/85 via-[#061539]/15 to-transparent" />
-                  </>
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#EDF3FB] via-[#E2ECF8] to-[#061539]/80" />
-                )}
-                <div className="absolute inset-x-4 bottom-4 z-10">
-                  <p className="text-[11px] font-medium text-[#FDD635]">
-                    {principal.name}
-                  </p>
-                  <p className="font-display text-sm font-extrabold tracking-tight text-white uppercase sm:text-base">
-                    #ACADEMIC HEAD
-                  </p>
-                </div>
-              </Link>
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN: Tall Full-Bleed Founder Feature Portrait Card */}
+          {/* 1. Editorial Headline Block (Top-Left on Desktop, First on Mobile) */}
           <div
             data-kewol-card
-            className="group relative flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-[#061539] p-5 sm:min-h-[580px] sm:p-7 lg:col-span-6 lg:min-h-[660px]"
+            className="flex flex-col justify-between rounded-[1.5rem] bg-[#EDF3FB] p-7 sm:p-10 lg:col-span-6 lg:col-start-1 lg:row-start-1"
+          >
+            <div>
+              <h2 className="font-display text-3xl font-black tracking-tight text-[#0B111E] uppercase leading-[1.03] sm:text-[2.6rem] lg:text-[2.9rem]">
+                <span className="flex items-center gap-4">
+                  <span>GUIDED</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 140 16"
+                    fill="none"
+                    className="h-4 w-24 shrink-0 text-[#0011C4] sm:w-32"
+                  >
+                    <line
+                      x1="0"
+                      y1="8"
+                      x2="136"
+                      y2="8"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                    />
+                    <path
+                      d="M129 2L136.5 8L129 14"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="block">BY MENTORS</span>
+                <span className="block">WHO CARE</span>
+              </h2>
+            </div>
+
+            <p className="mt-10 max-w-md text-xs leading-relaxed text-[#4B5565] sm:mt-16 sm:text-sm">
+              Our founder, managing director, and dedicated educators build
+              personal relationships with every family in Dhantola, guiding
+              Pre-KG to Class 5 learners with smart classes and daily moral care.
+            </p>
+          </div>
+
+          {/* 2. Tall Full-Bleed Founder Feature Portrait Card (Immediately After GUIDED BY MENTORS, Right Column Spanning Both Rows on Desktop) */}
+          <div
+            data-kewol-card
+            className="group relative flex min-h-[480px] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-[#061539] p-5 sm:min-h-[580px] sm:p-7 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:min-h-[660px]"
           >
             <div className="absolute inset-0">
               <SmoothImage
@@ -164,6 +106,61 @@ export function LeadershipBentoGrid() {
                 </Link>
               </div>
             </div>
+          </div>
+
+          {/* 3. Dual Faculty Portrait Cards (Bottom-Left on Desktop) */}
+          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:col-span-6 lg:col-start-1 lg:row-start-2">
+            <Link
+              href="/leadership"
+              data-kewol-card
+              className="group relative aspect-[3/4] min-h-[260px] overflow-hidden rounded-[1.5rem] bg-[#D6E4F5] sm:min-h-[350px]"
+            >
+              <SmoothImage
+                src={md.image}
+                alt={md.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061539]/85 via-[#061539]/15 to-transparent" />
+              <div className="absolute inset-x-3 bottom-4 z-10 sm:inset-x-4">
+                <p className="truncate text-[11px] font-medium text-[#AAD2FF]">
+                  {md.name}
+                </p>
+                <p className="font-display text-xs font-extrabold tracking-tight text-white uppercase sm:text-base">
+                  #MANAGING DIRECTOR
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/leadership"
+              data-kewol-card
+              className="group relative aspect-[3/4] min-h-[260px] overflow-hidden rounded-[1.5rem] border border-[#D6E4F5] bg-[#E8EFF8] sm:min-h-[350px]"
+            >
+              {principal.image ? (
+                <>
+                  <SmoothImage
+                    src={principal.image}
+                    alt={principal.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#061539]/85 via-[#061539]/15 to-transparent" />
+                </>
+              ) : (
+                <div className="absolute inset-0 bg-gradient-to-b from-[#EDF3FB] via-[#E2ECF8] to-[#061539]/80" />
+              )}
+              <div className="absolute inset-x-3 bottom-4 z-10 sm:inset-x-4">
+                <p className="truncate text-[11px] font-medium text-[#FDD635]">
+                  {principal.name}
+                </p>
+                <p className="font-display text-xs font-extrabold tracking-tight text-white uppercase sm:text-base">
+                  #ACADEMIC HEAD
+                </p>
+              </div>
+            </Link>
           </div>
         </div>
       </div>

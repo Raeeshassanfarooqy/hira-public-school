@@ -4,18 +4,20 @@ import { ArrowRight, ChevronUp } from "lucide-react";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { CORE_VALUES } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Vision & Mission",
   description:
-    "Explore Hira Public School's Vision, Mission pillars, and 5 Core Values guiding English-medium and moral education in Islampur, West Bengal.",
-};
+    "Explore Hira Public School's Vision, Mission pillars, and 5 Core Values guiding English-medium Pre-KG to Class 5 (5th Standard) and moral education in Islampur, West Bengal.",
+  path: "/vision-mission",
+});
 
 const VISION_CARDS = [
   {
     tag: "01 · Institutional Vision",
     title: "English-Medium Mastery Rooted in Moral Character",
-    desc: "Hira Public School provides structured English-medium education from Pre-KG through Class 4 in Dhantola, pairing strong academic literacy with Islamic Studies and daily Sunnah manners.",
+    desc: "Hira Public School provides structured English-medium education from Pre-KG through Class 5 (5th Standard) in Dhantola, pairing strong academic literacy with Islamic Studies and daily Sunnah manners.",
     image: "/images/campus/campus-hero.jpg",
     imageAlt: "Hira Public School campus building and sunlit courtyard",
     ctaLabel: "Explore Academics",
@@ -47,7 +49,7 @@ export default function VisionMissionPage() {
       <PageBanner
         eyebrow="Purpose & Principles · Hira Ethos"
         title="Practicing Educational Responsibility Every Day"
-        subtitle="Hira Public School teaches English-medium classes from Pre-KG through Class 4 alongside Islamic Studies, Sunnah etiquette, and physical wellness."
+        subtitle="Hira Public School teaches English-medium classes from Pre-KG through Class 5 (5th Standard) alongside Islamic Studies, Sunnah etiquette, and physical wellness."
         breadcrumb="Vision & Mission"
       />
 

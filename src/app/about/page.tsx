@@ -4,15 +4,17 @@ import { ArrowRight, ChevronUp } from "lucide-react";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { INAUGURATION_PATRONS, SCHOOL_INFO } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Hira Public School is an English-medium Pre-KG to Class 4 school in Dhantola, Islampur. The Hira Education Centre campus wing opened in March 2023.",
-};
+    "Hira Public School is an English-medium Pre-KG to Class 5 (5th Standard) school in Dhantola, Islampur, Uttar Dinajpur. Opened in 2019 with the Hira Education Centre wing added in March 2023.",
+  path: "/about",
+});
 
 const ABOUT_RING_METRICS = [
-  { value: "10", unit: "Levels", label: "Pre-KG to Class 4", percent: 92 },
+  { value: "11", unit: "Levels", label: "Pre-KG to Class 5", percent: 94 },
   { value: "2019", unit: "Founded", label: "Dhantola Campus", percent: 85 },
   { value: "2023", unit: "New Wing", label: "Hira Education Centre", percent: 90 },
   { value: "1,493+", unit: "Families", label: "Community Followers", percent: 96 },
@@ -23,7 +25,7 @@ const MILESTONES = [
   {
     year: "2027",
     title: "2027–28 Session Admissions & Digital Smart Classrooms",
-    desc: "Expanded interactive audio-visual boards across Pre-KG to Class 4 with transparent 2027 fee charts and Hira Olympics athletic tracks.",
+    desc: "Expanded interactive audio-visual boards across Pre-KG to Class 5 (5th Standard) with transparent 2027 fee charts and Hira Olympics athletic tracks.",
   },
   {
     year: "2023",
@@ -43,7 +45,7 @@ export default function AboutPage() {
       <PageBanner
         eyebrow="Our School · Est. 2019"
         title="Building a Modern, Character-First English Foundation"
-        subtitle="Hira Public School partners with families across Dhantola and Islampur to nurture confident young learners from Pre-KG through Class 4."
+        subtitle="Hira Public School partners with families across Dhantola and Islampur to nurture confident young learners from Pre-KG through Class 5 (5th Standard)."
         breadcrumb="About Us"
       />
 
@@ -86,8 +88,8 @@ export default function AboutPage() {
 
               <p className="mt-4 text-sm leading-relaxed text-[#5B6073] sm:text-base">
                 Opened in 2019 in Dhantola, Hira Public School nurtures young learners
-                from Pre-KG to Class 4 with strong English literacy, mathematics,
-                environmental studies, and daily Sunnah etiquette.
+                from Pre-KG to Class 5 (5th Standard) with strong English literacy,
+                mathematics, environmental studies, and daily Sunnah etiquette.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#5B6073] sm:text-base">
                 Our <strong>Hira Education Centre</strong> wing was inaugurated in{" "}

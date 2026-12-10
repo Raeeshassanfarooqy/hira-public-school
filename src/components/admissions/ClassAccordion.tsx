@@ -68,7 +68,9 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
             <div className="rounded-md border border-border bg-surface-muted p-3.5 text-xs">
               <p className="font-bold text-navy">Monthly Tuition &amp; Vehicle Fees</p>
               <p className="mt-1 text-ink-muted">
-                Monthly schedule is listed under Pre-KG (₹1,100/mo) and KG (₹1,150/mo) in the 2027 Fee Structure; exact applicability is confirmed by the school office.
+                {detail.slug === "class-5"
+                  ? "Class 5 (5th Standard) monthly tuition and optional vehicle fee details are confirmed directly by the school office (+91 81578 06792)."
+                  : "Monthly schedule is listed under Pre-KG (₹1,100/mo) and KG (₹1,150/mo) in the 2027 Fee Structure; exact applicability is confirmed by the school office."}
               </p>
             </div>
           )}
@@ -101,7 +103,9 @@ export function ClassAccordion({ detail }: ClassAccordionProps) {
             <div className="rounded-md border border-border bg-surface-muted p-3.5 text-xs">
               <p className="font-bold text-navy">Textbook, Session &amp; Uniform Charges</p>
               <p className="mt-1 text-ink-muted">
-                Annual kit charges are listed under Pre-Nursery / Nursery (Subtotal ₹5,000) in Part D; exact applicability is confirmed by the school office.
+                {detail.slug === "class-5"
+                  ? "Class 5 (5th Standard) textbook, session, and uniform kit charges are confirmed directly by the school office (+91 81578 06792)."
+                  : "Annual kit charges are listed under Pre-Nursery / Nursery (Subtotal ₹5,000) in Part D; exact applicability is confirmed by the school office."}
               </p>
             </div>
           )}

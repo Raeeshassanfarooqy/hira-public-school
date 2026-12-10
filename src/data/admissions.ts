@@ -52,7 +52,7 @@ export const ADMISSION_STEPS = [
     step: "03",
     title: "Document Verification",
     description:
-      "Submit the child's Birth Certificate, photographs, guardian ID proof, and Transfer Certificate / report card (for Classes 1–4).",
+      "Submit the child's Birth Certificate, photographs, guardian ID proof, and Transfer Certificate / report card (for Classes 1–5).",
   },
   {
     step: "04",
@@ -159,6 +159,14 @@ export const ELIGIBILITY_MATRIX: EligibilityRow[] = [
     minAge: "9+ Years",
     previousRequirement: "Passed Class 3 from a recognized school",
     documents: ["Birth Certificate copy", "Class 3 Report Card & Transfer Certificate", "2 Photos & Parent ID"],
+  },
+  {
+    slug: "class-5",
+    grade: "Class 5 (5th Standard)",
+    stage: "Primary",
+    minAge: "10+ Years",
+    previousRequirement: "Passed Class 4 from a recognized school",
+    documents: ["Birth Certificate copy", "Class 4 Report Card & Transfer Certificate", "2 Photos & Parent ID"],
   },
 ];
 
@@ -389,6 +397,27 @@ export const CLASS_PAGES: ClassDetail[] = [
       "Includes participation in Hira Olympics, Cricket & Cultural showcases.",
     ],
   },
+  {
+    slug: "class-5",
+    grade: "Class 5 (5th Standard)",
+    stage: "Primary",
+    ageRange: "10+ Years",
+    overview:
+      "Upper primary 5th standard bridge equipping students with strong CBSE/ICSE/WBBSE-aligned mastery in English, Mathematics, Science, Social Studies, Islamic Studies, and confident leadership.",
+    eligibilityCriteria: [
+      "Minimum age guideline: 10+ years.",
+      "Passed Class 4 from a recognized school.",
+    ],
+    documentsRequired: [
+      "Birth Certificate copy",
+      "Class 4 Report Card & Transfer Certificate (TC)",
+      "2 Passport-size photos & Guardian ID proof",
+    ],
+    importantDates: [
+      "Admissions open for 2027 academic session (limited seats).",
+      "Class 5 (5th Standard) fee details confirmed by the school office (+91 81578 06792).",
+    ],
+  },
 ];
 
 export const GRADE_OPTIONS = [
@@ -402,4 +431,5 @@ export const GRADE_OPTIONS = [
   "Class 2",
   "Class 3",
   "Class 4",
+  "Class 5 (5th Standard)",
 ];

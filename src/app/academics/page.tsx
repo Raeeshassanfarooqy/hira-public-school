@@ -18,12 +18,14 @@ import {
 import { PageBanner } from "@/components/ui/PageBanner";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { ACADEMIC_STAGES } from "@/data/school";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Academics & Curriculum",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Academics & Curriculum (Pre-KG to 5th Standard)",
   description:
-    "Explore Hira Public School's English-medium curriculum aligned with CBSE, ICSE, and WBBSE frameworks, Islamic Smart Classes, co-curriculars, and annual schedule.",
-};
+    "Explore Hira Public School's English-medium curriculum (Pre-KG to Class 5 / 5th Standard) aligned with CBSE, ICSE, and WBBSE frameworks, Islamic Smart Classes, and co-curriculars in Islampur.",
+  path: "/academics",
+});
 
 const STAGE_IMAGES = [
   "/images/campus/students-art-activity.jpg",
@@ -68,7 +70,7 @@ export default function AcademicsPage() {
       <PageBanner
         eyebrow="Teaching & Learning · CBSE · ICSE · WBBSE"
         title="Providing Best-in-Class Primary Curriculum Solutions"
-        subtitle="Structured English-medium academics, interactive Islamic Smart Boards, and holistic co-curricular clubs from Pre-KG through Class 4."
+        subtitle="Structured English-medium academics, interactive Islamic Smart Boards, and holistic co-curricular clubs from Pre-KG through Class 5 (5th Standard)."
         breadcrumb="Academics"
       />
 

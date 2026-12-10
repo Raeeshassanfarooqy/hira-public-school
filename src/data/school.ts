@@ -58,7 +58,7 @@ export const SCHOOL_INFO = {
   medium: "English Medium",
   tagline: "English-medium learning in Dhantola since 2019.",
   establishedNote: "Est. 2019 (Crest) · Campus Wing Inaugurated March 2023",
-  gradesRange: "Pre-KG – Class 4",
+  gradesRange: "Pre-KG – Class 5 (5th Std)",
   locationShort: "Dhantola, Islampur, West Bengal",
   address:
     "Haji Nagar, Mir Basti, Dhantola, P.O. Dhantola, P.S. Islampur, Near Iwa Chowk, Dist. Uttar Dinajpur, West Bengal",
@@ -70,7 +70,7 @@ export const SCHOOL_INFO = {
       display: "+91 81578 06792",
       raw: "918157806792",
       whatsappPrompt:
-        "Hello Hira Public School, I would like information about admissions and fees (Pre-KG to Class 4).",
+        "Hello Hira Public School, I would like information about admissions and fees (Pre-KG to Class 5 / 5th Standard).",
     },
     {
       label: "School Phone & Campus Visits",
@@ -144,6 +144,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "Class 2", href: "/admissions/class-2" },
       { label: "Class 3", href: "/admissions/class-3" },
       { label: "Class 4", href: "/admissions/class-4" },
+      { label: "Class 5 (5th Std)", href: "/admissions/class-5" },
     ],
   },
   {
@@ -154,7 +155,7 @@ export const NAV_ITEMS: NavItem[] = [
       {
         label: "Curriculum & Pedagogy",
         href: "/academics",
-        description: "CBSE, ICSE & WBBSE aligned Pre-KG to Class 4 framework",
+        description: "CBSE, ICSE & WBBSE aligned Pre-KG to Class 5 framework",
       },
       {
         label: "Co-Curricular & Calendar",
@@ -171,9 +172,9 @@ export const NAV_ITEMS: NavItem[] = [
 export const KEY_COUNTERS: StatItem[] = [
   {
     id: "grades",
-    value: 10,
+    value: 11,
     suffix: " Levels",
-    displayText: "Pre-KG – Cl. 4",
+    displayText: "Pre-KG – Cl. 5",
     label: "Classes Offered",
     sublabel: "Early Years & Primary English Medium",
   },
@@ -205,7 +206,7 @@ export const WHY_CHOOSE_ITEMS = [
   {
     title: "Aligned Multi-Board Foundation",
     description:
-      "Structured English-medium academics aligned with CBSE, ICSE, and WBBSE foundational benchmarks from Pre-KG to Class 4.",
+      "Structured English-medium academics aligned with CBSE, ICSE, and WBBSE foundational benchmarks from Pre-KG to Class 5 (5th Standard).",
     icon: "BookOpen",
   },
   {
@@ -250,7 +251,7 @@ export const FACILITIES: FacilityItem[] = [
     fullDesc:
       "Classrooms use digital smart boards for visual lessons and phonics practice. Islamic Studies and daily Sunnah manners are part of school life.",
     highlights: [
-      "Interactive smart board visuals for Pre-KG to Class 4",
+      "Interactive smart board visuals for Pre-KG to Class 5",
       "Child-friendly seating and bright learning displays",
       "Daily moral & Sunnah etiquette reinforcement",
     ],
@@ -282,7 +283,7 @@ export const FACILITIES: FacilityItem[] = [
     fullDesc:
       "The courtyard and playground are used for daily games, cricket practice, and the annual Hira Olympics and Little Olympians meets.",
     highlights: [
-      "Annual Hira Olympics (Classes 1–4) & Little Olympians (Pre-School)",
+      "Annual Hira Olympics (Classes 1–5) & Little Olympians (Pre-School)",
       "Team cricket, sprint tracks, and fun relay races",
       "Daily structured outdoor recreation",
     ],
@@ -332,7 +333,7 @@ export const FACILITIES: FacilityItem[] = [
     highlights: [
       "Seasonal fruits & healthy snacks provided on campus",
       "Affordable monthly vehicle transport option",
-      "Supervised courtyard & attentive care for Pre-KG to Class 4",
+      "Supervised courtyard & attentive care for Pre-KG to Class 5",
     ],
     image: "/images/campus/campus-hero.jpg",
     imageAlt: "Hira Public School two-story building and sunlit courtyard with walking students",
@@ -355,7 +356,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     summary:
       "Founded Hira Public School in Dhantola in 2019; also serves as General Secretary of the Indian Welfare Association.",
     message: [
-      "Hira Public School opened in Dhantola in 2019 and teaches English-medium classes from Pre-KG through Class 4.",
+      "Hira Public School opened in Dhantola in 2019 and teaches English-medium classes from Pre-KG through Class 5 (5th Standard).",
       "The Hira Education Centre campus wing was inaugurated in March 2023. The Indian Welfare Association is listed among the school's founding organisations.",
       "School activities include smart classes, arts and crafts, martial arts, and the annual Hira Olympics.",
     ],
@@ -388,9 +389,9 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     name: "Office of the Principal",
     nameNote: "Official portrait to be updated by school office",
     credentials: [
-      "Academic & Campus Leadership (Pre-KG to Class 4)",
+      "Academic & Campus Leadership (Pre-KG to Class 5)",
     ],
-    summary: "The Principal leads teaching and academic life from Pre-KG through Class 4.",
+    summary: "The Principal leads teaching and academic life from Pre-KG through Class 5 (5th Standard).",
     message: [
       "Hira Public School teaches English, mathematics, environmental studies, languages, and Islamic Studies.",
       "The school day includes morning assembly. Pupils also take part in arts and crafts, martial arts, and sports.",
@@ -430,8 +431,8 @@ export const ACADEMIC_STAGES = [
   },
   {
     stage: "Primary Foundation Wing",
-    grades: "Class 1 · Class 2 · Class 3 · Class 4",
-    ageRange: "6 – 10 Years",
+    grades: "Class 1 · Class 2 · Class 3 · Class 4 · Class 5 (5th Std)",
+    ageRange: "6 – 11 Years",
     summary:
       "English-medium classes cover English, mathematics, environmental studies, languages, and Islamic Studies.",
     subjects: [

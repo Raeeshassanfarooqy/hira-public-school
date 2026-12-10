@@ -96,12 +96,12 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "admission-drive-poster",
-    title: "Pre-KG to Grade 4 Admissions Banner",
+    title: "Admissions Drive Poster (Now Extended Through 5th Standard)",
     caption:
-      "Official admission highlight poster featuring curriculum tracks, martial arts, and seasonal healthy snacks.",
+      "Official admission highlight poster featuring curriculum tracks, martial arts, and seasonal healthy snacks—now welcoming admissions from Pre-KG through Class 5 (5th Standard).",
     category: "Campus",
     src: "/images/notices/admission-poster.jpg",
-    alt: "Hira Public School Admission Open poster for Pre-KG to Grade 4",
+    alt: "Hira Public School Admission Open poster highlighting curriculum and activities",
     sourceLabel: "Official Admission Poster",
   },
 ];

@@ -20,7 +20,7 @@ export function SpotlightBento() {
       return ["lkg", "ukg"].includes(cls.slug);
     }
     if (stageFilter === "primary") {
-      return ["class-1", "class-2", "class-3", "class-4"].includes(cls.slug);
+      return ["class-1", "class-2", "class-3", "class-4", "class-5"].includes(cls.slug);
     }
     return true;
   });
@@ -31,12 +31,12 @@ export function SpotlightBento() {
       className="bg-white py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Interactive 2-Column Class Admission Matrix (Pre-KG to Class 4) */}
+        {/* Interactive 2-Column Class Admission Matrix (Pre-KG to Class 5) */}
         <div>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-bold tracking-wider text-[#0011C4] uppercase">
-                2027 Session Admissions · Pre-KG to Class 4
+                2027 Session Admissions · Pre-KG to Class 5 (5th Standard)
               </p>
               <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#333542] sm:text-4xl">
                 Select a Class to Take Admission
@@ -69,10 +69,10 @@ export function SpotlightBento() {
             className="mt-7 flex flex-wrap gap-2 border-b border-[#D6E4F5] pb-4"
           >
             {[
-              { id: "all", label: "All 10 Levels" },
+              { id: "all", label: "All 11 Levels" },
               { id: "early", label: "Early Foundation (Pre-KG – KG)" },
               { id: "kg", label: "Kindergarten (LKG – UKG)" },
-              { id: "primary", label: "Primary Wing (Class 1 – 4)" },
+              { id: "primary", label: "Primary Wing (Class 1 – 5)" },
             ].map((tab) => {
               const active = stageFilter === tab.id;
               return (
@@ -102,7 +102,9 @@ export function SpotlightBento() {
                 ? `₹${cls.monthlyFee.tuition}/mo tuition · ₹${cls.monthlyFee.totalMonthly}/mo w/ vehicle`
                 : cls.sessionCharge
                   ? `Session & Kit Subtotal ₹${cls.sessionCharge.subtotal.toLocaleString("en-IN")}`
-                  : "Contact Office";
+                  : cls.slug === "class-5"
+                    ? "2027 Fee: Confirm with Office"
+                    : "Contact Office";
 
               return (
                 <div
