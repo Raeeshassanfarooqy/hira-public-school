@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronUp } from "lucide-react";
 
 interface PageBannerProps {
   eyebrow: string;
@@ -10,22 +10,43 @@ interface PageBannerProps {
 
 export function PageBanner({ eyebrow, title, subtitle, breadcrumb }: PageBannerProps) {
   return (
-    <section className="border-b-4 border-[#FDD635] bg-gradient-to-r from-[#333542] via-[#262C63] to-[#0011C4] py-12 text-white sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs text-slate-300">
-          <Link href="/" className="hover:text-[#FDD635]">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-          <span className="font-semibold text-[#AAD2FF]">{breadcrumb}</span>
-        </nav>
-        <p className="text-xs font-bold tracking-widest text-[#FDD635] uppercase">{eyebrow}</p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-100/90 sm:text-lg">
-          {subtitle}
-        </p>
+    <section className="relative overflow-hidden border-b border-[#D6E4F5] bg-white pt-10 pb-12 sm:pt-14 sm:pb-16">
+      {/* KEWOL Signature Left Vertical Baby-Blue Architectural Tint Block */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[44%] max-w-md bg-gradient-to-b from-[#EAF3FF] via-[#F0F6FF]/80 to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          <div className="kewol-open-1 max-w-3xl">
+            <p className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
+              {eyebrow}
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-bold leading-[1.15] tracking-tight text-[#333542] [text-wrap:balance] sm:text-4xl lg:text-[2.75rem]">
+              {title}
+            </h1>
+            <ChevronUp
+              className="mt-2 h-5 w-5 text-[#0011C4]"
+              aria-hidden="true"
+            />
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5B6073] sm:text-base">
+              {subtitle}
+            </p>
+          </div>
+
+          {/* Right Breadcrumb (KEWOL Top-Right Breadcrumb Placement) */}
+          <nav
+            aria-label="Breadcrumb"
+            className="kewol-open-2 flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#5B6073]"
+          >
+            <Link href="/" className="hover:text-[#0011C4]">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="font-bold text-[#0011C4]">{breadcrumb}</span>
+          </nav>
+        </div>
       </div>
     </section>
   );

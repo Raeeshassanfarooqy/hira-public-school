@@ -87,12 +87,80 @@ export default function RootLayout({
     sameAs: [SCHOOL_INFO.instagram.url],
   };
 
+  const fetchGuardScript = `
+    (function() {
+      try {
+        window.addEventListener('error', function(e) {
+          var msg = (e && e.message) ? String(e.message) : '';
+          var file = (e && e.filename) ? String(e.filename) : '';
+          if (
+            msg.indexOf('Cannot set property fetch') !== -1 ||
+            file.indexOf('chrome-extension://') === 0
+          ) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+          }
+        }, true);
+
+        var origDefineProperty = Object.defineProperty;
+        function makeWritableFetchDescriptor(desc) {
+          if (!desc || !desc.get || desc.set) return desc;
+          var getter = desc.get;
+          var currentOverride = undefined;
+          return {
+            configurable: true,
+            enumerable: desc.enumerable !== false,
+            get: function() {
+              return currentOverride !== undefined ? currentOverride : getter.call(this);
+            },
+            set: function(v) {
+              if (typeof v === 'function') {
+                currentOverride = v;
+              }
+            }
+          };
+        }
+
+        function patchTarget(t) {
+          if (!t) return;
+          var desc = Object.getOwnPropertyDescriptor(t, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable !== false) {
+            origDefineProperty.call(Object, t, 'fetch', makeWritableFetchDescriptor(desc));
+          }
+        }
+
+        var proto = Object.getPrototypeOf(window);
+        patchTarget(window);
+        patchTarget(proto);
+        if (typeof Window !== 'undefined') patchTarget(Window.prototype);
+
+        Object.defineProperty = function(target, prop, descriptor) {
+          if (
+            prop === 'fetch' &&
+            (target === window || target === proto || (typeof Window !== 'undefined' && target === Window.prototype))
+          ) {
+            descriptor = makeWritableFetchDescriptor(descriptor);
+          }
+          return origDefineProperty.call(Object, target, prop, descriptor);
+        };
+      } catch (e) {}
+    })();
+  `;
+
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${barlow.variable} ${playfair.variable} ${jakarta.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-surface text-ink">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: fetchGuardScript }} />
+      </head>
+      <body
+        suppressHydrationWarning
+        className="flex min-h-screen flex-col bg-surface text-ink"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -102,7 +170,7 @@ export default function RootLayout({
         <ScrollProgressBar />
         <ScrollIntroObserver />
         <SiteHeader />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1" suppressHydrationWarning>
           {children}
         </main>
         <SiteFooter />

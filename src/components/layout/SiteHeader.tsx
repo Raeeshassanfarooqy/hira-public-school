@@ -9,6 +9,7 @@ import { NAV_ITEMS } from "@/data/school";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileAccordions, setMobileAccordions] = useState<Record<string, boolean>>({
@@ -19,9 +20,6 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
-  const isHome = pathname === "/";
-  const transparentMode = isHome && !scrolled && !mobileOpen;
-
   useEffect(() => {
     setMobileOpen(false);
     setOpenDropdown(null);
@@ -29,7 +27,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 28);
+      setScrolled(window.scrollY > 24);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -69,55 +67,67 @@ export function SiteHeader() {
     return false;
   };
 
+  const floatingHeroMode = isHome && !scrolled;
+
   return (
     <header
-      data-transparent={transparentMode ? "true" : "false"}
       className={`${
         isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
-      } z-40 transition-all duration-500 ${
-        transparentMode
-          ? "border-b border-transparent bg-transparent text-white"
-          : "border-b border-[#D6E4F5] bg-white/95 text-[#333542] shadow-sm backdrop-blur"
+      } z-40 transition-all duration-300 ${
+        floatingHeroMode
+          ? "pointer-events-none bg-transparent"
+          : "border-b border-[#D6E4F5] bg-white/95 text-[#333542] shadow-xs backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      {/* Floating Centered Rounded-Bottom White Bar on Hero (Reference Image Style), Full-Width Bar on Scroll/Inner Pages */}
+      <div
+        className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 transition-all duration-300 ${
+          floatingHeroMode
+            ? "max-w-5xl rounded-b-[1.5rem] bg-white/98 px-5 py-2.5 text-[#333542] shadow-lg backdrop-blur-md sm:px-7"
+            : "max-w-7xl px-4 py-3 sm:px-6"
+        }`}
+      >
+        {/* Left: Crest & Brand Name */}
         <Link
           href="/"
           aria-label="Hira Public School home"
-          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDD635]"
+          className="flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0011C4]"
         >
           <Image
             src="/images/logo-crest.png"
             alt="Hira Public School Crest"
-            width={44}
-            height={44}
-            className={`h-10 w-10 rounded-full object-contain p-0.5 transition-all sm:h-11 sm:w-11 ${
-              transparentMode
-                ? "border border-white/40 bg-white/95 shadow-sm"
-                : "border border-[#D6E4F5] bg-white"
-            }`}
+            width={36}
+            height={36}
+            className="h-8 w-8 rounded-full border border-[#D6E4F5] bg-white object-contain p-0.5 sm:h-9 sm:w-9"
             priority
           />
           <div>
-            <p
-              className={`font-display text-base font-bold leading-tight transition-colors sm:text-lg ${
-                transparentMode ? "text-white" : "text-[#0011C4]"
-              }`}
-            >
+            <p className="font-wordmark text-base font-extrabold leading-none tracking-wide text-[#0011C4] uppercase sm:text-lg">
               Hira Public School
             </p>
-            <p
-              className={`text-[11px] font-semibold tracking-wide uppercase transition-colors ${
-                transparentMode ? "text-[#AAD2FF]" : "text-[#0011C4]"
-              }`}
-            >
-              Islampur · West Bengal
+            <p className="mt-0.5 text-[9px] font-semibold tracking-wider text-[#5B6073] uppercase">
+              Dhantola · Islampur
             </p>
           </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        {/* Center: Clean Sentence-Case Links with Rounded Dropdown Popovers */}
+        <nav
+          ref={navRef}
+          aria-label="Main"
+          className="hidden items-center gap-1 lg:flex"
+        >
+          <Link
+            href="/"
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              pathname === "/"
+                ? "text-[#0011C4]"
+                : "text-[#333542] hover:text-[#0011C4]"
+            }`}
+          >
+            Home
+          </Link>
+
           {NAV_ITEMS.map((item) => {
             if (item.children) {
               const isOpen = openDropdown === item.label;
@@ -127,39 +137,40 @@ export function SiteHeader() {
                   key={item.label}
                   className="relative"
                   onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown((prev) => (prev === item.label ? null : prev))}
+                  onMouseLeave={() =>
+                    setOpenDropdown((prev) => (prev === item.label ? null : prev))
+                  }
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-haspopup="true"
-                    onClick={() => setOpenDropdown((prev) => (prev === item.label ? null : item.label))}
-                    className={`nav-link inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold ${
-                      transparentMode
-                        ? active
-                          ? "is-active text-[#FDD635]"
-                          : "text-white/95 hover:text-[#FDD635]"
-                        : active
-                          ? "is-active text-[#0011C4]"
-                          : "text-[#333542] hover:text-[#0011C4]"
+                    onClick={() =>
+                      setOpenDropdown((prev) => (prev === item.label ? null : item.label))
+                    }
+                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      active || isOpen
+                        ? "text-[#0011C4]"
+                        : "text-[#333542] hover:text-[#0011C4]"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#FDD635]" : ""
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#0011C4]" : ""
                       }`}
                       aria-hidden="true"
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="absolute left-0 pt-3">
+                    <div className="absolute left-1/2 -translate-x-1/2 pt-3">
                       <div
                         role="menu"
-                        style={{ boxShadow: "var(--shadow-raised)" }}
-                        className={`dropdown-animate rounded-xl border border-[#D6E4F5] border-t-2 border-t-[#FDD635] bg-white p-2.5 text-[#333542] ${
-                          item.columns === 2 ? "grid w-[26rem] grid-cols-2 gap-1" : "w-72 space-y-0.5"
+                        className={`dropdown-animate rounded-2xl border border-[#D6E4F5] bg-white p-3.5 text-[#333542] shadow-xl ${
+                          item.columns === 2
+                            ? "grid w-[25rem] grid-cols-2 gap-1"
+                            : "w-64 space-y-0.5"
                         }`}
                       >
                         {item.children.map((sub) => {
@@ -169,15 +180,19 @@ export function SiteHeader() {
                               key={sub.href}
                               href={sub.href}
                               role="menuitem"
-                              className={`block rounded-lg px-3 py-2 transition-colors duration-200 ${
+                              className={`block rounded-xl px-3 py-2 transition-colors duration-200 ${
                                 subActive
-                                  ? "bg-[#EFF7FE] font-semibold text-[#0011C4]"
+                                  ? "bg-[#EFF7FE] font-bold text-[#0011C4]"
                                   : "hover:bg-[#F0F6FF] hover:text-[#0011C4]"
                               }`}
                             >
-                              <p className="text-sm font-semibold text-[#333542]">{sub.label}</p>
+                              <p className="text-xs font-semibold text-[#333542]">
+                                {sub.label}
+                              </p>
                               {sub.description && (
-                                <p className="mt-0.5 text-xs text-[#5B6073]">{sub.description}</p>
+                                <p className="mt-0.5 text-[11px] text-[#5B6073]">
+                                  {sub.description}
+                                </p>
                               )}
                             </Link>
                           );
@@ -194,14 +209,10 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`nav-link whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold ${
-                  transparentMode
-                    ? active
-                      ? "is-active text-[#FDD635]"
-                      : "text-white/95 hover:text-[#FDD635]"
-                    : active
-                      ? "is-active text-[#0011C4]"
-                      : "text-[#333542] hover:text-[#0011C4]"
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "text-[#0011C4]"
+                    : "text-[#333542] hover:text-[#0011C4]"
                 }`}
               >
                 {item.label}
@@ -210,41 +221,41 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        {/* Right: Solid Pill Apply Now CTA (Reference Image Top-Right Dark Pill) + Mobile Trigger */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <Link
-            href="/contact"
-            className="btn-sweep btn-sweep-gold hidden whitespace-nowrap rounded-md bg-[#FDD635] px-5 py-2.5 text-sm font-bold text-[#333542] shadow-xs sm:inline-flex"
+            href="/admissions#enquiry-form"
+            className="hidden items-center justify-center whitespace-nowrap rounded-full bg-[#0B111E] px-5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#0011C4] sm:inline-flex"
           >
-            Contact Us
+            Apply Now
           </Link>
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors xl:hidden ${
-              transparentMode
-                ? "border-white/30 bg-white/15 text-white hover:bg-[#FDD635] hover:text-[#333542]"
-                : "border-[#D6E4F5] bg-[#F0F6FF] text-[#0011C4] hover:bg-[#FDD635] hover:text-[#333542]"
-            }`}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D6E4F5] bg-white text-[#333542] transition-colors hover:bg-[#F0F6FF] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile / Tablet Drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="dropdown-animate max-h-[80vh] overflow-y-auto border-t border-[#D6E4F5] bg-white px-4 py-4 text-[#333542] xl:hidden"
+          className="pointer-events-auto dropdown-animate mx-auto mt-1 max-w-5xl max-h-[80vh] overflow-y-auto rounded-2xl border border-[#D6E4F5] bg-white px-4 py-4 text-[#333542] shadow-xl lg:hidden"
         >
           <nav aria-label="Mobile" className="space-y-1.5">
             {NAV_ITEMS.map((item) => {
               if (item.children) {
                 const subOpen = !!mobileAccordions[item.label];
                 return (
-                  <div key={item.label} className="overflow-hidden rounded-lg border border-[#D6E4F5]">
+                  <div
+                    key={item.label}
+                    className="overflow-hidden rounded-lg border border-[#D6E4F5]"
+                  >
                     <button
                       type="button"
                       aria-expanded={subOpen}
@@ -300,10 +311,16 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <div className="pt-3">
+            <div className="grid grid-cols-2 gap-2 pt-3">
+              <Link
+                href="/admissions#enquiry-form"
+                className="block rounded-full bg-[#0011C4] px-4 py-3 text-center text-xs font-bold text-white"
+              >
+                Apply Now
+              </Link>
               <Link
                 href="/contact"
-                className="btn-sweep btn-sweep-gold block w-full rounded-md bg-[#FDD635] px-4 py-3 text-center text-sm font-bold text-[#333542]"
+                className="block rounded-full bg-[#FDD635] px-4 py-3 text-center text-xs font-bold text-[#333542]"
               >
                 Contact Us
               </Link>

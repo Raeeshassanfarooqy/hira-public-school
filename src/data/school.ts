@@ -65,31 +65,23 @@ export const SCHOOL_INFO = {
   mapQuery: "Dhantola, Islampur, Uttar Dinajpur, West Bengal",
   phones: [
     {
-      label: "New Admissions & Fee Desk",
-      shortLabel: "Admissions Desk",
-      display: "+91 73563 54353",
-      raw: "917356354353",
+      label: "School Office & Admissions Desk",
+      shortLabel: "Office",
+      display: "+91 81578 06792",
+      raw: "918157806792",
       whatsappPrompt:
         "Hello Hira Public School, I would like information about admissions and fees (Pre-KG to Class 4).",
     },
     {
-      label: "Pre-Primary & Campus Visits",
-      shortLabel: "Campus Visits",
-      display: "+91 99475 65954",
-      raw: "919947565954",
+      label: "School Phone & Campus Visits",
+      shortLabel: "School Phone",
+      display: "+91 98834 11597",
+      raw: "919883411597",
       whatsappPrompt:
         "Hello, we would like to visit the Hira Public School campus in Dhantola. Our preferred date is: ",
     },
-    {
-      label: "General Office & Transport",
-      shortLabel: "General & Transport",
-      display: "+91 81578 06792",
-      raw: "918157806792",
-      whatsappPrompt:
-        "Hello Hira Public School, I have a query regarding school transport and office timings.",
-    },
   ],
-  whatsappNumber: "917356354353",
+  whatsappNumber: "918157806792",
   email: "hirapublicschool90@gmail.com",
   emailStatusNote: "Official school office email",
   officeHours: "Monday – Saturday: 8:00 AM – 2:00 PM",
@@ -375,7 +367,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     role: "Managing Director",
     designationBadge: "Managing Director · Hira Public School",
     name: "Advocate Rahuf Bukhari",
-    nameNote: "Representative portrait (to be replaced with actual MD photo)",
+    nameNote: "Official portrait · Hira Public School",
     credentials: [
       "Managing Director, Hira Public School",
       "Legal Counsel & Institutional Governance Lead",
@@ -386,15 +378,15 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       "School transport is available on selected routes in Dhantola and Islampur. Contact the office to confirm route availability.",
       "For current fees, admission requirements, or school records, contact the Hira Public School office.",
     ],
-    image: "/images/leadership/leader-md-rahuf.jpg",
-    imageAlt: "Representative portrait for Advocate Rahuf Bukhari, Managing Director of Hira Public School",
+    image: "/images/leadership/md-rahuf-bukhari.jpg",
+    imageAlt: "Advocate Rahuf Bukhari, Managing Director of Hira Public School",
   },
   {
     id: "principal",
     role: "Principal",
     designationBadge: "Principal · Academic Head",
     name: "Office of the Principal",
-    nameNote: "Representative portrait (actual Principal name & photo to be updated by office)",
+    nameNote: "Official portrait to be updated by school office",
     credentials: [
       "Academic & Campus Leadership (Pre-KG to Class 4)",
     ],
@@ -404,8 +396,8 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       "The school day includes morning assembly. Pupils also take part in arts and crafts, martial arts, and sports.",
       "Families can contact the school office to ask about admissions or arrange a campus visit in Dhantola.",
     ],
-    image: "/images/leadership/leader-principal.jpg",
-    imageAlt: "Representative portrait for Hira Public School Principal",
+    image: "",
+    imageAlt: "Academic Head & Principal, Hira Public School",
   },
 ];
 

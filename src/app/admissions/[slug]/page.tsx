@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRight, PhoneCall } from "lucide-react";
+import { ArrowRight, ChevronUp } from "lucide-react";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { ClassAccordion } from "@/components/admissions/ClassAccordion";
 import { AdmissionEnquiryForm } from "@/components/forms/AdmissionEnquiryForm";
 import { CLASS_PAGES } from "@/data/admissions";
-import { SCHOOL_INFO } from "@/data/school";
 
 export function generateStaticParams() {
   return CLASS_PAGES.map((c) => ({ slug: c.slug }));
@@ -45,17 +44,20 @@ export default async function ClassAdmissionPage({
         breadcrumb={`Admissions / ${detail.grade}`}
       />
 
-      {/* Details + Sticky Sidebar (modeled on premierschool.in/admission/nursery) */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_17rem] lg:gap-14">
+      <section className="bg-white py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_19rem] lg:gap-12">
           <div className="space-y-8">
             <div>
-              <p className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
-                Class Guidelines &amp; Fee Breakdown
+              <p className="text-xs font-bold tracking-wider text-[#0011C4] uppercase">
+                Class Guidelines &amp; 2027 Fee Breakdown
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#0011C4]">
+              <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#333542]">
                 Everything You Need for {detail.grade}
               </h2>
+              <div className="mt-2 flex items-center gap-2 text-[#0011C4]">
+                <ChevronUp className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                <span className="h-0.5 w-8 bg-[#0011C4]" />
+              </div>
             </div>
 
             <ClassAccordion detail={detail} />
@@ -63,39 +65,50 @@ export default async function ClassAdmissionPage({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="#enquiry-form"
-                className="btn-sweep btn-sweep-gold inline-flex items-center gap-2 rounded-md bg-[#FDD635] px-5 py-3 text-xs font-bold text-[#333542]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0011C4] px-6 py-3 text-xs font-bold text-white shadow-sm hover:bg-[#000E9E]"
               >
                 <span>Enquire for {detail.grade}</span>
-                <ArrowRight className="icon-glide h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#FDD635]" aria-hidden="true" />
               </Link>
               <Link
                 href="/admissions#downloads"
-                className="text-xs font-bold text-[#0011C4] underline hover:text-[#0011C4]"
+                className="text-xs font-bold text-[#0011C4] underline"
               >
-                Download Prospectus &amp; Fee Brochure
+                Download Prospectus &amp; 2027 Fee Brochure
               </Link>
             </div>
           </div>
 
-          {/* Sticky Sidebar */}
+          {/* KEWOL Pill-Action Class Switcher Sidebar */}
           <aside aria-label="Other Classes">
-            <div className="rounded-xl border border-[#D6E4F5] bg-[#F0F6FF] p-5 lg:sticky lg:top-28">
-              <h3 className="font-display text-base font-bold text-[#0011C4]">Other Classes</h3>
-              <ul className="mt-3 divide-y divide-[#D6E4F5] text-sm">
+            <div
+              data-kewol-card
+              className="rounded-2xl border border-[#D6E4F5] bg-[#F8FAFF] p-5 lg:sticky lg:top-24"
+            >
+              <h3 className="font-display text-base font-extrabold text-[#0011C4]">
+                All 10 Admission Levels
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs">
                 {CLASS_PAGES.map((c) => {
                   const isCurrent = c.slug === detail.slug;
                   return (
                     <li key={c.slug}>
                       <Link
                         href={`/admissions/${c.slug}`}
-                        className={`flex items-center justify-between py-2.5 transition-colors duration-200 ${
+                        className={`flex items-center justify-between rounded-lg px-3 py-2 font-bold transition-colors ${
                           isCurrent
-                            ? "font-bold text-[#0011C4]"
-                            : "text-[#5B6073] hover:text-[#0011C4]"
+                            ? "bg-[#0011C4] text-white"
+                            : "bg-white text-[#333542] hover:bg-[#EAF3FF] hover:text-[#0011C4]"
                         }`}
                       >
                         <span>{c.grade}</span>
-                        <span className="text-xs">{c.ageRange}</span>
+                        <span
+                          className={`text-[11px] ${
+                            isCurrent ? "text-[#FDD635]" : "text-[#5B6073]"
+                          }`}
+                        >
+                          {c.ageRange}
+                        </span>
                       </Link>
                     </li>
                   );
@@ -106,45 +119,31 @@ export default async function ClassAdmissionPage({
         </div>
       </section>
 
-      {/* Pre-filled Enquiry Form */}
-      <section id="enquiry-form" className="bg-[#EFF7FE] py-16 sm:py-20">
+      {/* Pre-filled Enquiry Form (Direct Helplines Box Kept Removed) */}
+      <section id="enquiry-form" className="bg-[#EAF3FF]/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="text-xs font-bold tracking-widest text-[#0011C4] uppercase">
+              <p className="text-xs font-bold tracking-wider text-[#0011C4] uppercase">
                 Apply for {detail.grade}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#0011C4]">
+              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#333542]">
                 Admission Enquiry Form
               </h2>
+              <div className="mt-2 flex items-center gap-2 text-[#0011C4]">
+                <ChevronUp className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                <span className="h-0.5 w-8 bg-[#0011C4]" />
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-[#5B6073]">
                 Submit your child&rsquo;s details for {detail.grade}. Our admission office
                 will get in touch to schedule a campus interaction.
               </p>
-              <div className="mt-6 space-y-2 rounded-xl border border-[#D6E4F5] bg-white p-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0011C4]">
-                  <PhoneCall className="h-4 w-4 text-[#0011C4]" aria-hidden="true" />
-                  <span>Direct Helplines</span>
-                </div>
-                {SCHOOL_INFO.phones.map((p) => (
-                  <a
-                    key={p.raw}
-                    href={`tel:+${p.raw}`}
-                    className="block text-sm font-medium text-[#0011C4] hover:underline"
-                  >
-                    {p.display}
-                  </a>
-                ))}
-                <a
-                  href={`mailto:${SCHOOL_INFO.email}`}
-                  className="block pt-1 text-xs font-bold text-[#0011C4] hover:underline"
-                >
-                  Email: {SCHOOL_INFO.email}
-                </a>
-              </div>
             </div>
 
-            <div className="rounded-2xl border border-[#D6E4F5] bg-white p-6 shadow-xs sm:p-8 lg:col-span-8">
+            <div
+              data-kewol-card
+              className="rounded-2xl border border-[#D6E4F5] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8"
+            >
               <Suspense
                 fallback={
                   <div className="py-12 text-center text-sm text-[#5B6073]">

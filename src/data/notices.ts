@@ -43,7 +43,7 @@ export const NOTICES: NoticeItem[] = [
     date: "Nov 27, 2026",
     category: "Admissions",
     summary:
-      "Applications and campus enquiries are open for Pre-KG through Class 4. Contact our admission helplines (+91 73563 54353 / +91 99475 65954 / +91 81578 06792) or submit the online enquiry form.",
+      "Applications and campus enquiries are open for Pre-KG through Class 4. Contact our admission helplines (+91 81578 06792 / +91 98834 11597) or submit the online enquiry form.",
     sourceTag: "Admission Notice & @hira__public_school",
     pdfUrl: "/documents/Hira_Public_School_Prospectus_2027.pdf",
     pdfLabel: "Download Prospectus (Template)",

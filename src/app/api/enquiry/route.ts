@@ -167,7 +167,7 @@ export async function POST(request: Request) {
             ``,
             `Our admission office will review your enquiry and reach out to you shortly on ${record.phone} to schedule a campus tour and student interaction.`,
             ``,
-            `Need urgent assistance? Call +91 73563 54353 / +91 99475 65954 or email ${officeEmail}.`,
+            `Need urgent assistance? Call +91 81578 06792 / +91 98834 11597 or email ${officeEmail}.`,
             ``,
             `Warm regards,`,
             `Admissions Office`,
@@ -188,7 +188,7 @@ export async function POST(request: Request) {
                 </div>
                 <p>Our admission team will contact you shortly on <strong>${record.phone}</strong> to guide you through the campus visit and document verification steps.</p>
                 <p style="margin-top:18px;font-size:13px;color:#475569">
-                  <strong>Helplines:</strong> +91 73563 54353 · +91 99475 65954<br/>
+                  <strong>Helplines:</strong> Office: +91 81578 06792 · School Phone: +91 98834 11597<br/>
                   <strong>Email:</strong> ${officeEmail}<br/>
                   <strong>Address:</strong> Haji Nagar, Mir Basti, Dhantola, Islampur, Uttar Dinajpur, West Bengal
                 </p>

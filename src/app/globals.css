@@ -6,7 +6,7 @@
   --font-wordmark: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   --font-editorial: var(--font-editorial), Georgia, serif;
 
-  /* Image 2 Exact Color Combination: Deep Blue, Golden Yellow, Baby Blue, Charcoal Gray */
+  /* Hira Public School Official Brand Palette */
   --color-navy: #0011C4;           /* Deep Blue */
   --color-navy-dark: #333542;      /* Charcoal Gray dark surfaces */
   --color-navy-light: #1F32DF;
@@ -29,7 +29,7 @@
   --color-ink-muted: #5B6073;
   --color-border: #D6E4F5;
 
-  --shadow-raised: 0 22px 44px -20px rgba(0, 17, 196, 0.25);
+  --shadow-raised: 0 22px 44px -20px rgba(0, 17, 196, 0.22);
 }
 
 html {
@@ -41,6 +41,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1,
@@ -65,6 +66,19 @@ h4,
   letter-spacing: -0.02em;
 }
 
+/* KEWOL Signature Chamfered / Clipped Architectural Corners */
+.kewol-chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+
+.kewol-chamfer-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+}
+
+.kewol-chamfer-tl {
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+}
+
 /* Center-outward Golden Yellow underline for primary nav links */
 .nav-link {
   position: relative;
@@ -76,9 +90,9 @@ h4,
   position: absolute;
   left: 0.5rem;
   right: 0.5rem;
-  bottom: 0.25rem;
+  bottom: 0.2rem;
   height: 2px;
-  background-color: var(--color-gold);
+  background-color: var(--color-navy);
   transform: scaleX(0);
   transform-origin: 50% 50%;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -157,18 +171,70 @@ h4,
   animation: dropdownSettle 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Element-level Text & Image Scroll Fade-In Animations (No Whole-Section Motion) */
-html[data-scroll-intro="ready"] .scroll-fade-text {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+/* Opening Hero Entrance Choreography */
+@keyframes kewolOpeningSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-html[data-scroll-intro="ready"] .scroll-fade-text[data-intro-visible="true"] {
+@keyframes kewolOpeningImageReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.05) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.kewol-open-1 {
+  animation: kewolOpeningSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kewol-open-2 {
+  animation: kewolOpeningSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.kewol-open-3 {
+  animation: kewolOpeningSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.kewol-open-image {
+  animation: kewolOpeningImageReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* Element-level Text, Card & Image Scroll Fade-In Animations */
+html[data-scroll-intro="ready"] [data-intro-kind="text"] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-scroll-intro="ready"] [data-intro-kind="text"][data-intro-visible="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+
+html[data-scroll-intro="ready"] [data-intro-kind="card"] {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-scroll-intro="ready"] [data-intro-kind="card"][data-intro-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .smooth-image .photo-placeholder {
@@ -183,10 +249,10 @@ html[data-scroll-intro="ready"] .scroll-fade-text[data-intro-visible="true"] {
 
 .smooth-image .photo-reveal-image {
   opacity: 0;
-  transform: scale(1.04) translateY(10px);
+  transform: scale(1.045) translateY(10px);
   transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.88s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .smooth-image[data-inview="true"] .photo-reveal-image {
@@ -207,6 +273,27 @@ html[data-scroll-intro="ready"] .scroll-fade-text[data-intro-visible="true"] {
   animation: marqueeSlide 32s linear infinite;
 }
 
+.testimonial-marquee-track {
+  animation: marqueeSlide 46s linear infinite;
+}
+
+.testimonial-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@keyframes heroSlideZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.hero-slide-zoom {
+  animation: heroSlideZoom 6s ease-out forwards;
+}
+
 @keyframes floatGentle {
   0%,
   100% {
@@ -222,7 +309,14 @@ html[data-scroll-intro="ready"] .scroll-fade-text[data-intro-visible="true"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .kewol-open-1,
+  .kewol-open-2,
+  .kewol-open-3,
+  .kewol-open-image {
+    animation: none;
+  }
   html[data-scroll-intro="ready"] .scroll-fade-text,
+  html[data-scroll-intro="ready"] .scroll-fade-card,
   .smooth-image .photo-reveal-image {
     opacity: 1;
     transform: none;
@@ -234,6 +328,8 @@ html[data-scroll-intro="ready"] .scroll-fade-text[data-intro-visible="true"] {
     transition: none;
   }
   .marquee-track,
+  .testimonial-marquee-track,
+  .hero-slide-zoom,
   .animate-float-gentle {
     animation: none;
   }

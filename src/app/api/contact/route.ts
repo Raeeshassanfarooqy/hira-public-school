@@ -113,7 +113,7 @@ export async function POST(request: Request) {
                 `Thank you for contacting Hira Public School, Dhantola, Islampur.`,
                 `Your reference ID is ${referenceId}. Our school office will respond shortly.`,
                 ``,
-                `Helplines: +91 73563 54353 / +91 99475 65954`,
+                `Helplines: Office: +91 81578 06792 / School Phone: +91 98834 11597`,
                 `Email: ${officeEmail}`,
               ].join("\n"),
               html: `
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
                     <p>Thank you for contacting <strong>Hira Public School</strong>. Your message regarding <strong>${record.subject}</strong> has been received (Reference ID: <strong>${referenceId}</strong>).</p>
                     <p>Our school office team will respond shortly.</p>
                     <p style="margin-top:18px;font-size:13px;color:#475569">
-                      <strong>Helplines:</strong> +91 73563 54353 · +91 99475 65954<br/>
+                      <strong>Helplines:</strong> Office: +91 81578 06792 · School Phone: +91 98834 11597<br/>
                       <strong>Email:</strong> ${officeEmail}
                     </p>
                   </div>

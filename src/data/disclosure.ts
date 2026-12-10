@@ -49,7 +49,7 @@ export const GENERAL_INFO_ROWS: DisclosureRow[] = [
   {
     sl: 6,
     label: "School Contact Numbers",
-    value: "+91 73563 54353 · +91 99475 65954 · +91 81578 06792",
+    value: "Office: +91 81578 06792 · School Phone: +91 98834 11597",
     verified: true,
   },
   {

@@ -40,7 +40,7 @@ export const ADMISSION_STEPS = [
     step: "01",
     title: "Online Enquiry or Visit",
     description:
-      "Submit the admission enquiry form below or call our helplines (+91 73563 54353 / +91 99475 65954) to book a visit to our Dhantola campus.",
+      "Submit the admission enquiry form below or call our helplines (+91 81578 06792 / +91 98834 11597) to book a visit to our Dhantola campus.",
   },
   {
     step: "02",
@@ -362,7 +362,7 @@ export const CLASS_PAGES: ClassDetail[] = [
     monthlyFee: MONTHLY_FEE_TABLE[6],
     sessionCharge: SESSION_CHARGES_TABLE[6],
     importantDates: [
-      "Limited seats available; apply online or call +91 73563 54353.",
+      "Limited seats available; apply online or call +91 81578 06792.",
       "Session details confirmed at office enrollment.",
     ],
   },
